@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Empowerment Through Property: Birmingham 2027 · Property Clinic Solutions</title>
+<meta name="description" content="Empowerment Through Property is coming to Birmingham in 2027. Date and venue to be confirmed. Register early and hear first when tickets open." />
+<link rel="canonical" href="https://propertyclinicsolutions.com/etp-birmingham" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Empowerment Through Property: Birmingham 2027" />
+<meta property="og:description" content="Coming to Birmingham in 2027. Register early and hear first when tickets open." />
+<meta property="og:url" content="https://propertyclinicsolutions.com/etp-birmingham" />
+<meta property="og:image" content="https://propertyclinicsolutions.com/assets/photos/etp-birmingham-rotunda.jpg" />
+<link rel="icon" type="image/svg+xml" href="assets/logos/pcs-favicon.svg" />
+<link rel="icon" href="assets/favicon/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+<meta name="theme-color" content="#1E050B" />
+<link rel="preload" href="assets/photos/etp-birmingham-hero.jpg" as="image" />
+
+<link rel="stylesheet" href="_ds/pcs-design-system-269f6d9a-2c62-49e0-9664-5f46432df18c/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/pcs-design-system-269f6d9a-2c62-49e0-9664-5f46432df18c/tokens/colors.css" />
+
+<style>
+  /* ETP event identity, matched to the Birmingham flyer: wine, red, gold, cream.
+     Hero background is exported from the flyer file itself (smoke, flare, embers and graded Rotunda).
+     Wordmark and "Birmingham" script are images taken from the flyer. Details use Anton (SIL OFL), as the flyer does. */
+  @font-face { font-family: "Anton"; src: url("_ds/pcs-design-system-269f6d9a-2c62-49e0-9664-5f46432df18c/assets/fonts/Anton-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+
+  :root { --wine: #5E0D18; --deep: #1E050B; --red: #E0302A; --gold: #F2C46B; --cream: #FFF4E6;
+    --sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif; --display: "Archivo", system-ui, sans-serif; --anton: "Anton", "Archivo", sans-serif; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--deep); color: var(--cream); font-family: var(--sans); -webkit-text-size-adjust: 100%; }
+  a { color: inherit; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 12px; top: 12px; background: #fff; color: var(--deep); padding: 10px 14px; border-radius: 8px; z-index: 10; }
+
+  /* Hero: the flyer */
+  .hero { position: relative; overflow: hidden; background: var(--deep); }
+  .hero-bg { position: absolute; right: 0; top: 0; bottom: 0; width: min(100%, 860px); background: url("assets/photos/etp-birmingham-hero.jpg") right top / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+  .hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, transparent, var(--deep)); }
+  .hero-in { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 44px 28px 90px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .top .brand { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+  .top img { height: 44px; display: block; }
+  .top .brand span { font: 700 13px var(--sans); letter-spacing: .4em; text-transform: uppercase; color: rgba(255,244,230,.7); }
+  .top a.back { font: 600 14px var(--sans); color: rgba(255,244,230,.8); text-decoration: none; }
+  .top a.back:hover { color: #fff; text-decoration: underline; }
+
+  h1.wm { margin: 96px 0 0; line-height: 0; }
+  h1.wm img { width: 520px; max-width: 100%; height: auto; filter: drop-shadow(0 6px 20px rgba(0,0,0,.45)); }
+  .script { display: block; width: 470px; max-width: 86%; margin: -14px 0 0 -14px; transform: rotate(-4deg); transform-origin: left; filter: drop-shadow(0 4px 20px rgba(0,0,0,.5)); }
+  .lede { max-width: 450px; margin: 20px 0 0; font: 500 21px/1.5 var(--sans); color: rgba(255,244,230,.82); }
+  .lede b { color: var(--cream); }
+
+  .det { margin-top: 44px; display: grid; gap: 24px; }
+  .d { display: grid; grid-template-columns: 58px 1fr; gap: 18px; align-items: center; text-decoration: none; width: max-content; max-width: 100%; }
+  .ic { width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,244,230,.55); display: flex; align-items: center; justify-content: center; }
+  .d b { display: block; font: 400 34px/1 var(--anton); text-transform: uppercase; letter-spacing: .01em; }
+  .d small { display: block; margin-top: 5px; font: 600 16px var(--sans); color: rgba(255,244,230,.72); }
+  .d.go .ic { border-color: var(--gold); }
+  .d.go b { color: var(--gold); }
+  .d.go small { color: var(--cream); font: 800 18px var(--display); letter-spacing: -.01em; }
+  .d.go:hover b, .d.go:focus-visible b { text-decoration: underline; text-underline-offset: 6px; }
+  .d.go:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; border-radius: 8px; }
+
+  /* Body */
+  main { max-width: 1160px; margin: 0 auto; padding: 0 28px 64px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; margin-top: 40px; }
+  .eyebrow { font: 700 13px var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
+  h2 { font: 400 40px/1.05 var(--anton); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 14px; color: var(--cream); }
+  .why p { font: 400 17px/1.6 var(--sans); color: rgba(255,244,230,.8); margin: 0 0 14px; }
+  .list { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid rgba(255,244,230,.14); }
+  .list li { display: grid; grid-template-columns: 44px 1fr; gap: 6px; padding: 15px 0; border-bottom: 1px solid rgba(255,244,230,.14); font: 400 16px/1.5 var(--sans); color: rgba(255,244,230,.8); }
+  .list li span { font: 400 20px var(--anton); color: var(--gold); }
+  .list strong { color: var(--cream); }
+
+  /* Form card: dark, in the flyer's palette */
+  .card { background: linear-gradient(180deg, rgba(94,13,24,.55), rgba(42,6,16,.8)); border: 1px solid rgba(255,244,230,.12); border-radius: 22px; padding: 32px 28px 28px; scroll-margin-top: 20px; }
+  .card h2 { font: 400 38px/1 var(--anton); text-transform: uppercase; letter-spacing: .01em; color: var(--cream); }
+  .card .sub { font: 400 15.5px/1.55 var(--sans); color: rgba(255,244,230,.72); margin: 0 0 24px; }
+  fieldset { border: none; margin: 0 0 22px; padding: 0; }
+  legend, .lbl { font: 700 14px var(--sans); color: var(--cream); padding: 0; margin: 0 0 8px; display: block; }
+  .opt { color: rgba(255,244,230,.55); font-weight: 400; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .row.one { grid-template-columns: 1fr; }
+  input[type=text], input[type=email], input[type=tel] { width: 100%; font: 400 16px/1.4 var(--sans); color: var(--cream); background: rgba(30,5,11,.75); border: 1.5px solid rgba(255,244,230,.2); border-radius: 12px; padding: 14px 15px; appearance: none; }
+  input::placeholder { color: rgba(255,244,230,.35); }
+  input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(242,196,107,.2); }
+  input[aria-invalid="true"] { border-color: #FF6A55; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip { border: 1.5px solid rgba(255,244,230,.25); background: transparent; border-radius: 999px; cursor: pointer; font: 600 14.5px var(--sans); color: var(--cream); padding: 10px 16px; min-height: 44px; transition: background .12s, border-color .12s, color .12s; }
+  .chip:hover { border-color: rgba(255,244,230,.5); }
+  .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--deep); }
+  .chip:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(242,196,107,.35); }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font: 400 14.5px/1.5 var(--sans); color: rgba(255,244,230,.8); margin-bottom: 12px; }
+  .consent input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: var(--gold); }
+  .consent a { color: var(--gold); }
+  .btn { width: 100%; border: none; border-radius: 12px; background: var(--gold); color: var(--deep); cursor: pointer; font: 400 24px var(--anton); letter-spacing: .05em; text-transform: uppercase; padding: 16px 20px; min-height: 58px; margin-top: 6px; }
+  .btn:hover { background: #F7D38A; }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+  .notice { border-radius: 12px; padding: 13px 16px; font: 500 14px/1.5 var(--sans); margin: 0 0 18px; background: rgba(224,48,42,.18); border: 1px solid rgba(255,106,85,.5); color: var(--cream); }
+  .done { text-align: center; padding: 18px 0 8px; }
+  .tick { width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); display: inline-flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; }
+  .done h2 { margin: 18px 0 8px; }
+  .done p { font: 400 16px/1.55 var(--sans); color: rgba(255,244,230,.75); margin: 0 auto; max-width: 380px; }
+  .small { font: 400 13px/1.55 var(--sans); color: rgba(255,244,230,.55); margin: 14px 0 0; }
+  [hidden] { display: none !important; }
+
+  /* ETP journey */
+  .journey { margin-top: 80px; }
+  .track-wrap { position: relative; margin-top: 26px; }
+  .track { position: absolute; left: 10px; right: 12%; top: 10px; height: 2px; background: linear-gradient(90deg, rgba(255,244,230,.3), rgba(255,244,230,.3) 70%, var(--gold)); }
+  .stops { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .st i { display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--deep); border: 2px solid rgba(255,244,230,.55); }
+  .st b { display: block; margin-top: 14px; font: 400 28px/1 var(--anton); text-transform: uppercase; color: rgba(255,244,230,.8); }
+  .st small { display: block; margin-top: 5px; font: 600 14px var(--sans); color: rgba(255,244,230,.55); }
+  .st.now i { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(242,196,107,.2), 0 0 22px rgba(242,196,107,.8); }
+  .st.now b { color: var(--gold); font-size: 32px; }
+  .st.now small { color: var(--cream); }
+  .more { display: inline-block; margin-top: 26px; font: 600 15px var(--sans); color: var(--gold); }
+
+  footer { border-top: 1px solid rgba(255,244,230,.12); }
+  .foot { max-width: 1160px; margin: 0 auto; padding: 26px 28px 40px; font: 400 13px/1.6 var(--sans); color: rgba(255,244,230,.6); }
+  .foot p { margin: 0 0 8px; }
+  .foot a { color: var(--gold); }
+
+  @media (max-width: 900px) {
+    .hero-bg { width: 100%; opacity: .6; -webkit-mask-image: none; mask-image: none; background-position: 70% top; }
+    .hero-bg::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,5,11,.85), rgba(30,5,11,.35)); }
+    .grid2 { grid-template-columns: 1fr; gap: 48px; }
+    .card { order: -1; }
+  }
+  @media (max-width: 560px) {
+    .hero-in { padding: 24px 18px 64px; }
+    .top img { height: 34px; }
+    .top .brand span { display: none; }
+    h1.wm { margin-top: 64px; }
+    .script { width: 300px; }
+    .lede { font-size: 17px; }
+    .d { grid-template-columns: 50px 1fr; gap: 14px; }
+    .ic { width: 50px; height: 50px; }
+    .d b { font-size: 27px; }
+    .d.go small { font-size: 14px; }
+    main { padding: 0 14px 48px; }
+    .card { padding: 24px 18px 22px; border-radius: 18px; }
+    .row { grid-template-columns: 1fr; }
+    h2 { font-size: 32px; }
+    .stops { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+    .track { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#register">Skip to the registration form</a>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="hero-in">
+    <div class="top">
+      <a class="brand" href="/" aria-label="Property Clinic Solutions home"><img src="assets/logos/pcs-logo-horizontal-reversed.svg" alt="Property Clinic Solutions" /><span>presents</span></a>
+      <a class="back" href="empowerment-through-property">About ETP</a>
+    </div>
+
+    <h1 class="wm"><img src="assets/photos/etp-wordmark-stacked.png" width="520" height="185" alt="Empowerment Through Property: Birmingham" /></h1>
+    <img class="script" src="assets/photos/etp-birmingham-script.png" width="470" height="120" alt="" aria-hidden="true" />
+    <p class="lede">Our property event comes to the Midlands. <b>Expert talks, straight answers, and a room full of people building in property.</b></p>
+
+    <div class="det">
+      <div class="d">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFF4E6" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><b>2027 · Coming soon</b><small>Date to be confirmed</small></div>
+      </div>
+      <div class="d">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFF4E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <div><b>Birmingham</b><small>Venue to be confirmed</small></div>
+      </div>
+      <a class="d go" href="#register">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2C46B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></div>
+        <div><b>Register early</b><small>Free, takes 20 seconds</small></div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="grid2">
+    <section class="why" aria-labelledby="why-h">
+      <p class="eyebrow">Why register now</p>
+      <h2 id="why-h">Hear first, before anything is public.</h2>
+      <p>We are still confirming the date, venue and speakers. Register now and you will be among the first to know when tickets open.</p>
+      <ul class="list">
+        <li><span>01</span><div><strong>First to hear.</strong> Date, venue and speakers go to the early list before we announce them anywhere else.</div></li>
+        <li><span>02</span><div><strong>First to book.</strong> You get the ticket link before it goes on general sale.</div></li>
+        <li><span>03</span><div><strong>Shape the day.</strong> Tell us what you want covered and we will build the programme around it.</div></li>
+      </ul>
+    </section>
+
+    <section class="card" id="register" aria-labelledby="reg-h">
+      <div id="formWrap">
+        <h2 id="reg-h">Register your interest</h2>
+        <p class="sub">Just your name and email. Free, and it does not commit you to anything.</p>
+
+        <div class="notice" id="errNote" role="alert" hidden></div>
+
+        <form id="form" novalidate>
+          <div class="row one">
+            <div>
+              <label class="lbl" for="name">Your name</label>
+              <input id="name" type="text" autocomplete="name" required />
+            </div>
+          </div>
+          <div class="row one">
+            <div>
+              <label class="lbl" for="email">Email address</label>
+              <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" required />
+            <span>I agree that Property Clinic Solutions may email me about ETP Birmingham, and I accept the <a href="privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+          </label>
+
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+            <label for="botcheck">Leave this empty</label>
+            <input id="botcheck" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <button class="btn" type="submit" id="submitBtn">Register my interest</button>
+          <p class="small">You can unsubscribe at any time. We never sell your details.</p>
+        </form>
+      </div>
+
+      <div class="done" id="doneWrap" hidden>
+        <span class="tick" aria-hidden="true">&#10003;</span>
+        <h2 tabindex="-1" id="doneH">You are on the early list.</h2>
+        <p>We will email you as soon as the date, venue and speakers are confirmed, before tickets go on general sale.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="journey" aria-labelledby="j-h">
+    <p class="eyebrow">The ETP journey</p>
+    <h2 id="j-h">Three editions in 2026. Birmingham is next.</h2>
+    <div class="track-wrap">
+      <div class="track" aria-hidden="true"></div>
+      <ol class="stops" style="list-style:none;margin:0;padding:0">
+        <li class="st"><i aria-hidden="true"></i><b>Croydon</b><small>April 2026</small></li>
+        <li class="st"><i aria-hidden="true"></i><b>Manchester</b><small>May 2026</small></li>
+        <li class="st"><i aria-hidden="true"></i><b>Hammersmith</b><small>August 2026</small></li>
+        <li class="st now"><i aria-hidden="true"></i><b>Birmingham</b><small>2027 · Next stop</small></li>
+      </ol>
+    </div>
+    <a class="more" href="empowerment-through-property#editions">See what happened at each edition</a>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>Property Clinic Solutions Limited is an Appointed Representative of BSL Financial Services Ltd, which is authorised and regulated by the Financial Conduct Authority under FRN 816566. Property Clinic Solutions Limited is registered in England and Wales (company number 15630130). Registered office: 1 Mychell House, Pincott Road, London, SW19 2NN.</p>
+    <p><a href="/">propertyclinicsolutions.com</a> · <a href="privacy">Privacy Policy</a> · <a href="cookie-policy">Cookie Policy</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var ACCESS_KEY = "57947494-94ce-4eb8-97d9-781ae263bc37";
+  var ENDPOINT = "https://api.web3forms.com/submit";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function mark(el, bad) { el.setAttribute("aria-invalid", bad ? "true" : "false"); return bad; }
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("botcheck").value) return;
+    var err = $("errNote"), bad = [];
+    if (mark($("name"), !$("name").value.trim())) bad.push("name");
+    var em = $("email").value.trim();
+    if (mark($("email"), !em || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))) bad.push("email");
+    if (!$("consent").checked) bad.push("consent");
+    if (bad.length) {
+      err.hidden = false;
+      err.textContent = (bad.length === 1 && bad[0] === "consent")
+        ? "Please tick the box so we are allowed to email you about the event."
+        : "Please add your name and a valid email address.";
+      $("register").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    err.hidden = true;
+
+    var name = $("name").value.trim();
+    var fd = new FormData();
+    fd.append("access_key", ACCESS_KEY);
+    fd.append("subject", "ETP Birmingham 2027 early registration: " + name);
+    fd.append("from_name", "PCS website: ETP Birmingham");
+    fd.append("Event", "Empowerment Through Property: Birmingham 2027");
+    fd.append("Name", name);
+    fd.append("Email", em);
+    fd.append("Consent", "Agreed to ETP Birmingham emails, " + new Date().toISOString());
+
+    var btn = $("submitBtn");
+    btn.disabled = true; btn.textContent = "Sending...";
+    fetch(ENDPOINT, { method: "POST", body: fd })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw new Error(d.message || "Rejected");
+        $("formWrap").hidden = true; $("doneWrap").hidden = false; $("doneH").focus();
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Register my interest";
+        err.hidden = false;
+        err.textContent = "That did not send. Please check your connection and try again, or email info@propertyclinicsolutions.com.";
+      });
+  });
+})();
+</script>
+</body>
+</html>
