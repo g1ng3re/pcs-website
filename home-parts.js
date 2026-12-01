@@ -2026,7 +2026,7 @@
       links: [["All Protection", "protection"], ["Life Insurance", "life-insurance"], ["Critical Illness", "critical-illness"], ["Income Protection", "income-protection"], ["Buildings and Contents", "buildings-contents"]]
     }, {
       h: "Company",
-      links: [["About Us", "about"], ["Careers", "careers"], ["Events", "events"], ["Blog", "blog/"], ["Contact", "contact"], ["Mortgage Calculator", "calculator"], ["Property Listings", "https://pcs.property-listings.co.uk/"]]
+      links: [["About Us", "about"], ["Careers", "careers"], ["Events", "events"], ["ETP Birmingham 2027", "etp-birmingham"], ["Blog", "blog/"], ["Contact", "contact"], ["Mortgage Calculator", "calculator"], ["Property Listings", "https://pcs.property-listings.co.uk/"]]
     }, {
       h: "Legal",
       links: [["Privacy Policy", "privacy"], ["Complaints", "complaints"], ["Cookie Policy", "cookie-policy"]]
