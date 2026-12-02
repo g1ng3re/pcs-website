@@ -143,6 +143,7 @@ h1 em, h2 em { font-style: italic; color: var(--gold-soft); }
 .know li::before { content: counter(k, upper-roman); font: italic 500 20px/1.3 var(--serif); color: var(--gold-deep); }
 
 /* FAQ (dark) */
+#faq { border-top: 1px solid var(--rule-light); }
 .faq { max-width: 860px; }
 .faq details { border-top: 1px solid var(--rule-light); }
 .faq details:last-child { border-bottom: 1px solid var(--rule-light); }
@@ -154,8 +155,17 @@ h1 em, h2 em { font-style: italic; color: var(--gold-soft); }
 .faq details[open] p { animation: reveal 220ms var(--ease-out); }
 @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } }
 
+/* Notice (slim, above closing) */
+.notice { border-top: 1px solid var(--rule-light); padding: 44px 0; }
+.notice p { max-width: 860px; font-size: 14px; line-height: 1.6; color: var(--muted-light); }
+.notice p b { color: var(--ivory); font-weight: 600; }
+.notice summary { margin-top: 14px; cursor: pointer; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); list-style: none; }
+.notice summary::-webkit-details-marker { display: none; }
+.notice summary::after { content: " +"; } .notice details[open] summary::after { content: " \2212"; }
+.notice ol { margin: 18px 0 0 18px; max-width: 860px; display: grid; gap: 10px; font-size: 13.5px; line-height: 1.6; color: var(--muted-light); }
+.notice details[open] ol { animation: reveal 220ms var(--ease-out); }
 /* Closing CTA */
-.close { text-align: center; padding: 130px 0; border-top: 1px solid var(--rule-light); }
+.close { text-align: center; padding: 110px 0 130px; border-top: 1px solid var(--rule-light); }
 .close h2 { font-size: clamp(40px, 5vw, 68px); line-height: 1.05; }
 .close p { color: var(--muted-light); margin: 22px auto 40px; max-width: 520px; }
 .close .rule { margin: 26px auto; }
@@ -308,23 +318,6 @@ footer .legal { max-width: 920px; line-height: 1.6; }
     </div>
   </section>
 
-  <section class="light section">
-    <div class="wrap know">
-      <div>
-        <div class="label">Before you go ahead</div>
-        <h2>What you <em>should know.</em></h2>
-      </div>
-      <ol>
-        <li>PCS does not advise on, arrange or recommend any Dubai property, car finance or asset finance product. Any advice comes from the partner.</li>
-        <li>Our property partner is a developer and only sells its own developments. Our car finance partner is a dealer and credit broker, not a lender. We name each partner, with their FCA details where they have them, before we introduce you.</li>
-        <li>PCS may receive a fee or commission from a partner for an introduction. We tell you the amount, or how it is worked out, before we make the introduction.</li>
-        <li>Overseas property is not regulated by the Financial Conduct Authority. You will not have access to the Financial Ombudsman Service or the Financial Services Compensation Scheme for an overseas property purchase.</li>
-        <li>Property values and rental income can fall as well as rise. Exchange rate changes can affect what you pay and what you receive in pounds.</li>
-        <li>Car and asset finance are subject to status. Borrowing secured against an asset means the asset may be repossessed if you do not keep up repayments.</li>
-      </ol>
-    </div>
-  </section>
-
   <section class="dark section" id="faq">
     <div class="wrap">
       <div class="label">Questions</div>
@@ -335,6 +328,23 @@ footer .legal { max-width: 920px; line-height: 1.6; }
         <details><summary>Does using the Hub affect my mortgage or protection advice?</summary><p>No. Your mortgage and protection advice is separate and stands on its own. You do not have to use the Hub to work with PCS.</p></details>
         <details><summary>What happens to my details?</summary><p>We only pass your details to a partner with your agreement. Our <a href="privacy">privacy notice</a> explains how we handle your information.</p></details>
       </div>
+    </div>
+  </section>
+
+  <section class="notice">
+    <div class="wrap">
+      <p><b>Important.</b> PCS introduces you to partners and does not advise on overseas property, car finance or asset finance. Overseas property is not regulated by the Financial Conduct Authority, and property values and exchange rates can move against you. We tell you any fee we receive before we introduce you.</p>
+      <details>
+        <summary>Read the full details</summary>
+        <ol>
+        <li>PCS does not advise on, arrange or recommend any Dubai property, car finance or asset finance product. Any advice comes from the partner.</li>
+        <li>Our property partner is a developer and only sells its own developments. Our car finance partner is a dealer and credit broker, not a lender. We name each partner, with their FCA details where they have them, before we introduce you.</li>
+        <li>PCS may receive a fee or commission from a partner for an introduction. We tell you the amount, or how it is worked out, before we make the introduction.</li>
+        <li>Overseas property is not regulated by the Financial Conduct Authority. You will not have access to the Financial Ombudsman Service or the Financial Services Compensation Scheme for an overseas property purchase.</li>
+        <li>Property values and rental income can fall as well as rise. Exchange rate changes can affect what you pay and what you receive in pounds.</li>
+        <li>Car and asset finance are subject to status. Borrowing secured against an asset means the asset may be repossessed if you do not keep up repayments.</li>
+      </ol>
+      </details>
     </div>
   </section>
 
