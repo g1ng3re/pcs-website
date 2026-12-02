@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PCS Finance Hub · Dubai property, plus car and asset finance</title>
+<meta name="description" content="Dubai property, plus car and asset finance. PCS Finance Hub introduces you to specialist partners we have checked." />
+<!-- DRAFT: not deployed. Needs BSL approval and named partners before a dist/ copy is created.
+     Deliberately not in the main PCS look: PCS Finance Hub has its own "private wealth" identity (30/11/2026). -->
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://propertyclinicsolutions.com/finance-hub" />
+<meta property="og:url" content="https://propertyclinicsolutions.com/finance-hub" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="PCS Finance Hub" />
+<meta property="og:description" content="Dubai property, plus car and asset finance, through specialist partners we have checked." />
+<link rel="icon" type="image/svg+xml" href="assets/logos/pcs-favicon.svg" />
+<link rel="icon" href="assets/favicon/favicon.ico" sizes="any" />
+<meta name="theme-color" content="#0B0B0D" />
+<link rel="stylesheet" href="_ds/pcs-design-system-269f6d9a-2c62-49e0-9664-5f46432df18c/tokens/fonts.css" />
+<style>
+/* PCS Finance Hub identity. Near-black, ivory, champagne gold. Serif display, Hanken Grotesk body. */
+:root {
+  --night: #0B0B0D; --night-2: #141417; --ivory: #F4EFE6; --ivory-2: #EAE3D6;
+  --gold: #C9A96E; --gold-soft: #DCC79E; --gold-deep: #7A6236;
+  --text-dark: #1B1A18; --muted-dark: #5C574E; --muted-light: rgba(244,239,230,.66);
+  --rule-light: rgba(201,169,110,.28); --rule-dark: rgba(27,26,24,.14);
+  --serif: "Cormorant Garamond", "Baskerville", "Libre Baskerville", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --max: 1160px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--night); color: var(--ivory); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; background: var(--gold); color: var(--night); padding: 8px 12px; z-index: 10; }
+.label { font: 600 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.rule { width: 56px; height: 1px; background: var(--gold); margin: 22px 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.005em; }
+h1 em, h2 em { font-style: italic; color: var(--gold-soft); }
+
+/* Header */
+.top { border-bottom: 1px solid var(--rule-light); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.mark { text-decoration: none; display: flex; flex-direction: column; gap: 5px; }
+.mark b { font: 500 25px/1 var(--serif); letter-spacing: .02em; }
+.mark small { font: 500 10.5px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted-light); }
+.top nav { display: flex; gap: 34px; align-items: center; font: 500 14px var(--sans); }
+.top nav a { text-decoration: none; color: var(--muted-light); } .top nav a:hover { color: var(--ivory); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; font: 600 14px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--gold); transition: background .2s, color .2s; }
+.btn-gold { background: var(--gold); color: var(--night) !important; } .btn-gold:hover { background: var(--gold-soft); }
+.btn-line { color: var(--ivory) !important; } .btn-line:hover { background: rgba(201,169,110,.12); }
+.top nav .btn { padding: 12px 20px; font-size: 12.5px; }
+
+/* Hero */
+.hero { padding: 120px 0 110px; position: relative; overflow: hidden; }
+.hero h1 { font-size: clamp(46px, 6.4vw, 86px); line-height: 1.02; max-width: 880px; }
+.hero p.sub { font-size: 19px; color: var(--muted-light); max-width: 600px; margin-top: 30px; }
+.hero .ctas { display: flex; gap: 14px; margin-top: 44px; flex-wrap: wrap; }
+.hero .photo { position: absolute; top: 0; bottom: 0; right: 0; width: 60%; background: url("assets/photos/finance-hub-dubai-museum.jpg") 60% center / cover no-repeat; }
+.hero .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 0%, rgba(11,11,13,.82) 22%, rgba(11,11,13,.35) 60%, rgba(11,11,13,.15) 100%), linear-gradient(0deg, rgba(11,11,13,.55) 0%, rgba(11,11,13,0) 35%); }
+.hero .wrap { position: relative; z-index: 1; }
+.hero .note { margin-top: 30px; font-size: 13.5px; color: var(--muted-light); max-width: 560px; padding-left: 16px; border-left: 1px solid var(--gold); }
+
+/* Pillars strip */
+.strip { border-top: 1px solid var(--rule-light); border-bottom: 1px solid var(--rule-light); }
+.strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.strip div { padding: 26px 14px; text-align: center; font: 500 12px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted-light); }
+.strip div + div { border-left: 1px solid var(--rule-light); }
+
+/* Services (ivory) */
+.light { background: var(--ivory); color: var(--text-dark); }
+.light .label { color: var(--gold-deep); }
+.section { padding: 120px 0; }
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 64px; }
+.head h2 { font-size: clamp(38px, 4.4vw, 58px); line-height: 1.05; margin-top: 18px; }
+.light h2 em { color: var(--gold-deep); }
+.head p { color: var(--muted-dark); font-size: 17px; }
+.services { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--rule-dark); }
+.svc.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 64px; padding: 52px 0 48px; border-bottom: 1px solid var(--rule-dark); }
+.svc.lead h3 { font-size: clamp(44px, 5vw, 64px); margin: 18px 0 18px; }
+.svc.lead p { font-size: 18px; max-width: 560px; }
+.svc.lead .side { display: flex; flex-direction: column; justify-content: flex-end; }
+.svc.lead ul { margin-top: 0; gap: 14px; } .svc.lead li { font-size: 17px; }
+.also { grid-column: 1 / -1; padding: 30px 0 0; }
+.also + .svc { border-left: 0; padding-left: 0; }
+.also + .svc + .svc { padding-right: 0; }
+.svc .pic { aspect-ratio: 16 / 9; background-size: cover; background-position: center; margin-bottom: 26px; }
+.svc { padding: 44px 36px 40px 0; display: flex; flex-direction: column; }
+.svc + .svc { padding-left: 36px; border-left: 1px solid var(--rule-dark); }
+.svc .num { font: italic 500 22px var(--serif); color: var(--gold-deep); }
+.svc h3 { font-size: 36px; line-height: 1.05; margin: 18px 0 14px; }
+.svc p { color: var(--muted-dark); font-size: 16px; }
+.svc ul { list-style: none; margin: 22px 0 0; display: grid; gap: 10px; }
+.svc li { font-size: 15px; display: flex; gap: 12px; align-items: baseline; }
+.svc li::before { content: ""; flex: none; width: 14px; height: 1px; background: var(--gold-deep); transform: translateY(-4px); }
+.svc .partner { margin-top: auto; padding-top: 30px; font: 600 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted-dark); }
+.unsure { margin-top: 56px; padding: 34px 40px; background: var(--ivory-2); display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+.unsure h3 { font-size: 30px; } .unsure p { color: var(--muted-dark); font-size: 16px; margin-top: 4px; }
+.light .btn-line { color: var(--text-dark) !important; border-color: var(--gold-deep); }
+
+/* Process (dark) */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule-light); }
+.step { padding: 40px 30px 0 0; }
+.step + .step { padding-left: 30px; border-left: 1px solid var(--rule-light); }
+.step .n { font: 400 64px/1 var(--serif); color: var(--gold); }
+.step h3 { font-size: 26px; margin: 22px 0 10px; }
+.step p { color: var(--muted-light); font-size: 15.5px; }
+.dark .head p { color: var(--muted-light); }
+
+/* Know before (ivory) */
+.know { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; }
+.know h2 { font-size: clamp(36px, 4vw, 52px); line-height: 1.05; margin-top: 18px; }
+.know ol { list-style: none; counter-reset: k; }
+.know li { counter-increment: k; display: grid; grid-template-columns: 48px 1fr; padding: 22px 0; border-top: 1px solid var(--rule-dark); font-size: 16px; color: var(--text-dark); }
+.know li:last-child { border-bottom: 1px solid var(--rule-dark); }
+.know li::before { content: counter(k, upper-roman); font: italic 500 20px/1.3 var(--serif); color: var(--gold-deep); }
+
+/* FAQ (dark) */
+.faq { max-width: 860px; }
+.faq details { border-top: 1px solid var(--rule-light); }
+.faq details:last-child { border-bottom: 1px solid var(--rule-light); }
+.faq summary { list-style: none; cursor: pointer; padding: 26px 40px 26px 0; position: relative; font: 500 24px/1.3 var(--serif); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 22px; font: 300 28px var(--sans); color: var(--gold); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted-light); padding: 0 40px 28px 0; font-size: 16px; }
+
+/* Closing CTA */
+.close { text-align: center; padding: 130px 0; border-top: 1px solid var(--rule-light); }
+.close h2 { font-size: clamp(40px, 5vw, 68px); line-height: 1.05; }
+.close p { color: var(--muted-light); margin: 22px auto 40px; max-width: 520px; }
+.close .rule { margin: 26px auto; }
+
+/* Footer */
+footer { background: #070708; border-top: 1px solid var(--rule-light); padding: 56px 0 44px; font-size: 13px; color: rgba(244,239,230,.6); }
+footer .row { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid rgba(244,239,230,.1); margin-bottom: 26px; }
+footer .links { display: flex; gap: 24px; flex-wrap: wrap; }
+footer .links a { text-decoration: none; } footer .links a:hover { color: var(--ivory); }
+footer p + p { margin-top: 12px; }
+footer .legal { max-width: 920px; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .top nav a:not(.btn) { display: none; }
+  .hero { padding: 80px 0; }
+  .hero .photo { width: 100%; }
+  .hero .photo::after { background: linear-gradient(0deg, var(--night) 0%, rgba(11,11,13,.9) 50%, rgba(11,11,13,.72) 100%); }
+  .strip .wrap { grid-template-columns: 1fr 1fr; } .strip div:nth-child(3) { border-left: 0; } .strip div:nth-child(n+3) { border-top: 1px solid var(--rule-light); }
+  .head, .know { grid-template-columns: 1fr; gap: 24px; }
+  .services, .steps { grid-template-columns: 1fr; }
+  .svc, .svc + .svc { padding: 36px 0; border-left: 0; border-bottom: 1px solid var(--rule-dark); }
+  .svc.lead { grid-template-columns: 1fr; gap: 24px; }
+  .step, .step + .step { padding: 32px 0; border-left: 0; }
+  .unsure { flex-direction: column; align-items: flex-start; padding: 28px; }
+  .section { padding: 84px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FinancialService", "name": "PCS Finance Hub, Property Clinic Solutions Limited", "serviceType": "Introductions to specialist finance and overseas property partners", "areaServed": "GB", "url": "https://propertyclinicsolutions.com/finance-hub" }
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="finance-hub-preview-0d60296f.html" aria-label="PCS Finance Hub home">
+      <b>PCS Finance Hub</b>
+      <small>by Property Clinic Solutions</small>
+    </a>
+    <nav aria-label="Finance Hub">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#faq">Questions</a>
+      <a href="/">Mortgages and protection</a>
+      <a class="btn btn-gold" href="get-started?need=finance-hub">Request an introduction</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="photo" role="img" aria-label="The Museum of the Future in Dubai at golden hour"></div>
+    <div class="wrap">
+      <div class="label">Introduced by PCS</div>
+      <div class="rule"></div>
+      <h1>Thinking about Dubai? <em>Start with an introduction.</em></h1>
+      <p class="sub">We introduce you directly to the sales team at Sobha Realty, the Dubai developer. Looking at a car, or finance for a watch? We have checked partners for those too.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="get-started?need=finance-hub">Request an introduction</a>
+        <a class="btn btn-line" href="#process">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="light section" id="services">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="label">Where we can help</div>
+          <h2>Dubai property, <em>and more.</em></h2>
+        </div>
+      </div>
+      <div class="services">
+        <article class="svc lead">
+          <div>
+            <span class="num">i.</span>
+            <h3>Dubai property</h3>
+            <p>Homes in Dubai, off-plan or ready to move into, from Sobha Realty. We introduce you to their sales team, who take you through the developments.</p>
+          </div>
+          <div class="side">
+            <div class="partner">Partner · Sobha Realty</div>
+          </div>
+        </article>
+        <div class="also label">Also through the Hub</div>
+        <article class="svc">
+          <div class="pic" role="img" aria-label="A black hatchback parked by the sea at dusk" style="background-image:url('assets/photos/finance-hub-car.jpg')"></div>
+          <span class="num">ii.</span>
+          <h3>Car finance</h3>
+          <p>The right car, with finance arranged through a UK dealer and its panel of lenders.</p>
+          <div class="partner">Partner · OMRG Motors</div>
+        </article>
+        <article class="svc">
+          <div class="pic" role="img" aria-label="A gold watch resting on dark stone" style="background-image:url('assets/photos/finance-hub-watch.jpg');background-position:center 28%"></div>
+          <span class="num">iii.</span>
+          <h3>Asset finance</h3>
+          <p>Finance against something valuable, whether you own it already or are buying it.</p>
+          <div class="partner">Partner · [Partner name]</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section" id="process">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="label">How it works</div>
+          <h2>Three steps, <em>and you stay in control.</em></h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Tell us the plan</h3><p>What you want, and when. A short call is enough.</p></div>
+        <div class="step"><div class="n">2</div><h3>We introduce you, once you agree</h3><p>We tell you who the partner is and any fee we receive. Nothing is passed on until you say yes.</p></div>
+        <div class="step"><div class="n">3</div><h3>We stay in touch</h3><p>The partner advises and arranges. We check in to make sure it went as promised.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light section">
+    <div class="wrap know">
+      <div>
+        <div class="label">Before you go ahead</div>
+        <h2>What you <em>should know.</em></h2>
+      </div>
+      <ol>
+        <li>PCS does not advise on, arrange or recommend any Dubai property, car finance or asset finance product. Any advice comes from the partner.</li>
+        <li>Sobha Realty is a developer and only sells its own projects. OMRG Motors is a car dealer and credit broker, not a lender (FCA firm reference number [OMRG FRN]).</li>
+        <li>PCS may receive a fee or commission from a partner for an introduction. We tell you the amount, or how it is worked out, before we make the introduction.</li>
+        <li>Overseas property is not regulated by the Financial Conduct Authority. You will not have access to the Financial Ombudsman Service or the Financial Services Compensation Scheme for an overseas property purchase.</li>
+        <li>Property values and rental income can fall as well as rise. Exchange rate changes can affect what you pay and what you receive in pounds.</li>
+        <li>Car and asset finance are subject to status. Borrowing secured against an asset means the asset may be repossessed if you do not keep up repayments.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dark section" id="faq">
+    <div class="wrap">
+      <div class="label">Questions</div>
+      <h2 style="font-size:clamp(36px,4vw,52px);line-height:1.05;margin:18px 0 48px">Common <em>questions.</em></h2>
+      <div class="faq">
+        <details open><summary>Do I pay PCS for an introduction?</summary><p>No. You do not pay PCS anything for an introduction. PCS may receive a fee from the partner, and we tell you about it before we introduce you.</p></details>
+        <details><summary>Will PCS advise me on which Dubai property to buy?</summary><p>No. We do not give investment advice on overseas property. The partner explains the developments and the process, and you should take independent legal advice before committing.</p></details>
+        <details><summary>Does using the Hub affect my mortgage or protection advice?</summary><p>No. Your mortgage and protection advice is separate and stands on its own. You do not have to use the Hub to work with PCS.</p></details>
+        <details><summary>What happens to my details?</summary><p>We only pass your details to a partner with your agreement. Our <a href="privacy">privacy notice</a> explains how we handle your information.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <div class="label">Introduced by PCS</div>
+      <div class="rule"></div>
+      <h2>Is 2027 your year <em>for Dubai?</em></h2>
+      <p>Tell us what you have in mind. If Sobha, or one of our other partners, is the right fit, we will introduce you.</p>
+      <a class="btn btn-gold" href="get-started?need=finance-hub">Request an introduction</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="mark"><b style="color:var(--ivory)">PCS Finance Hub</b><small>by Property Clinic Solutions</small></div>
+      <div class="links">
+        <a href="/">Mortgages and protection</a>
+        <a href="contact">Contact</a>
+        <a href="tel:03334040589">0333 404 0589</a>
+        <a href="privacy">Privacy</a>
+        <a href="cookie-policy">Cookies</a>
+        <a href="complaints">Complaints</a>
+      </div>
+    </div>
+    <div class="legal">
+      <p>PCS Finance Hub is an introduction service of Property Clinic Solutions Limited. PCS does not advise on, arrange or recommend Dubai property, car finance or asset finance products; any advice, product or service comes from the third-party partner, who is responsible for it.</p>
+      <p>Property Clinic Solutions Limited is an Appointed Representative of BSL Financial Services Ltd, which is authorised and regulated by the Financial Conduct Authority under FRN 816566. Property Clinic Solutions Limited is registered in England and Wales (company number 15630130). Registered office: 1 Mychell House, Pincott Road, London, SW19 2NN.</p>
+      <p>If we cannot resolve a complaint, you may be entitled to refer it to the Financial Ombudsman Service. Full details are available on request and at financial-ombudsman.org.uk.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
