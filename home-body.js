@@ -11,34 +11,40 @@
      priority order set in PRODUCT.md (4/12/2026). Replaced the separate
      "Three services" grid and "Not sure where to start?" cards, which covered
      the same ground. */
+  /* The three areas PCS works in, matching the hero's advise / protect / teach.
+     Rebuilt 4/12/2026 at Ginger's request: each area lists the pages under it,
+     so audiences (first-time buyers, landlords, self-employed) still route in. */
   function StartingPoint() {
     const {
       Icon
     } = window.PCSIcons;
-    const cards = [{
-      icon: "key",
-      title: "First-time buyer",
-      body: "From Agreement in Principle (a lender's early indication of what it may lend) to keys in hand. We explain each step before you sign anything.",
-      link: "First-time buyer mortgages",
-      href: "first-time-buyers"
+    const areas = [{
+      verb: "We advise",
+      colour: "var(--pcs-blue)",
+      tint: "var(--pcs-blue-tint)",
+      icon: "home",
+      title: "Mortgages",
+      body: "Whole of market advice from Agreement in Principle (a lender's early indication of what it may lend) to completion, and a review before your deal ends.",
+      links: [["First-time buyers", "first-time-buyers"], ["Remortgage", "remortgage"], ["Buy-to-let and HMO", "buy-to-let"], ["Self-employed and complex cases", "self-employed"], ["Foreign nationals", "foreign-nationals"]],
+      cta: ["All mortgage advice", "mortgages"]
     }, {
-      icon: "trendingUp",
-      title: "Landlord or investor",
-      body: "Buy-to-let, HMOs (houses in multiple occupation), limited company and portfolio finance, whole of market. For first-time landlords and established portfolios alike.",
-      link: "Buy-to-let mortgages",
-      href: "buy-to-let"
-    }, {
-      icon: "user",
-      title: "Self-employed or complex case",
-      body: "Contractor day rates, limited company directors, several incomes, past credit problems or a UK visa. We assess every case individually, including ones turned down elsewhere.",
-      link: "Self-employed mortgages",
-      href: "self-employed"
-    }, {
+      verb: "We protect",
+      colour: "var(--pcs-emerald-press, #0B7F56)",
+      tint: "var(--pcs-emerald-tint)",
       icon: "shield",
       title: "Protection",
-      body: "Life cover, critical illness and income protection, from across the UK protection market and reviewed every year.",
-      link: "Protection",
-      href: "protection"
+      body: "Cover that keeps the mortgage and the bills paid if illness, injury or death stops your income. From across the UK protection market, reviewed every year.",
+      links: [["Life insurance", "life-insurance"], ["Critical illness", "critical-illness"], ["Income protection", "income-protection"], ["Buildings and contents", "buildings-contents"]],
+      cta: ["All protection", "protection"]
+    }, {
+      verb: "We teach",
+      colour: "var(--pcs-ink)",
+      tint: "var(--pcs-gold-tint)",
+      icon: "users",
+      title: "Education",
+      body: "In-person events and plain-English articles, so you understand a decision before you make it.",
+      links: [["Empowerment Through Property", "empowerment-through-property"], ["Upcoming events", "events"], ["Articles and guides", "blog"], ["Mortgage calculator", "calculator"]],
+      cta: ["See our events", "events"]
     }];
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
@@ -61,82 +67,107 @@
       style: {
         margin: 0
       }
-    }, "Where are you starting from?"), /*#__PURE__*/React.createElement("p", {
+    }, "Not sure where to start?"), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body",
       style: {
         fontSize: 18,
         marginTop: 14
       }
-    }, "Mortgage advice, protection, and the know-how to use them, reviewed with you every year.")), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-grid-4",
+    }, "We work in three areas. Start with whichever you need now.")), /*#__PURE__*/React.createElement("div", {
+      className: "pcs-grid-3",
       style: {
         display: "grid",
-        gridTemplateColumns: "repeat(4,1fr)",
-        gap: 20
+        gridTemplateColumns: "repeat(3,1fr)",
+        gap: 22
       }
-    }, cards.map(c => /*#__PURE__*/React.createElement("a", {
-      key: c.title,
-      href: c.href,
-      className: "pcs-path-card",
+    }, areas.map(a => /*#__PURE__*/React.createElement("div", {
+      key: a.title,
       style: {
         background: "var(--surface-page)",
         border: "1px solid var(--border-subtle)",
-        borderRadius: 18,
-        padding: 26,
-        textDecoration: "none",
+        borderRadius: 20,
+        padding: 30,
         display: "flex",
         flexDirection: "column"
       }
-    }, /*#__PURE__*/React.createElement("h3", {
+    }, /*#__PURE__*/React.createElement("span", {
       style: {
-        font: "700 19px/1.25 var(--font-display)",
-        color: "var(--pcs-ink)",
-        margin: 0,
-        letterSpacing: "-.01em",
+        width: 48,
+        height: 48,
+        borderRadius: 14,
+        background: a.tint,
+        color: a.colour,
         display: "flex",
-        alignItems: "flex-start",
-        gap: 10
+        alignItems: "center",
+        justifyContent: "center"
       }
     }, /*#__PURE__*/React.createElement(Icon, {
-      name: c.icon,
-      size: 22,
+      name: a.icon,
+      size: 24
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "pcs-label",
       style: {
-        color: "var(--pcs-blue)",
-        flex: "none",
-        marginTop: 1
+        color: a.colour,
+        marginTop: 20
       }
-    }), c.title), /*#__PURE__*/React.createElement("p", {
+    }, a.verb), /*#__PURE__*/React.createElement("h3", {
+      style: {
+        font: "800 26px/1.1 var(--font-display)",
+        color: "var(--pcs-ink)",
+        margin: "6px 0 0",
+        letterSpacing: "-.015em"
+      }
+    }, a.title), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body",
       style: {
-        fontSize: 14.5,
-        margin: "10px 0 0"
+        fontSize: 15,
+        margin: "12px 0 0"
       }
-    }, c.body), /*#__PURE__*/React.createElement("span", {
+    }, a.body), /*#__PURE__*/React.createElement("ul", {
+      style: {
+        listStyle: "none",
+        padding: 0,
+        margin: "18px 0 0",
+        borderTop: "1px solid var(--border-subtle)"
+      }
+    }, a.links.map(([t, h]) => /*#__PURE__*/React.createElement("li", {
+      key: h,
+      style: {
+        borderBottom: "1px solid var(--border-subtle)"
+      }
+    }, /*#__PURE__*/React.createElement("a", {
+      href: h,
+      style: {
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        minHeight: 44,
+        font: "600 15px var(--font-sans)",
+        color: "var(--pcs-ink)",
+        textDecoration: "none"
+      }
+    }, t, " ", /*#__PURE__*/React.createElement(Icon, {
+      name: "arrowRight",
+      size: 15,
+      style: {
+        color: "var(--text-muted)"
+      }
+    }))))), /*#__PURE__*/React.createElement("a", {
+      href: a.cta[1],
       style: {
         marginTop: "auto",
-        paddingTop: 18,
-        font: "700 14px var(--font-sans)",
+        paddingTop: 22,
+        font: "700 15px var(--font-sans)",
         color: "var(--pcs-blue)",
         display: "inline-flex",
         alignItems: "center",
-        gap: 6
+        gap: 6,
+        textDecoration: "none"
       }
-    }, c.link, " ", /*#__PURE__*/React.createElement(Icon, {
+    }, a.cta[0], " ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
-      size: 15
-    }))))), /*#__PURE__*/React.createElement("p", {
-      className: "pcs-body",
-      style: {
-        fontSize: 15.5,
-        margin: "24px 0 0"
-      }
-    }, "Moving home or remortgaging? See ", /*#__PURE__*/React.createElement("a", {
-      href: "mortgages",
-      style: {
-        color: "var(--pcs-blue)",
-        fontWeight: 600
-      }
-    }, "all our mortgage advice"), ".")));
+      size: 16
+    })))))));
   }
   W.StartingPoint = StartingPoint;
 
