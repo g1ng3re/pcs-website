@@ -25,8 +25,8 @@
       icon: "home",
       title: "Mortgages",
       body: "Whole of market advice from Agreement in Principle (a lender's early indication of what it may lend) to completion, and a review before your deal ends.",
-      links: [["First-time buyers", "first-time-buyers"], ["Remortgage", "remortgage"], ["Buy-to-let and HMO", "buy-to-let"], ["Self-employed and complex cases", "self-employed"], ["Foreign nationals", "foreign-nationals"]],
-      cta: ["All mortgage advice", "mortgages"]
+      links: [["First-time buyers", "first-time-buyers"], ["Landlords and buy-to-let", "buy-to-let"], ["Self-employed and complex cases", "self-employed"]],
+      cta: ["All mortgage advice, including remortgage", "mortgages"]
     }, {
       verb: "We protect",
       colour: "var(--pcs-emerald-press, #0B7F56)",
@@ -34,8 +34,8 @@
       icon: "shield",
       title: "Protection",
       body: "Cover that keeps the mortgage and the bills paid if illness, injury or death stops your income. From across the UK protection market, reviewed every year.",
-      links: [["Life insurance", "life-insurance"], ["Critical illness", "critical-illness"], ["Income protection", "income-protection"], ["Buildings and contents", "buildings-contents"]],
-      cta: ["All protection", "protection"]
+      links: [["Life insurance", "life-insurance"], ["Income protection", "income-protection"], ["Critical illness", "critical-illness"]],
+      cta: ["All protection, including home insurance", "protection"]
     }, {
       verb: "We teach",
       colour: "var(--pcs-ink)",
@@ -43,7 +43,7 @@
       icon: "users",
       title: "Education",
       body: "In-person events and plain-English articles, so you understand a decision before you make it.",
-      links: [["Empowerment Through Property", "empowerment-through-property"], ["Upcoming events", "events"], ["Articles and guides", "blog"], ["Mortgage calculator", "calculator"]],
+      links: [["Empowerment Through Property", "empowerment-through-property"], ["All events", "events"], ["Articles and guides", "blog"]],
       cta: ["See our events", "events"]
     }];
     return /*#__PURE__*/React.createElement("section", {
@@ -104,17 +104,11 @@
     }, /*#__PURE__*/React.createElement(Icon, {
       name: a.icon,
       size: 24
-    })), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-label",
-      style: {
-        color: a.colour,
-        marginTop: 20
-      }
-    }, a.verb), /*#__PURE__*/React.createElement("h3", {
+    })), /*#__PURE__*/React.createElement("h3", {
       style: {
         font: "800 26px/1.1 var(--font-display)",
         color: "var(--pcs-ink)",
-        margin: "6px 0 0",
+        margin: "18px 0 0",
         letterSpacing: "-.015em"
       }
     }, a.title), /*#__PURE__*/React.createElement("p", {
@@ -290,7 +284,7 @@
     }, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
-        margin: "12px 0 0"
+        margin: 0
       }
     }, "Three steps, start to finish")), /*#__PURE__*/React.createElement("div", {
       ref: tlRef,
@@ -401,7 +395,7 @@
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
-        margin: "12px 0 0"
+        margin: 0
       }
     }, "Most brokers will not explain it. We will."), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body",
@@ -434,7 +428,7 @@
         flex: "none",
         marginTop: 1
       }
-    }), " ", t))), /*#__PURE__*/React.createElement(NewsletterSignup, null)), /*#__PURE__*/React.createElement("div", {
+    }), " ", t)))), /*#__PURE__*/React.createElement("div", {
       style: {
         background: "var(--surface-page)",
         border: "1px solid var(--border-subtle)",
@@ -511,11 +505,28 @@
         flexWrap: "wrap"
       }
     }, /*#__PURE__*/React.createElement(Button, {
-      href: "etp-birmingham"
-    }, "Register for Birmingham"), /*#__PURE__*/React.createElement(Button, {
       variant: "outline",
-      href: "empowerment-through-property"
-    }, "See Previous Editions"))))));
+      href: "etp-birmingham"
+    }, "Register for Birmingham"), /*#__PURE__*/React.createElement("a", {
+      href: "empowerment-through-property",
+      style: {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 6,
+        minHeight: 44,
+        font: "700 15px var(--font-sans)",
+        color: "var(--pcs-blue)",
+        textDecoration: "none"
+      }
+    }, "See Previous Editions ", /*#__PURE__*/React.createElement(Icon, {
+      name: "arrowRight",
+      size: 15
+    })))))), /*#__PURE__*/React.createElement("div", {
+      style: {
+        maxWidth: 1200,
+        margin: "0 auto"
+      }
+    }, /*#__PURE__*/React.createElement(NewsletterSignup, null)));
   }
   W.Education = Education;
 
@@ -598,7 +609,7 @@
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
-        margin: "12px 0 0"
+        margin: 0
       }
     }, "Upcoming events")), /*#__PURE__*/React.createElement(Button, {
       variant: "outline",
@@ -1005,11 +1016,15 @@
        doubled so the loop is seamless; the copy is hidden from screen readers.
        Off under reduced motion. */
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* Auto-scroll only where a mouse can hover to pause it. On touch screens the
+       reviews stay still and visitors swipe through them (4/12/2026). */
+    const canHover = !window.matchMedia || window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const autoplay = !reduceMotion && canHover;
     /* Keyboard focus inside the carousel pauses it. Ginger chose not to show
        a Pause / Play button (4/12/2026). */
     React.useEffect(() => {
       const el = trackRef.current;
-      if (!el || reduceMotion) return;
+      if (!el || !autoplay) return;
       const zone = el.parentElement;
       let paused = false,
         focused = false,
@@ -1079,8 +1094,7 @@
         el.removeEventListener("touchend", onTouchEnd);
       };
     }, []);
-    const avg = reviews.reduce((t, r) => t + r.rating, 0) / reviews.length;
-    const ratingLabel = `Rated ${avg.toFixed(1)} from ${reviews.length} Google reviews`;
+    const ratingLabel = `Rated ${W.GOOGLE_RATING.avg} from ${W.GOOGLE_RATING.count} Google reviews`;
     const scroll = dir => {
       const el = trackRef.current;
       if (!el) return;
@@ -1092,10 +1106,12 @@
       });
     };
     return /*#__PURE__*/React.createElement("section", {
+      id: "reviews",
       className: "reveal",
       style: {
         background: "var(--surface-page)",
-        padding: "88px 28px"
+        padding: "88px 28px",
+        scrollMarginTop: 80
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
@@ -1118,7 +1134,7 @@
     }, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
-        margin: "12px 0 0"
+        margin: 0
       }
     }, "What clients say")), /*#__PURE__*/React.createElement("a", {
       href: GOOGLE_REVIEWS_URL,
@@ -1170,14 +1186,15 @@
         display: "flex",
         gap: 22,
         overflowX: "auto",
-        padding: "4px 2px 10px",
+        padding: "4px 26px 10px",
+        scrollPaddingLeft: 26,
         overscrollBehaviorX: "contain",
         WebkitOverflowScrolling: "touch"
       }
     }, reviews.map((r, i) => /*#__PURE__*/React.createElement(ReviewCard, {
       key: i,
       r: r
-    })), !reduceMotion && reviews.map((r, i) => /*#__PURE__*/React.createElement(ReviewCard, {
+    })), autoplay && reviews.map((r, i) => /*#__PURE__*/React.createElement(ReviewCard, {
       key: "d" + i,
       r: r,
       dup: true
@@ -1225,12 +1242,17 @@
     const [sent, setSent] = React.useState(false);
     const [status, setStatus] = React.useState("idle");
     return /*#__PURE__*/React.createElement("div", {
+      className: "pcs-edu-grid",
       style: {
-        marginTop: 36,
-        paddingTop: 28,
-        borderTop: "1px solid var(--border-subtle)"
+        marginTop: 56,
+        paddingTop: 36,
+        borderTop: "1px solid var(--border-subtle)",
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: "18px 56px",
+        alignItems: "start"
       }
-    }, /*#__PURE__*/React.createElement("h3", {
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
       style: {
         font: "700 20px/1.2 var(--font-display)",
         letterSpacing: "-.01em",
@@ -1243,10 +1265,10 @@
         fontSize: 15.5,
         margin: "8px 0 0"
       }
-    }, "Mortgages, protection, market updates and upcoming events, explained plainly. Unsubscribe any time."), sent ? /*#__PURE__*/React.createElement("div", {
+    }, "Mortgages, protection, market updates and upcoming events, explained plainly. Unsubscribe any time.")), /*#__PURE__*/React.createElement("div", null, sent ? /*#__PURE__*/React.createElement("div", {
       role: "status",
       style: {
-        marginTop: 18,
+        marginTop: 0,
         padding: "14px 16px",
         borderRadius: 14,
         background: "var(--pcs-emerald-tint)",
@@ -1284,7 +1306,7 @@
         setSent(true);
       },
       style: {
-        marginTop: 16
+        marginTop: 0
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
@@ -1313,7 +1335,7 @@
       variant: "outline",
       disabled: status === "sending",
       "aria-busy": status === "sending"
-    }, status === "sending" ? "Subscribing…" : "Subscribe")), status === "error" && /*#__PURE__*/React.createElement(W.NewsletterError, null), /*#__PURE__*/React.createElement(W.PrivacyNote, null)));
+    }, status === "sending" ? "Subscribing…" : "Subscribe")), status === "error" && /*#__PURE__*/React.createElement(W.NewsletterError, null), /*#__PURE__*/React.createElement(W.PrivacyNote, null))));
   }
   W.NewsletterSignup = NewsletterSignup;
 

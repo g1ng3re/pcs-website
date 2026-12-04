@@ -950,11 +950,11 @@
       },
       "aria-label": "Property Clinic Solutions home"
     }, /*#__PURE__*/React.createElement("img", {
-      src: window.__resources && window.__resources.logoH || path("assets/logos/pcs-logo-horizontal.svg"),
+      src: window.__resources && window.__resources.logoH || path("assets/logos/pcs-logo-horizontal-web.svg"),
       alt: "Property Clinic Solutions",
       className: "pcs-logo",
       style: {
-        height: 38,
+        height: 44,
         transformOrigin: "left center",
         transform: scrolled ? "scale(.76)" : "none",
         transition: "transform .3s cubic-bezier(0.22, 1, 0.36, 1)"
@@ -1256,10 +1256,10 @@
         marginBottom: 8
       }
     }, /*#__PURE__*/React.createElement("img", {
-      src: window.__resources && window.__resources.logoH || path("assets/logos/pcs-logo-horizontal.svg"),
-      alt: "PCS",
+      src: window.__resources && window.__resources.logoH || path("assets/logos/pcs-logo-horizontal-web.svg"),
+      alt: "Property Clinic Solutions",
       style: {
-        height: 32
+        height: 38
       }
     }), /*#__PURE__*/React.createElement("button", {
       "aria-label": "Close menu",
@@ -1328,6 +1328,42 @@
      dark styles (.pcs-hero-dark and the blob/dot layers) live in site.css,
      which index.html does not load, so a dark hero here renders as white text
      on a light background. */
+  /* Google rating shown in the hero and the reviews header. Set by hand from the
+     Google profile, not counted from the reviews array, so it cannot drift from
+     what Google shows. Update count, average and checked date when reviews are added. */
+  const GOOGLE_RATING = {
+    avg: "5.0",
+    count: 21,
+    checked: "2026-12-04"
+  };
+  W.GOOGLE_RATING = GOOGLE_RATING;
+  function GoogleMark({
+    size = 18
+  }) {
+    return /*#__PURE__*/React.createElement("svg", {
+      width: size,
+      height: size,
+      viewBox: "0 0 48 48",
+      "aria-hidden": "true",
+      focusable: "false",
+      style: {
+        flex: "none"
+      }
+    }, /*#__PURE__*/React.createElement("path", {
+      fill: "#4285F4",
+      d: "M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"
+    }), /*#__PURE__*/React.createElement("path", {
+      fill: "#34A853",
+      d: "M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"
+    }), /*#__PURE__*/React.createElement("path", {
+      fill: "#FBBC05",
+      d: "M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"
+    }), /*#__PURE__*/React.createElement("path", {
+      fill: "#EA4335",
+      d: "M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"
+    }));
+  }
+  W.GoogleMark = GoogleMark;
   function Hero() {
     const {
       Button
@@ -1402,7 +1438,7 @@
         margin: "20px 0 0",
         animationDelay: ".42s"
       }
-    }, "A mortgage and protection brokerage based in South London, advising clients across the UK: first-time buyers, landlords, the self-employed and people with more complex circumstances. Support for this decision and the ones that follow."), /*#__PURE__*/React.createElement("div", {
+    }, "A South London mortgage and protection brokerage advising first-time buyers, landlords, the self-employed and complex cases across the UK. Support for this decision and the ones that follow."), /*#__PURE__*/React.createElement("div", {
       className: "pcs-hero-ctas",
       style: {
         display: "flex",
@@ -1417,7 +1453,7 @@
         name: "arrowRight",
         size: 18
       })
-    }, "Get Started"), /*#__PURE__*/React.createElement(Button, {
+    }, "Request Your Free Call"), /*#__PURE__*/React.createElement(Button, {
       size: "lg",
       variant: "outline",
       href: path("calculator"),
@@ -1425,10 +1461,28 @@
         name: "calculator",
         size: 18
       })
-    }, "See What You Could Borrow")), /*#__PURE__*/React.createElement("p", {
+    }, "See What You Could Borrow")), /*#__PURE__*/React.createElement("a", {
+      href: "#reviews",
+      style: {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        minHeight: 44,
+        marginTop: 10,
+        font: "600 14.5px var(--font-sans)",
+        color: "var(--pcs-ink)",
+        textDecoration: "none"
+      }
+    }, /*#__PURE__*/React.createElement(GoogleMark, null), " ", /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+      "aria-hidden": "true",
+      style: {
+        color: "#B8860B",
+        letterSpacing: 1
+      }
+    }, "★★★★★"), " ", GOOGLE_RATING.avg, " from ", GOOGLE_RATING.count, " Google reviews")), /*#__PURE__*/React.createElement("p", {
       role: "note",
       style: {
-        margin: "22px 0 0",
+        margin: "10px 0 0",
         maxWidth: 520,
         font: "500 13.5px/1.5 var(--font-sans)",
         color: "var(--text-muted)",
@@ -2051,10 +2105,10 @@
         gap: 40
       }
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("img", {
-      src: window.__resources && window.__resources.logoHRev || path("assets/logos/pcs-logo-horizontal-reversed.svg"),
+      src: window.__resources && window.__resources.logoHRev || path("assets/logos/pcs-logo-horizontal-reversed-web.svg"),
       alt: "Property Clinic Solutions",
       style: {
-        height: 40
+        height: 44
       }
     }), /*#__PURE__*/React.createElement("p", {
       style: {
