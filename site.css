@@ -480,3 +480,6 @@ section[style*="background: var(--pcs-emerald)"]:has(> .pcs-strip) { background:
 /* Cookie banner: shorter text on phones (4/12/2026) */
   .pcs-cookie__short { display: none; }
   @media (max-width: 600px) { .pcs-cookie__long { display: none; } .pcs-cookie__short { display: inline; } }
+
+/* Footer legal text: two columns on desktop, one on phones (4/12/2026) */
+  @media (max-width: 860px) { .pcs-footer-legal { grid-template-columns: 1fr !important; } }

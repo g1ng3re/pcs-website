@@ -2137,14 +2137,18 @@
         color: "rgba(255,255,255,.58)"
       }
     }, /*#__PURE__*/React.createElement("div", {
+      className: "pcs-footer-legal",
       style: {
-        maxWidth: "72ch"
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: "0 56px",
+        marginBottom: 14
       }
     }, /*#__PURE__*/React.createElement("p", {
       style: {
         margin: "0 0 10px"
       }
-    }, "Property Clinic Solutions Limited is an Appointed Representative of BSL Financial Services Ltd, which is authorised and regulated by the Financial Conduct Authority under FRN 816566. Property Clinic Solutions Limited is registered in England and Wales (company number 15630130). Registered office: 1 Mychell House, Pincott Road, London, SW19 2NN."), /*#__PURE__*/React.createElement("p", {
+    }, "Property Clinic Solutions Limited is an Appointed Representative of BSL Financial Services Ltd, which is authorised and regulated by the Financial Conduct Authority under FRN 816566. Property Clinic Solutions Limited is registered in England and Wales (company number 15630130). Registered office: 1 Mychell House, Pincott Road, London, SW19 2NN."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
       style: {
         margin: "0 0 10px"
       }
@@ -2158,9 +2162,9 @@
       }
     }, "Most buy-to-let mortgages are not regulated by the Financial Conduct Authority."), /*#__PURE__*/React.createElement("p", {
       style: {
-        margin: "0 0 14px"
+        margin: 0
       }
-    }, "If we cannot resolve a complaint, you may be entitled to refer it to the Financial Ombudsman Service. Full details are available on request and at financial-ombudsman.org.uk.")), /*#__PURE__*/React.createElement("p", {
+    }, "If we cannot resolve a complaint, you may be entitled to refer it to the Financial Ombudsman Service. Full details are available on request and at financial-ombudsman.org.uk."))), /*#__PURE__*/React.createElement("p", {
       style: {
         margin: 0,
         color: "rgba(255,255,255,.58)"
