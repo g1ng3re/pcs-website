@@ -88,9 +88,7 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .pcs-eyebrow { font: 700 12px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; }
 
 /* Marquee */
-.pcs-marquee { display: flex; width: max-content; animation: pcs-scroll 32s linear infinite; }
 .pcs-marquee-row { display: flex; align-items: center; }
-@keyframes pcs-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Announcement bar — scrolls by itself */
 
@@ -118,7 +116,6 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .pcs-count-pop { animation: pcs-pop .38s var(--ease-out); }
 
 /* Marquee pauses on hover */
-.pcs-marquee:hover { animation-play-state: paused; }
 
 /* FAQ accordion (CSS-only details/summary) */
 .faq { border: 1px solid var(--border-subtle); border-radius: 14px; background: #fff; overflow: hidden; }
@@ -149,7 +146,6 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   .pcs-mega-link svg, .pcs-foot-link, .pcs-social, .pcs-img-zoom img, .pcs-story-card,
   .pcs-path-card, .pcs-link-row svg { transition: none !important; transform: none !important; }
   .pcs-nav-btn::after { transition: none !important; }
-  .pcs-marquee { animation: none; }
   .faq .faq-body { transition: none; }
   .pcs-count-pop { animation: none !important; }
   * { scroll-behavior: auto !important; }
