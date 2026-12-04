@@ -266,19 +266,17 @@
   function Numbers() {
     const items = [{
       value: "500+",
-      label: "Clients helped"
+      label: "Clients helped by our advisers"
     }, {
       value: "90+",
-      label: "Lenders accessed"
+      label: "Lenders we can access"
     }, {
-      value: "12+",
-      label: "Community events delivered"
-    }, {
-      value: "5+",
-      label: "UK cities served"
+      value: "8",
+      label: "Property events run",
+      note: "Including Empowerment Through Property in Purley, Hammersmith and Manchester, plus online sessions"
     }];
     return /*#__PURE__*/React.createElement("section", {
-      className: "reveal pcs-spotlight",
+      className: "reveal",
       style: {
         background: "var(--pcs-ink)",
         padding: "72px 28px",
@@ -289,47 +287,48 @@
         maxWidth: 1200,
         margin: "0 auto"
       }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        maxWidth: 640,
-        marginBottom: 40
-      }
-    }, /*#__PURE__*/React.createElement(Eyebrow, {
-      color: "rgba(255,255,255,.7)"
-    }, "Track Record"), /*#__PURE__*/React.createElement("h2", {
+    }, /*#__PURE__*/React.createElement("h2", {
       style: {
         font: "800 36px/1.1 var(--font-display)",
         letterSpacing: "-.02em",
-        margin: "12px 0 0"
+        margin: "0 0 40px",
+        maxWidth: 640,
+        textWrap: "balance"
       }
-    }, "Real work. Real clients. Real outcomes.")), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-grid-4",
+    }, "The work so far"), /*#__PURE__*/React.createElement("div", {
+      className: "pcs-grid-3",
       style: {
         display: "grid",
-        gridTemplateColumns: "repeat(4,1fr)",
-        gap: 24
+        gridTemplateColumns: "repeat(3,1fr)",
+        gap: 32
       }
     }, items.map(it => /*#__PURE__*/React.createElement("div", {
       key: it.label,
       style: {
-        padding: "24px 0",
+        padding: "24px 0 0",
         borderTop: "2px solid rgba(255,255,255,.18)"
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         font: "800 54px/1 var(--font-display)",
         letterSpacing: "-.03em",
-        color: "#fff"
+        color: "#fff",
+        fontVariantNumeric: "tabular-nums"
       }
-    }, /*#__PURE__*/React.createElement(CountUp, {
-      value: it.value
-    })), /*#__PURE__*/React.createElement("div", {
+    }, it.value), /*#__PURE__*/React.createElement("div", {
       style: {
-        font: "600 15px var(--font-sans)",
-        color: "rgba(255,255,255,.72)",
+        font: "600 16px var(--font-sans)",
+        color: "rgba(255,255,255,.86)",
         marginTop: 12
       }
-    }, it.label))))));
+    }, it.label), it.note && /*#__PURE__*/React.createElement("p", {
+      style: {
+        font: "400 14.5px/1.55 var(--font-sans)",
+        color: "rgba(255,255,255,.72)",
+        margin: "8px 0 0",
+        maxWidth: 340
+      }
+    }, it.note))))));
   }
   W.Numbers = Numbers;
 
@@ -863,29 +862,6 @@
       d: "M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"
     }));
   }
-  function VerifiedTick() {
-    return /*#__PURE__*/React.createElement("svg", {
-      width: "16",
-      height: "16",
-      viewBox: "0 0 24 24",
-      "aria-label": "Verified",
-      style: {
-        flex: "none"
-      }
-    }, /*#__PURE__*/React.createElement("circle", {
-      cx: "12",
-      cy: "12",
-      r: "11",
-      fill: "#4285F4"
-    }), /*#__PURE__*/React.createElement("path", {
-      d: "M7 12.4l3.2 3.2L17 9",
-      fill: "none",
-      stroke: "#fff",
-      strokeWidth: "2.2",
-      strokeLinecap: "round",
-      strokeLinejoin: "round"
-    }));
-  }
 
   /* Relative "time ago" from a YYYY-MM-DD date, computed at render so review
      ages stay correct on their own as weeks pass (Google-style wording). */
@@ -974,7 +950,7 @@
     }, [0, 1, 2, 3, 4].map(i => /*#__PURE__*/React.createElement(Star, {
       key: i,
       on: i < (r.rating || 5)
-    }))), /*#__PURE__*/React.createElement(VerifiedTick, null)), /*#__PURE__*/React.createElement("p", {
+    })))), /*#__PURE__*/React.createElement("p", {
       ref: pRef,
       className: open ? "" : "pcs-rev-text",
       style: {

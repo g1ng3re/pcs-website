@@ -1,5 +1,5 @@
 /* PCS marketing site — structural parts: Photo, Header (mega-menu), Hero,
-   Marquee, TrustStrip, Footer, CookieBanner.
+   Marquee, Footer, CookieBanner.
    Composes design-system primitives from window.PCSDesignSystem_269f6d
    and icons from window.PCSIcons. Extends window.PCSHome. */
 (function () {
@@ -1479,47 +1479,6 @@
     }, "Regulated advice")))));
   }
   W.Hero = Hero;
-  function TrustStrip() {
-    const {
-      Icon
-    } = window.PCSIcons;
-    const items = ["Whole of Market", "90+ Lenders", "Regulated Advice"];
-    return /*#__PURE__*/React.createElement("section", {
-      className: "pcs-truststrip",
-      style: {
-        background: "#fff",
-        borderTop: "1px solid var(--border-subtle)",
-        borderBottom: "1px solid var(--border-subtle)"
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        maxWidth: 1200,
-        margin: "0 auto",
-        padding: "20px 28px",
-        display: "flex",
-        flexWrap: "wrap",
-        gap: "12px 34px",
-        justifyContent: "center",
-        alignItems: "center"
-      }
-    }, items.map(t => /*#__PURE__*/React.createElement("span", {
-      key: t,
-      style: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        font: "600 14.5px var(--font-sans)",
-        color: "var(--text-body)"
-      }
-    }, /*#__PURE__*/React.createElement(Icon, {
-      name: "checkCircle",
-      size: 18,
-      style: {
-        color: "var(--pcs-emerald)"
-      }
-    }), " ", t))));
-  }
-  W.TrustStrip = TrustStrip;
   function Marquee({
     items,
     tone = "ink"
