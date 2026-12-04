@@ -146,122 +146,6 @@
   }
   W.Services = Services;
 
-  /* 2 — Why PCS */
-  function WhyPCS() {
-    const {
-      Icon
-    } = window.PCSIcons;
-    const W2 = window.PCSHome;
-    const points = [{
-      icon: "shield",
-      title: "Regulated advice",
-      body: "Property Clinic Solutions is an Appointed Representative of BSL Financial Services Ltd, which is authorised and regulated by the Financial Conduct Authority."
-    }, {
-      icon: "scale",
-      title: "Whole of market access",
-      body: "90+ lenders and the full UK protection market. We choose what fits you, not what fits a panel."
-    }, {
-      icon: "users",
-      title: "Specialist in complex cases",
-      body: "Self-employed, contractor day rates, adverse credit, unusual properties. We regularly help clients with complex circumstances and assess every enquiry individually."
-    }, {
-      icon: "cap",
-      title: "Education built in",
-      body: "We teach our clients what most advisers will not. Through events, content, and one to one explanation."
-    }, {
-      icon: "calendar",
-      title: "Reviewed every year",
-      body: "Your mortgage and protection are not set and forget. We review your cover and rate annually so you stay on the right deal as life changes."
-    }];
-    return /*#__PURE__*/React.createElement("section", {
-      className: "reveal",
-      style: {
-        background: "#fff",
-        padding: "88px 28px"
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        maxWidth: 1200,
-        margin: "0 auto",
-        display: "grid",
-        gridTemplateColumns: ".82fr 1.18fr",
-        gap: 56,
-        alignItems: "start"
-      },
-      className: "pcs-why-grid"
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        position: "sticky",
-        top: 96
-      },
-      className: "pcs-why-head"
-    }, /*#__PURE__*/React.createElement(Eyebrow, null, "Why PCS"), /*#__PURE__*/React.createElement("h2", {
-      className: "pcs-h2",
-      style: {
-        margin: "12px 0 0"
-      }
-    }, "Advice you can trust. For life."), /*#__PURE__*/React.createElement("p", {
-      className: "pcs-body",
-      style: {
-        fontSize: 18,
-        marginTop: 14,
-        maxWidth: 380
-      }
-    }, "We are not a comparison website. We are not tied to a panel. We are a brokerage that stays with you across every transaction, every review, and every stage of your property journey."), /*#__PURE__*/React.createElement("div", {
-      style: {
-        marginTop: 26
-      }
-    }, /*#__PURE__*/React.createElement(W2.Photo, {
-      className: "pcs-img-zoom",
-      id: "why-home",
-      alt: "A beautifully renovated UK home interior",
-      h: 220,
-      radius: 20,
-      tone: "emerald"
-    }))), /*#__PURE__*/React.createElement("div", {
-      style: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 2
-      },
-      className: "pcs-why-points"
-    }, points.map((p, i) => /*#__PURE__*/React.createElement("div", {
-      key: p.title,
-      style: {
-        padding: "24px 22px",
-        borderTop: "1px solid var(--border-subtle)",
-        borderLeft: i % 2 ? "1px solid var(--border-subtle)" : "none"
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: {
-        width: 46,
-        height: 46,
-        borderRadius: 12,
-        background: "var(--pcs-blue-tint)",
-        color: "var(--pcs-blue)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center"
-      }
-    }, /*#__PURE__*/React.createElement(Icon, {
-      name: p.icon,
-      size: 22
-    })), /*#__PURE__*/React.createElement("h3", {
-      style: {
-        font: "700 18px/1.2 var(--font-display)",
-        color: "var(--pcs-ink)",
-        margin: "14px 0 0"
-      }
-    }, p.title), /*#__PURE__*/React.createElement("p", {
-      className: "pcs-body",
-      style: {
-        fontSize: 14.5,
-        margin: "8px 0 0"
-      }
-    }, p.body))))));
-  }
-  W.WhyPCS = WhyPCS;
-
   /* 3 — By the Numbers */
   function Numbers() {
     const items = [{
@@ -273,7 +157,7 @@
     }, {
       value: "8",
       label: "Property events run",
-      note: "Including Empowerment Through Property in Purley, Hammersmith and Manchester, plus online sessions"
+      note: "Including Empowerment Through Property in Croydon, Manchester and Hammersmith, plus online sessions"
     }];
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
@@ -344,7 +228,7 @@
       n: "1",
       icon: "phone",
       title: "Free call",
-      body: "A 15 to 30 minute conversation. We listen, ask the right questions, and tell you honestly whether we can help."
+      body: "A 15-minute conversation. We listen, ask the right questions, and tell you honestly whether we can help."
     }, {
       n: "2",
       icon: "search",
@@ -354,7 +238,7 @@
       n: "3",
       icon: "handshake",
       title: "We handle the rest",
-      body: "Application, paperwork, and lender liaison all the way to completion. Then we stay in touch and review your cover or rate annually."
+      body: "Application, paperwork, and chasing the lender all the way to completion. Then we stay in touch and review your cover or rate annually."
     }];
     const tlRef = React.useRef(null);
     const {
@@ -596,7 +480,7 @@
         fontSize: 15.5,
         margin: "12px 0 0"
       }
-    }, "The next two are planned for 2027, one in spring and one in autumn."), /*#__PURE__*/React.createElement("div", {
+    }, "Next: Birmingham, in 2027. Date and venue to be confirmed."), /*#__PURE__*/React.createElement("div", {
       style: {
         display: "flex",
         gap: 12,
@@ -607,8 +491,8 @@
       href: "empowerment-through-property"
     }, "See Previous Editions"), /*#__PURE__*/React.createElement(Button, {
       variant: "outline",
-      href: "empowerment-through-property#register"
-    }, "Join The List"))))));
+      href: "etp-birmingham"
+    }, "Register for Birmingham"))))));
   }
   W.Education = Education;
 
@@ -1296,19 +1180,19 @@
     const cards = [{
       icon: "key",
       title: "First-time buyer",
-      body: "From Agreement in Principle to keys in hand. We guide you through every step and teach you what to expect before you sign anything.",
+      body: "From Agreement in Principle (a lender's early indication of what it may lend) to keys in hand. We guide you through every step and teach you what to expect before you sign anything.",
       link: "Explore First-Time Buyer Mortgages",
       href: "first-time-buyers"
     }, {
       icon: "user",
       title: "Self-employed or complex case",
-      body: "Contractor day rates, limited company directors, multiple income streams, adverse credit. We have placed cases other brokers refused.",
+      body: "Contractor day rates, limited company directors, multiple income streams, past credit problems. We have placed cases other brokers refused.",
       link: "Explore Self-Employed Mortgages",
       href: "self-employed"
     }, {
       icon: "trendingUp",
       title: "Landlord or investor",
-      body: "Buy-to-let, HMOs, portfolio finance. Whole of market. We grow with you from your first BTL to your portfolio.",
+      body: "Buy-to-let, HMOs (houses in multiple occupation) and portfolio finance, whole of market. For first-time landlords and established portfolios alike.",
       link: "Explore Buy to Let",
       href: "buy-to-let"
     }, {
@@ -1480,7 +1364,7 @@
         font: "500 14.5px/1.5 var(--font-sans)",
         color: "var(--pcs-ink)"
       }
-    }, "Almost there. We have sent a confirmation email. Please click the link in it to complete your subscription (double opt-in).")) : /*#__PURE__*/React.createElement("form", {
+    }, "Almost there. We have sent a confirmation email. Click the link in it to finish subscribing.")) : /*#__PURE__*/React.createElement("form", {
       onSubmit: async e => {
         e.preventDefault();
         const fd = new FormData(e.target);

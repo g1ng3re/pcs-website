@@ -441,7 +441,7 @@
   }, {
     icon: "trendingUp",
     title: "Buy to Let",
-    desc: "Standard BTL, HMOs, limited company and portfolios.",
+    desc: "Standard buy-to-let, HMOs, limited company and portfolios.",
     href: "buy-to-let"
   }, {
     icon: "users",
@@ -1354,7 +1354,7 @@
         margin: "20px 0 0",
         animationDelay: ".42s"
       }
-    }, "Clear mortgage and protection advice for first-time buyers, homeowners, self-employed professionals, landlords and people with more complex circumstances. Support for this decision and the ones that follow."), /*#__PURE__*/React.createElement("div", {
+    }, "A mortgage and protection broker based in South London and Surrey, advising first-time buyers, landlords, the self-employed and people with more complex circumstances. Support for this decision and the ones that follow."), /*#__PURE__*/React.createElement("div", {
       className: "pcs-hero-anim pcs-hero-ctas",
       style: {
         display: "flex",
@@ -1378,7 +1378,15 @@
         name: "calendar",
         size: 18
       })
-    }, "See Upcoming Events")), /*#__PURE__*/React.createElement("p", {
+    }, "See Our Events")), /*#__PURE__*/React.createElement("p", {
+      className: "pcs-hero-anim",
+      style: {
+        margin: "14px 0 0",
+        font: "500 14.5px/1.5 var(--font-sans)",
+        color: "var(--text-body)",
+        animationDelay: ".54s"
+      }
+    }, "About two minutes, no obligation, and it will not affect your credit score."), /*#__PURE__*/React.createElement("p", {
       className: "pcs-hero-anim",
       style: {
         margin: "22px 0 0",
@@ -1450,7 +1458,7 @@
         font: "500 13px var(--font-sans)",
         color: "var(--text-muted)"
       }
-    }, "90+ lenders, not a panel"))), /*#__PURE__*/React.createElement("div", {
+    }, "90+ lenders, not a restricted list"))), /*#__PURE__*/React.createElement("div", {
       className: "pcs-hero-anim",
       style: {
         position: "absolute",
@@ -1889,7 +1897,7 @@
         fontSize: 15.5,
         margin: 0
       }
-    }, "We have sent a confirmation email. Please click the link in it to complete your subscription (double opt-in)."), /*#__PURE__*/React.createElement("div", {
+    }, "We have sent a confirmation email. Click the link in it to finish subscribing."), /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 20
       }
