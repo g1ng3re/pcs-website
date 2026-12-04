@@ -488,7 +488,7 @@
   }, {
     icon: "house2",
     title: "Remortgage",
-    desc: "Switch before you slip onto the standard variable rate.",
+    desc: "Switch before your deal ends and the lender's higher standard rate kicks in.",
     href: "remortgage"
   }, {
     icon: "trendingUp",
@@ -513,7 +513,7 @@
   }, {
     icon: "users",
     title: "Foreign Nationals",
-    desc: "Visa holders, settled status and ILR. A visa does not automatically prevent you from getting a mortgage.",
+    desc: "Visa holders, settled status and indefinite leave to remain (ILR). A visa does not automatically prevent you from getting a mortgage.",
     href: "foreign-nationals"
   }, {
     icon: "calculator",
@@ -737,7 +737,7 @@
         color: "#fff",
         whiteSpace: "nowrap"
       }
-    }, "Get started ", /*#__PURE__*/React.createElement(Icon, {
+    }, "Get Started ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
       size: 13
     })));
@@ -830,7 +830,7 @@
       href: path("get-started"),
       className: "pcs-actionbar__go",
       tabIndex: show ? 0 : -1
-    }, "Get started ", /*#__PURE__*/React.createElement(Icon, {
+    }, "Get Started ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
       size: 18
     })));
@@ -1394,7 +1394,15 @@
         color: "var(--pcs-ink)",
         animationDelay: ".38s"
       }
-    }, "We teach."))), /*#__PURE__*/React.createElement("p", {
+    }, "We teach.")), " ", /*#__PURE__*/React.createElement("span", {
+      className: "pcs-hero-line"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "pcs-hero-word",
+      style: {
+        color: "#8A6310",
+        animationDelay: ".52s"
+      }
+    }, "For life."))), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body pcs-hero-anim",
       style: {
         fontSize: 18.5,
@@ -1412,7 +1420,7 @@
       }
     }, /*#__PURE__*/React.createElement(Button, {
       size: "lg",
-      href: path("get-started"),
+      href: path("get-started?need=home"),
       rightIcon: /*#__PURE__*/React.createElement(Icon, {
         name: "arrowRight",
         size: 18
@@ -1420,18 +1428,18 @@
     }, "Get Started"), /*#__PURE__*/React.createElement(Button, {
       size: "lg",
       variant: "outline",
-      href: "#events",
+      href: path("calculator"),
       leftIcon: /*#__PURE__*/React.createElement(Icon, {
-        name: "calendar",
+        name: "calculator",
         size: 18
       })
-    }, "See Our Events")), /*#__PURE__*/React.createElement("p", {
+    }, "See What You Could Borrow")), /*#__PURE__*/React.createElement("p", {
       style: {
         margin: "14px 0 0",
         font: "500 14.5px/1.5 var(--font-sans)",
         color: "var(--text-body)"
       }
-    }, "About two minutes, no obligation, and it will not affect your credit score."), /*#__PURE__*/React.createElement("p", {
+    }, "Getting started takes about two minutes. No obligation, and no credit check at this stage."), /*#__PURE__*/React.createElement("p", {
       role: "note",
       style: {
         margin: "22px 0 0",
@@ -1449,13 +1457,13 @@
       }
     }, /*#__PURE__*/React.createElement(Photo, {
       className: "pcs-hero-photo",
-      id: "hero-townhouse",
-      alt: "A row of classic English red-brick Victorian townhouses",
+      id: "etp-room-front",
+      alt: "A full room listening to a speaker at an Empowerment Through Property session",
       h: 480,
       radius: 28,
       eager: true
     }), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-hero-anim",
+      className: "pcs-hero-anim pcs-hero-chip pcs-hero-chip--a",
       style: {
         position: "absolute",
         left: -22,
@@ -1497,7 +1505,7 @@
         color: "var(--text-muted)"
       }
     }, "90+ lenders, not a restricted list"))), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-hero-anim",
+      className: "pcs-hero-anim pcs-hero-chip pcs-hero-chip--b",
       style: {
         position: "absolute",
         right: -14,
@@ -1721,7 +1729,11 @@
         color: "var(--text-muted)",
         margin: "6px 0 0"
       }
-    }, "We use cookies to run the site and, with your consent, to understand how it is used. See our ", /*#__PURE__*/React.createElement("a", {
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "pcs-cookie__long"
+    }, "We use cookies to run the site and, with your consent, to understand how it is used. "), /*#__PURE__*/React.createElement("span", {
+      className: "pcs-cookie__short"
+    }, "Essential cookies only, unless you agree to more. "), "See our ", /*#__PURE__*/React.createElement("a", {
       href: path("cookie-policy"),
       style: {
         color: "var(--pcs-blue)",
@@ -1935,7 +1947,7 @@
         fontSize: 15.5,
         margin: 0
       }
-    }, "We have sent a confirmation email. Click the link in it to finish subscribing."), /*#__PURE__*/React.createElement("div", {
+    }, "If the address is right, a confirmation email is on its way: click the link in it to finish subscribing. Check your spam folder if it has not arrived in a few minutes."), /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 20
       }
@@ -2134,7 +2146,7 @@
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        maxWidth: "88ch"
+        maxWidth: "72ch"
       }
     }, /*#__PURE__*/React.createElement("p", {
       style: {

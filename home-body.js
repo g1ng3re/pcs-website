@@ -7,50 +7,43 @@
   const EVENTBRITE = W.EVENTBRITE;
   const CountUp = W.CountUp;
 
-  /* 1 — What We Do */
-  function Services() {
-    const {
-      Card
-    } = window.PCSDesignSystem_269f6d;
+  /* 1. Where are you starting from? One routing block, in the audience
+     priority order set in PRODUCT.md (4/12/2026). Replaced the separate
+     "Three services" grid and "Not sure where to start?" cards, which covered
+     the same ground. */
+  function StartingPoint() {
     const {
       Icon
     } = window.PCSIcons;
-    const items = [{
-      icon: "house2",
-      tone: "blue",
-      title: "Mortgages",
-      body: "For first-time buyers, remortgages, buy-to-let, self-employed, and complex cases. We search the whole UK market and recommend the deal that fits, not the easiest to process.",
-      link: "Explore Mortgages",
-      href: "mortgages"
+    const cards = [{
+      icon: "key",
+      title: "First-time buyer",
+      body: "From Agreement in Principle (a lender's early indication of what it may lend) to keys in hand. We explain each step before you sign anything.",
+      link: "First-time buyer mortgages",
+      href: "first-time-buyers"
+    }, {
+      icon: "trendingUp",
+      title: "Landlord or investor",
+      body: "Buy-to-let, HMOs (houses in multiple occupation), limited company and portfolio finance, whole of market. For first-time landlords and established portfolios alike.",
+      link: "Buy-to-let mortgages",
+      href: "buy-to-let"
+    }, {
+      icon: "user",
+      title: "Self-employed or complex case",
+      body: "Contractor day rates, limited company directors, several incomes, past credit problems or a UK visa. We assess every case individually, including ones turned down elsewhere.",
+      link: "Self-employed mortgages",
+      href: "self-employed"
     }, {
       icon: "shield",
-      tone: "emerald",
       title: "Protection",
-      body: "Life cover, critical illness, income protection, and home insurance, built around your real situation. Recommendations across the whole market, reviewed every year.",
-      link: "Explore Protection",
+      body: "Life cover, critical illness and income protection, from across the UK protection market and reviewed every year.",
+      link: "Protection",
       href: "protection"
-    }, {
-      icon: "cap",
-      tone: "gold",
-      title: "Education",
-      body: "In-person and online events on property, mortgages, credit, and protection. From free community evenings to ticketed deep-dive sessions taught by working professionals.",
-      link: "Explore Events",
-      href: "events"
     }];
-    const toneBg = {
-      blue: "var(--pcs-blue-tint)",
-      emerald: "var(--pcs-emerald-tint)",
-      gold: "var(--pcs-gold-tint)"
-    };
-    const toneFg = {
-      blue: "var(--pcs-blue)",
-      emerald: "var(--pcs-emerald)",
-      gold: "#8a6310"
-    };
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
       style: {
-        background: "var(--surface-page)",
+        background: "#fff",
         padding: "88px 28px"
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -61,77 +54,91 @@
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         maxWidth: 680,
-        marginBottom: 44
+        marginBottom: 40
       }
     }, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
-        margin: "12px 0 0"
+        margin: 0
       }
-    }, "Three services. One relationship. Built around you."), /*#__PURE__*/React.createElement("p", {
+    }, "Where are you starting from?"), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body",
       style: {
         fontSize: 18,
         marginTop: 14
       }
-    }, "Most brokers stop at the mortgage. We do not. We advise on the right deal, protect what matters, and teach you the things most advisers never explain.")), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-grid-3",
+    }, "Mortgage advice, protection, and the know-how to use them, reviewed with you every year.")), /*#__PURE__*/React.createElement("div", {
+      className: "pcs-grid-4",
       style: {
         display: "grid",
-        gridTemplateColumns: "repeat(3,1fr)",
-        gap: 22
+        gridTemplateColumns: "repeat(4,1fr)",
+        gap: 20
       }
-    }, items.map(it => /*#__PURE__*/React.createElement(Card, {
-      key: it.title,
-      interactive: true,
-      padding: 30
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "pcs-card-ico",
+    }, cards.map(c => /*#__PURE__*/React.createElement("a", {
+      key: c.title,
+      href: c.href,
+      className: "pcs-path-card",
       style: {
-        width: 56,
-        height: 56,
-        borderRadius: 15,
-        background: toneBg[it.tone],
-        color: toneFg[it.tone],
+        background: "var(--surface-page)",
+        border: "1px solid var(--border-subtle)",
+        borderRadius: 18,
+        padding: 26,
+        textDecoration: "none",
         display: "flex",
-        alignItems: "center",
-        justifyContent: "center"
+        flexDirection: "column"
+      }
+    }, /*#__PURE__*/React.createElement("h3", {
+      style: {
+        font: "700 19px/1.25 var(--font-display)",
+        color: "var(--pcs-ink)",
+        margin: 0,
+        letterSpacing: "-.01em",
+        display: "flex",
+        alignItems: "flex-start",
+        gap: 10
       }
     }, /*#__PURE__*/React.createElement(Icon, {
-      name: it.icon,
-      size: 28
-    })), /*#__PURE__*/React.createElement("h3", {
+      name: c.icon,
+      size: 22,
       style: {
-        font: "700 22px/1.2 var(--font-display)",
-        letterSpacing: "-.01em",
-        color: "var(--pcs-ink)",
-        margin: "18px 0 0"
+        color: "var(--pcs-blue)",
+        flex: "none",
+        marginTop: 1
       }
-    }, it.title), /*#__PURE__*/React.createElement("p", {
+    }), c.title), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body",
       style: {
-        fontSize: 15.5,
+        fontSize: 14.5,
         margin: "10px 0 0"
       }
-    }, it.body), /*#__PURE__*/React.createElement("a", {
-      href: it.href,
+    }, c.body), /*#__PURE__*/React.createElement("span", {
       style: {
         marginTop: "auto",
         paddingTop: 18,
-        font: "700 15px var(--font-sans)",
+        font: "700 14px var(--font-sans)",
         color: "var(--pcs-blue)",
         display: "inline-flex",
         alignItems: "center",
-        gap: 6,
-        textDecoration: "none"
-      },
-      className: "pcs-link-row"
-    }, it.link, " ", /*#__PURE__*/React.createElement(Icon, {
+        gap: 6
+      }
+    }, c.link, " ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
-      size: 16
-    })))))));
+      size: 15
+    }))))), /*#__PURE__*/React.createElement("p", {
+      className: "pcs-body",
+      style: {
+        fontSize: 15.5,
+        margin: "24px 0 0"
+      }
+    }, "Moving home or remortgaging? See ", /*#__PURE__*/React.createElement("a", {
+      href: "mortgages",
+      style: {
+        color: "var(--pcs-blue)",
+        fontWeight: 600
+      }
+    }, "all our mortgage advice"), ".")));
   }
-  W.Services = Services;
+  W.StartingPoint = StartingPoint;
 
   /* 3 — By the Numbers */
   function Numbers() {
@@ -236,7 +243,7 @@
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
       style: {
-        background: "var(--surface-page)",
+        background: "#fff",
         padding: "88px 28px"
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -254,7 +261,7 @@
       style: {
         margin: "12px 0 0"
       }
-    }, "Three steps, start to finish.")), /*#__PURE__*/React.createElement("div", {
+    }, "Three steps, start to finish")), /*#__PURE__*/React.createElement("div", {
       ref: tlRef,
       className: "pcs-timeline pcs-hww",
       style: {
@@ -322,7 +329,7 @@
       }
     }, /*#__PURE__*/React.createElement(Button, {
       size: "lg",
-      href: "get-started",
+      href: "get-started?need=home",
       rightIcon: /*#__PURE__*/React.createElement(Icon, {
         name: "arrowRight",
         size: 18
@@ -346,7 +353,7 @@
       id: "events",
       className: "reveal",
       style: {
-        background: "#fff",
+        background: "var(--surface-page)",
         padding: "88px 28px",
         scrollMarginTop: 80
       }
@@ -396,9 +403,9 @@
         flex: "none",
         marginTop: 1
       }
-    }), " ", t)))), /*#__PURE__*/React.createElement("div", {
+    }), " ", t))), /*#__PURE__*/React.createElement(NewsletterSignup, null)), /*#__PURE__*/React.createElement("div", {
       style: {
-        background: "var(--surface-page)",
+        background: "#fff",
         border: "1px solid var(--border-subtle)",
         borderRadius: 24,
         overflow: "hidden",
@@ -473,11 +480,11 @@
         flexWrap: "wrap"
       }
     }, /*#__PURE__*/React.createElement(Button, {
-      href: "empowerment-through-property"
-    }, "See Previous Editions"), /*#__PURE__*/React.createElement(Button, {
-      variant: "outline",
       href: "etp-birmingham"
-    }, "Register for Birmingham"))))));
+    }, "Register for Birmingham"), /*#__PURE__*/React.createElement(Button, {
+      variant: "outline",
+      href: "empowerment-through-property"
+    }, "See Previous Editions"))))));
   }
   W.Education = Education;
 
@@ -562,7 +569,7 @@
       style: {
         margin: "12px 0 0"
       }
-    }, "Upcoming events.")), /*#__PURE__*/React.createElement(Button, {
+    }, "Upcoming events")), /*#__PURE__*/React.createElement(Button, {
       variant: "outline",
       href: "events#upcoming",
       rightIcon: /*#__PURE__*/React.createElement(Icon, {
@@ -713,7 +720,8 @@
       width: "20",
       height: "20",
       viewBox: "0 0 48 48",
-      "aria-label": "Google review",
+      "aria-hidden": "true",
+      focusable: "false",
       style: {
         flex: "none"
       }
@@ -1040,6 +1048,8 @@
         el.removeEventListener("touchend", onTouchEnd);
       };
     }, []);
+    const avg = reviews.reduce((t, r) => t + r.rating, 0) / reviews.length;
+    const ratingLabel = `Rated ${avg.toFixed(1)} from ${reviews.length} Google reviews`;
     const scroll = dir => {
       const el = trackRef.current;
       if (!el) return;
@@ -1079,11 +1089,11 @@
       style: {
         margin: "12px 0 0"
       }
-    }, "What clients say.")), /*#__PURE__*/React.createElement("a", {
+    }, "What clients say")), /*#__PURE__*/React.createElement("a", {
       href: GOOGLE_REVIEWS_URL,
       target: "_blank",
       rel: "noopener",
-      "aria-label": "Rated 5.0 on Google, opens our Google profile in a new tab",
+      "aria-label": `${ratingLabel}, opens our Google profile in a new tab`,
       style: {
         display: "inline-flex",
         alignItems: "center",
@@ -1095,7 +1105,7 @@
         textDecorationColor: "var(--border-subtle)",
         textUnderlineOffset: 4
       }
-    }, /*#__PURE__*/React.createElement(GoogleG, null), " Rated 5.0 on Google")), /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement(GoogleG, null), " ", ratingLabel)), /*#__PURE__*/React.createElement("div", {
       style: {
         position: "relative"
       }
@@ -1171,125 +1181,9 @@
   }
   W.ClientStories = ClientStories;
 
-  /* 7 — Find Your Path */
-  function FindYourPath() {
-    const {
-      Icon
-    } = window.PCSIcons;
-    const cards = [{
-      icon: "key",
-      title: "First-time buyer",
-      body: "From Agreement in Principle (a lender's early indication of what it may lend) to keys in hand. We guide you through every step and teach you what to expect before you sign anything.",
-      link: "Explore First-Time Buyer Mortgages",
-      href: "first-time-buyers"
-    }, {
-      icon: "user",
-      title: "Self-employed or complex case",
-      body: "Contractor day rates, limited company directors, multiple income streams, past credit problems. We have placed cases other brokers refused.",
-      link: "Explore Self-Employed Mortgages",
-      href: "self-employed"
-    }, {
-      icon: "trendingUp",
-      title: "Landlord or investor",
-      body: "Buy-to-let, HMOs (houses in multiple occupation) and portfolio finance, whole of market. For first-time landlords and established portfolios alike.",
-      link: "Explore Buy to Let",
-      href: "buy-to-let"
-    }, {
-      icon: "shield",
-      title: "Protection first",
-      body: "Life cover, critical illness, income protection. Advice across the full UK protection market.",
-      link: "Explore Protection",
-      href: "protection"
-    }];
-    return /*#__PURE__*/React.createElement("section", {
-      className: "reveal",
-      style: {
-        background: "#fff",
-        padding: "88px 28px"
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        maxWidth: 1200,
-        margin: "0 auto"
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        maxWidth: 640,
-        marginBottom: 44
-      }
-    }, /*#__PURE__*/React.createElement("h2", {
-      className: "pcs-h2",
-      style: {
-        margin: "12px 0 0"
-      }
-    }, "Not sure where to start?")), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-grid-4",
-      style: {
-        display: "grid",
-        gridTemplateColumns: "repeat(4,1fr)",
-        gap: 20
-      }
-    }, cards.map(c => /*#__PURE__*/React.createElement("a", {
-      key: c.title,
-      href: c.href,
-      className: "pcs-path-card",
-      style: {
-        background: "var(--surface-page)",
-        border: "1px solid var(--border-subtle)",
-        borderRadius: 18,
-        padding: 26,
-        textDecoration: "none",
-        display: "flex",
-        flexDirection: "column"
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "pcs-card-ico",
-      style: {
-        width: 50,
-        height: 50,
-        borderRadius: 13,
-        background: "#fff",
-        border: "1px solid var(--border-subtle)",
-        color: "var(--pcs-blue)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center"
-      }
-    }, /*#__PURE__*/React.createElement(Icon, {
-      name: c.icon,
-      size: 24
-    })), /*#__PURE__*/React.createElement("h3", {
-      style: {
-        font: "700 19px/1.2 var(--font-display)",
-        color: "var(--pcs-ink)",
-        margin: "16px 0 0",
-        letterSpacing: "-.01em"
-      }
-    }, c.title), /*#__PURE__*/React.createElement("p", {
-      className: "pcs-body",
-      style: {
-        fontSize: 14.5,
-        margin: "8px 0 0"
-      }
-    }, c.body), /*#__PURE__*/React.createElement("span", {
-      style: {
-        marginTop: "auto",
-        paddingTop: 18,
-        font: "700 14px var(--font-sans)",
-        color: "var(--pcs-blue)",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6
-      }
-    }, c.link, " ", /*#__PURE__*/React.createElement(Icon, {
-      name: "arrowRight",
-      size: 15
-    })))))));
-  }
-  W.FindYourPath = FindYourPath;
-
-  /* 8 — Newsletter + 9 — Final CTA, combined band */
-  function Newsletter() {
+  /* Monthly email sign-up, sitting with the teaching content it belongs to
+     (moved out of the closing band on 4/12/2026 so the page ends on one ask). */
+  function NewsletterSignup() {
     const {
       Button,
       Input
@@ -1299,46 +1193,30 @@
     } = window.PCSIcons;
     const [sent, setSent] = React.useState(false);
     const [status, setStatus] = React.useState("idle");
-    return /*#__PURE__*/React.createElement("section", {
-      className: "reveal",
+    return /*#__PURE__*/React.createElement("div", {
       style: {
-        background: "var(--surface-page)",
-        padding: "88px 28px"
+        marginTop: 36,
+        paddingTop: 28,
+        borderTop: "1px solid var(--border-subtle)"
       }
-    }, /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("h3", {
       style: {
-        maxWidth: 1100,
-        margin: "0 auto",
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 24
-      },
-      className: "pcs-cta-grid"
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        background: "#fff",
-        border: "1px solid var(--border-subtle)",
-        borderRadius: 24,
-        padding: 36,
-        boxShadow: "var(--shadow-sm)"
-      }
-    }, /*#__PURE__*/React.createElement("h2", {
-      style: {
-        font: "800 30px/1.1 var(--font-display)",
-        letterSpacing: "-.02em",
+        font: "700 20px/1.2 var(--font-display)",
+        letterSpacing: "-.01em",
         color: "var(--pcs-ink)",
-        margin: "12px 0 0"
+        margin: 0
       }
-    }, "One email a month. Nothing more."), /*#__PURE__*/React.createElement("p", {
+    }, "One email a month"), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body",
       style: {
-        fontSize: 16,
-        marginTop: 12
+        fontSize: 15.5,
+        margin: "8px 0 0"
       }
-    }, "Mortgages, protection, market updates, and upcoming events. No spam. Unsubscribe any time."), sent ? /*#__PURE__*/React.createElement("div", {
+    }, "Mortgages, protection, market updates and upcoming events, explained plainly. Unsubscribe any time."), sent ? /*#__PURE__*/React.createElement("div", {
+      role: "status",
       style: {
-        marginTop: 22,
-        padding: "16px 18px",
+        marginTop: 18,
+        padding: "14px 16px",
         borderRadius: 14,
         background: "var(--pcs-emerald-tint)",
         display: "flex",
@@ -1349,7 +1227,7 @@
       name: "checkCircle",
       size: 22,
       style: {
-        color: "var(--pcs-emerald)",
+        color: "var(--pcs-emerald-press)",
         flex: "none",
         marginTop: 1
       }
@@ -1359,7 +1237,7 @@
         font: "500 14.5px/1.5 var(--font-sans)",
         color: "var(--pcs-ink)"
       }
-    }, "Almost there. We have sent a confirmation email. Click the link in it to finish subscribing.")) : /*#__PURE__*/React.createElement("form", {
+    }, "Almost there. If the address is right, a confirmation email is on its way: click the link in it to finish subscribing. Check your spam folder if it has not arrived in a few minutes.")) : /*#__PURE__*/React.createElement("form", {
       onSubmit: async e => {
         e.preventDefault();
         if (status === "sending") return;
@@ -1375,7 +1253,7 @@
         setSent(true);
       },
       style: {
-        marginTop: 22
+        marginTop: 16
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
@@ -1401,20 +1279,43 @@
     })), /*#__PURE__*/React.createElement(Button, {
       type: "submit",
       size: "lg",
+      variant: "outline",
       disabled: status === "sending",
       "aria-busy": status === "sending"
-    }, status === "sending" ? "Subscribing…" : "Subscribe")), status === "error" && /*#__PURE__*/React.createElement(W.NewsletterError, null), /*#__PURE__*/React.createElement(W.PrivacyNote, null))), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-spotlight",
+    }, status === "sending" ? "Subscribing…" : "Subscribe")), status === "error" && /*#__PURE__*/React.createElement(W.NewsletterError, null), /*#__PURE__*/React.createElement(W.PrivacyNote, null)));
+  }
+  W.NewsletterSignup = NewsletterSignup;
+
+  /* Closing band: one ask, full width. */
+  function FinalCTA() {
+    const {
+      Button
+    } = window.PCSDesignSystem_269f6d;
+    const {
+      Icon
+    } = window.PCSIcons;
+    return /*#__PURE__*/React.createElement("section", {
+      className: "reveal",
       style: {
+        background: "#fff",
+        padding: "88px 28px"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "pcs-spotlight pcs-final-cta",
+      style: {
+        maxWidth: 1200,
+        margin: "0 auto",
         background: "var(--pcs-blue)",
-        borderRadius: 24,
-        padding: 36,
+        borderRadius: 28,
+        padding: "56px 56px",
         color: "#fff",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
         position: "relative",
-        overflow: "hidden"
+        overflow: "hidden",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: "28px 48px",
+        flexWrap: "wrap"
       }
     }, /*#__PURE__*/React.createElement("img", {
       src: window.__resources && window.__resources.logoSymbolWhite || "assets/logos/pcs-symbol-white.svg",
@@ -1423,38 +1324,40 @@
       style: {
         position: "absolute",
         right: -30,
-        bottom: -30,
-        width: 200,
-        opacity: .14
+        bottom: -40,
+        width: 240,
+        opacity: .12
       }
-    }), /*#__PURE__*/React.createElement("h2", {
+    }), /*#__PURE__*/React.createElement("div", {
       style: {
-        font: "800 34px/1.08 var(--font-display)",
+        position: "relative",
+        maxWidth: 620
+      }
+    }, /*#__PURE__*/React.createElement("h2", {
+      style: {
+        font: "800 clamp(30px, 4vw, 42px)/1.06 var(--font-display)",
         letterSpacing: "-.02em",
-        margin: "12px 0 0"
+        margin: 0
       }
     }, "Ready to talk?"), /*#__PURE__*/React.createElement("p", {
       style: {
-        font: "400 17px/1.55 var(--font-sans)",
+        font: "400 18px/1.55 var(--font-sans)",
         color: "rgba(255,255,255,.9)",
-        marginTop: 14,
-        maxWidth: 380,
-        position: "relative"
+        margin: "14px 0 0"
       }
-    }, "Free 15-minute call. We will tell you honestly whether we can help."), /*#__PURE__*/React.createElement("div", {
+    }, "Free 15-minute call. We will tell you honestly whether we can help, and what happens next.")), /*#__PURE__*/React.createElement("div", {
       style: {
-        marginTop: 26,
         position: "relative"
       }
     }, /*#__PURE__*/React.createElement(Button, {
       size: "lg",
       className: "pcs-btn--onblue",
-      href: "get-started",
+      href: "get-started?need=home",
       rightIcon: /*#__PURE__*/React.createElement(Icon, {
         name: "arrowRight",
         size: 18
       })
-    }, "Get Started")))));
+    }, "Get Started"))));
   }
-  W.Newsletter = Newsletter;
+  W.FinalCTA = FinalCTA;
 })();
