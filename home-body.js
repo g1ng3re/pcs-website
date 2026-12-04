@@ -332,6 +332,127 @@
   }
   W.Numbers = Numbers;
 
+  /* Who you will speak to. Names, roles and facts come from the About page
+     (MeetEmmanuel and TEAM in about.html); keep the two in step. Only people
+     signed off to advise appear here, so Shebuel (Administrator) does not. */
+  function Advisers() {
+    const {
+      Icon
+    } = window.PCSIcons;
+    const Photo = W.Photo;
+    const people = [{
+      img: "emmanuel",
+      pos: "50% 12%",
+      name: "Emmanuel Olukotun",
+      role: "Founder and Director",
+      line: "CeMAP qualified mortgage and protection adviser, with more than 15 years across the public and private sectors."
+    }, {
+      img: "ginger",
+      pos: "50% 24%",
+      name: "Franklyn Ginger-Eke",
+      role: "Protection Adviser",
+      line: "Advises on life cover, income protection and critical illness, and runs the annual reviews that keep cover up to date."
+    }];
+    return /*#__PURE__*/React.createElement("section", {
+      className: "reveal",
+      style: {
+        background: "#fff",
+        padding: "88px 28px"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "pcs-advisers",
+      style: {
+        maxWidth: 1200,
+        margin: "0 auto",
+        display: "grid",
+        gridTemplateColumns: "minmax(0,.8fr) minmax(0,1.2fr)",
+        gap: "40px 64px",
+        alignItems: "end"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        maxWidth: 420
+      }
+    }, /*#__PURE__*/React.createElement("h2", {
+      className: "pcs-h2",
+      style: {
+        margin: 0,
+        textWrap: "balance"
+      }
+    }, "Who you will speak to."), /*#__PURE__*/React.createElement("p", {
+      className: "pcs-body",
+      style: {
+        fontSize: 17,
+        margin: "16px 0 0"
+      }
+    }, "Your free call is with one of our advisers, not a call centre. The same team stays with you from the first conversation to the annual review."), /*#__PURE__*/React.createElement("a", {
+      href: "about",
+      className: "pcs-link-row",
+      style: {
+        marginTop: 22,
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 7,
+        minHeight: 44,
+        font: "700 15px var(--font-sans)",
+        color: "var(--pcs-blue)",
+        textDecoration: "none"
+      }
+    }, "Meet the whole team ", /*#__PURE__*/React.createElement(Icon, {
+      name: "arrowRight",
+      size: 17
+    }))), /*#__PURE__*/React.createElement("div", {
+      className: "pcs-adv-list",
+      style: {
+        display: "grid",
+        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+        gap: 28
+      }
+    }, people.map(m => /*#__PURE__*/React.createElement("figure", {
+      key: m.name,
+      className: "pcs-adv",
+      style: {
+        margin: 0
+      }
+    }, /*#__PURE__*/React.createElement(Photo, {
+      className: "pcs-adv-photo",
+      id: m.img,
+      alt: m.name + ", " + m.role,
+      radius: 20,
+      tone: "blue",
+      pos: m.pos,
+      style: {
+        height: "auto",
+        aspectRatio: "4 / 5"
+      }
+    }), /*#__PURE__*/React.createElement("figcaption", {
+      className: "pcs-adv-cap",
+      style: {
+        marginTop: 18
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        font: "700 20px/1.2 var(--font-display)",
+        color: "var(--pcs-ink)",
+        letterSpacing: "-.01em"
+      }
+    }, m.name), /*#__PURE__*/React.createElement("div", {
+      style: {
+        font: "600 15px var(--font-sans)",
+        color: "var(--pcs-emerald-press)",
+        marginTop: 4
+      }
+    }, m.role), /*#__PURE__*/React.createElement("p", {
+      style: {
+        font: "400 15px/1.6 var(--font-sans)",
+        color: "var(--text-body)",
+        margin: "10px 0 0",
+        maxWidth: 320
+      }
+    }, m.line)))))));
+  }
+  W.Advisers = Advisers;
+
   /* 4 — How We Work */
   function HowWeWork() {
     const {
