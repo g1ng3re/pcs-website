@@ -1354,7 +1354,7 @@
         margin: "20px 0 0",
         animationDelay: ".42s"
       }
-    }, "A mortgage and protection broker based in South London and Surrey, advising first-time buyers, landlords, the self-employed and people with more complex circumstances. Support for this decision and the ones that follow."), /*#__PURE__*/React.createElement("div", {
+    }, "A mortgage and protection brokerage based in South London and Surrey, advising first-time buyers, landlords, the self-employed and people with more complex circumstances. Support for this decision and the ones that follow."), /*#__PURE__*/React.createElement("div", {
       className: "pcs-hero-anim pcs-hero-ctas",
       style: {
         display: "flex",
