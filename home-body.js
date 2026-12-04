@@ -981,15 +981,35 @@
        doubled so the loop is seamless; the copy is hidden from screen readers.
        Off under reduced motion. */
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* A visible Pause / Play button (WCAG 2.2.2): hover and touch pauses are
+       not enough for keyboard and switch users. Keyboard focus inside the
+       carousel also pauses it. */
+    const [playing, setPlaying] = React.useState(true);
+    const playingRef = React.useRef(true);
+    React.useEffect(() => {
+      playingRef.current = playing;
+    }, [playing]);
     React.useEffect(() => {
       const el = trackRef.current;
       if (!el || reduceMotion) return;
       const zone = el.parentElement;
       let paused = false,
+        focused = false,
         raf,
         pos = el.scrollLeft,
         last = performance.now(),
         resumeT;
+      const onFocusIn = () => {
+        focused = true;
+      };
+      const onFocusOut = e => {
+        if (!zone.contains(e.relatedTarget)) {
+          focused = false;
+          pos = el.scrollLeft;
+        }
+      };
+      zone.addEventListener("focusin", onFocusIn);
+      zone.addEventListener("focusout", onFocusOut);
       const pause = () => {
         clearTimeout(resumeT);
         paused = true;
@@ -1020,7 +1040,7 @@
       const tick = now => {
         const dt = Math.min(64, now - last);
         last = now;
-        if (!paused) {
+        if (!paused && !focused && playingRef.current) {
           if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
           pos += dt * 0.035;
           const half = el.scrollWidth / 2;
@@ -1035,6 +1055,8 @@
         clearTimeout(resumeT);
         zone.removeEventListener("pointerenter", onEnter);
         zone.removeEventListener("pointerleave", onLeave);
+        zone.removeEventListener("focusin", onFocusIn);
+        zone.removeEventListener("focusout", onFocusOut);
         el.removeEventListener("touchstart", onTouchStart);
         el.removeEventListener("touchend", onTouchEnd);
       };
@@ -1143,7 +1165,12 @@
       dup: true
     })))), /*#__PURE__*/React.createElement("div", {
       style: {
-        marginTop: 26
+        marginTop: 26,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 16,
+        flexWrap: "wrap"
       }
     }, /*#__PURE__*/React.createElement("a", {
       href: GOOGLE_REVIEWS_URL,
@@ -1161,7 +1188,51 @@
     }, "See all our reviews on Google ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
       size: 17
-    }))), /*#__PURE__*/React.createElement("p", {
+    })), !reduceMotion && /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: () => setPlaying(p => !p),
+      "aria-pressed": !playing,
+      style: {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        minHeight: 44,
+        padding: "0 16px",
+        background: "#fff",
+        border: "1px solid var(--border-subtle)",
+        borderRadius: 999,
+        cursor: "pointer",
+        font: "600 14px var(--font-sans)",
+        color: "var(--pcs-ink)"
+      }
+    }, playing ? /*#__PURE__*/React.createElement("svg", {
+      width: "14",
+      height: "14",
+      viewBox: "0 0 24 24",
+      "aria-hidden": "true"
+    }, /*#__PURE__*/React.createElement("rect", {
+      x: "6",
+      y: "4",
+      width: "4",
+      height: "16",
+      rx: "1",
+      fill: "currentColor"
+    }), /*#__PURE__*/React.createElement("rect", {
+      x: "14",
+      y: "4",
+      width: "4",
+      height: "16",
+      rx: "1",
+      fill: "currentColor"
+    })) : /*#__PURE__*/React.createElement("svg", {
+      width: "14",
+      height: "14",
+      viewBox: "0 0 24 24",
+      "aria-hidden": "true"
+    }, /*#__PURE__*/React.createElement("path", {
+      d: "M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z",
+      fill: "currentColor"
+    })), playing ? "Pause reviews" : "Play reviews")), /*#__PURE__*/React.createElement("p", {
       style: {
         font: "400 13px/1.6 var(--font-sans)",
         color: "var(--text-muted)",
@@ -1299,6 +1370,7 @@
       Icon
     } = window.PCSIcons;
     const [sent, setSent] = React.useState(false);
+    const [status, setStatus] = React.useState("idle");
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
       style: {
@@ -1367,19 +1439,16 @@
     }, "Almost there. We have sent a confirmation email. Click the link in it to finish subscribing.")) : /*#__PURE__*/React.createElement("form", {
       onSubmit: async e => {
         e.preventDefault();
-        const fd = new FormData(e.target);
-        fd.append("email_address_check", ""); // Brevo honeypot — must stay empty
-        fd.append("locale", "en");
-        try {
-          // Fire-and-forget post to Brevo. mode:"no-cors" avoids the
-          // cross-origin block; Brevo sends the double opt-in email and
-          // only adds the contact once they confirm via that email.
-          await fetch(window.PCSHome.BREVO_NEWSLETTER_URL, {
-            method: "POST",
-            mode: "no-cors",
-            body: fd
-          });
-        } catch (err) {}
+        if (status === "sending") return;
+        setStatus("sending");
+        // Brevo sends the confirmation email and only adds the contact
+        // once they click it. See W.subscribeNewsletter in home-parts.jsx.
+        const ok = await W.subscribeNewsletter(e.target);
+        if (!ok) {
+          setStatus("error");
+          return;
+        }
+        setStatus("idle");
         setSent(true);
       },
       style: {
@@ -1408,14 +1477,10 @@
       })
     })), /*#__PURE__*/React.createElement(Button, {
       type: "submit",
-      size: "lg"
-    }, "Subscribe")), /*#__PURE__*/React.createElement("p", {
-      style: {
-        font: "400 12.5px var(--font-sans)",
-        color: "var(--text-muted)",
-        margin: "12px 0 0"
-      }
-    }, "By subscribing you agree to our Privacy Policy."))), /*#__PURE__*/React.createElement("div", {
+      size: "lg",
+      disabled: status === "sending",
+      "aria-busy": status === "sending"
+    }, status === "sending" ? "Subscribing…" : "Subscribe")), status === "error" && /*#__PURE__*/React.createElement(W.NewsletterError, null), /*#__PURE__*/React.createElement(W.PrivacyNote, null))), /*#__PURE__*/React.createElement("div", {
       className: "pcs-spotlight",
       style: {
         background: "var(--pcs-blue)",

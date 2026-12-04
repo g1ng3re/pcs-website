@@ -138,6 +138,58 @@
   const BREVO_NEWSLETTER_URL = "https://c781fac4.sibforms.com/serve/MUIFACFLwA9tG6K2st4h_ItOJxsNbHLveaCEKOFPZNvIazvaLT2FeVi8B7Iy5NcEHFz8Htt7zRhwTuksYaXc7BU-aFHhxojW-QoczOiDlJfXLAL9imdp5rhsLZDa3AGfG1Wqc7L21-MSee3jmUphcbszI0Qvceo-AbZY049sFRXZSKSRsKpvIPGJxlBdh0XShgUBxTjfoqRFDWrxgw==";
   W.BREVO_NEWSLETTER_URL = BREVO_NEWSLETTER_URL;
 
+  /* Newsletter sign-up shared by the home section and the popup. Brevo only
+     answers no-cors, so the reply cannot be read: a network failure (offline,
+     blocked, timed out) is the one error we can detect, and it returns false so
+     the form can say so and keep the email. */
+  W.subscribeNewsletter = async function (form) {
+    const fd = new FormData(form);
+    fd.append("email_address_check", ""); // Brevo honeypot: must stay empty
+    fd.append("locale", "en");
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const t = ctrl && setTimeout(() => ctrl.abort(), 15000);
+    try {
+      await fetch(BREVO_NEWSLETTER_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: fd,
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      return true;
+    } catch (err) {
+      return false;
+    } finally {
+      if (t) clearTimeout(t);
+    }
+  };
+  W.NewsletterError = function () {
+    return /*#__PURE__*/React.createElement("p", {
+      role: "alert",
+      style: {
+        font: "500 14px/1.5 var(--font-sans)",
+        color: "#9c241b",
+        margin: "12px 0 0"
+      }
+    }, "That did not go through. Check your connection and try again.");
+  };
+  W.PrivacyNote = function ({
+    size = 12.5
+  }) {
+    return /*#__PURE__*/React.createElement("p", {
+      style: {
+        font: "400 " + size + "px/1.5 var(--font-sans)",
+        color: "var(--text-muted)",
+        margin: "12px 0 0"
+      }
+    }, "By subscribing you agree to our ", /*#__PURE__*/React.createElement("a", {
+      href: path("privacy"),
+      style: {
+        color: "var(--pcs-blue)",
+        fontWeight: 600
+      }
+    }, "Privacy Policy"), ". We will email you a link to confirm.");
+  };
+
   /* Google Analytics 4 — loaded only after the visitor accepts the "Statistics"
      cookie (GDPR). Cookieless Cloudflare analytics loads separately via the
      beacon in each page's <head>. */
@@ -642,17 +694,16 @@
       setShow(false);
     };
     if (!show) return null;
-    const Seg = ({
-      hidden
-    }) => /*#__PURE__*/React.createElement("span", {
+    /* Static since 4/12/2026: the scrolling loop could not be paused by
+       keyboard or touch users (WCAG 2.2.2). One copy, centred; the long line
+       is swapped for a short one on phones. */
+    const Seg = () => /*#__PURE__*/React.createElement("span", {
       className: "pcs-ann__seg",
-      "aria-hidden": hidden ? "true" : undefined,
       style: {
         display: "inline-flex",
         alignItems: "center",
         gap: 12,
         padding: "0 14px",
-        whiteSpace: "nowrap",
         font: "600 14px var(--font-sans)",
         color: "rgba(255,255,255,.92)"
       }
@@ -670,24 +721,26 @@
     }, /*#__PURE__*/React.createElement(Icon, {
       name: "phone",
       size: 13
-    }), " Free consultation"), /*#__PURE__*/React.createElement("span", null, "Talk to an adviser for 15 minutes at no cost"), /*#__PURE__*/React.createElement("span", {
+    }), " Free consultation"), /*#__PURE__*/React.createElement("span", {
+      className: "pcs-ann__long"
+    }, "Talk to an adviser for 15 minutes at no cost"), /*#__PURE__*/React.createElement("span", {
+      className: "pcs-ann__short",
+      style: {
+        whiteSpace: "nowrap"
+      }
+    }, "Free 15-minute adviser call"), /*#__PURE__*/React.createElement("span", {
       style: {
         display: "inline-flex",
         alignItems: "center",
         gap: 5,
         fontWeight: 700,
-        color: "#fff"
+        color: "#fff",
+        whiteSpace: "nowrap"
       }
     }, "Get started ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
       size: 13
-    })), /*#__PURE__*/React.createElement("span", {
-      style: {
-        color: "var(--pcs-gold)",
-        padding: "0 4px"
-      },
-      "aria-hidden": "true"
-    }, "·"));
+    })));
     return /*#__PURE__*/React.createElement("aside", {
       "aria-label": "Announcement",
       style: {
@@ -703,18 +756,13 @@
         textDecoration: "none"
       }
     }, /*#__PURE__*/React.createElement("div", {
-      className: "pcs-annmarquee",
+      className: "pcs-ann__row",
       style: {
         display: "flex",
-        width: "max-content",
-        padding: "9px 0"
+        justifyContent: "center",
+        padding: "9px 42px"
       }
-    }, Array.from({
-      length: 6
-    }).map((_, i) => /*#__PURE__*/React.createElement(Seg, {
-      key: i,
-      hidden: i > 0
-    })))), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement(Seg, null))), /*#__PURE__*/React.createElement("button", {
       "aria-label": "Dismiss announcement",
       onClick: dismiss,
       className: "pcs-ann__close",
@@ -1723,7 +1771,6 @@
       onClick: acceptAll
     }, "Accept all"), /*#__PURE__*/React.createElement(Button, {
       size: "sm",
-      variant: "outline",
       onClick: rejectAll
     }, "Reject all"), !expanded ? /*#__PURE__*/React.createElement(Button, {
       size: "sm",
@@ -1754,6 +1801,7 @@
     } = window.PCSIcons;
     const [open, setOpen] = React.useState(false);
     const [sent, setSent] = React.useState(false);
+    const [status, setStatus] = React.useState("idle");
     const dialogRef = React.useRef(null);
     const dismiss = React.useCallback(() => {
       setOpen(false);
@@ -1925,19 +1973,17 @@
     }, "Mortgages, protection, market updates, and upcoming events. No spam. Unsubscribe any time."), /*#__PURE__*/React.createElement("form", {
       onSubmit: async e => {
         e.preventDefault();
-        const fd = new FormData(e.target);
-        fd.append("email_address_check", "");
-        fd.append("locale", "en");
-        try {
-          await fetch(window.PCSHome.BREVO_NEWSLETTER_URL, {
-            method: "POST",
-            mode: "no-cors",
-            body: fd
-          });
-        } catch (err) {}
+        if (status === "sending") return;
+        setStatus("sending");
+        const ok = await W.subscribeNewsletter(e.target);
+        if (!ok) {
+          setStatus("error");
+          return;
+        }
         try {
           localStorage.setItem(NP_KEY, "1");
         } catch (err) {}
+        setStatus("idle");
         setSent(true);
       },
       style: {
@@ -1962,19 +2008,17 @@
       }
     }, /*#__PURE__*/React.createElement(Button, {
       type: "submit",
-      size: "lg"
-    }, "Subscribe"), /*#__PURE__*/React.createElement(Button, {
+      size: "lg",
+      disabled: status === "sending",
+      "aria-busy": status === "sending"
+    }, status === "sending" ? "Subscribing…" : "Subscribe"), /*#__PURE__*/React.createElement(Button, {
       type: "button",
       variant: "ghost",
       size: "lg",
       onClick: dismiss
-    }, "No thanks")), /*#__PURE__*/React.createElement("p", {
-      style: {
-        font: "400 12px var(--font-sans)",
-        color: "var(--text-muted)",
-        margin: "12px 0 0"
-      }
-    }, "By subscribing you agree to our Privacy Policy.")))));
+    }, "No thanks")), status === "error" && /*#__PURE__*/React.createElement(W.NewsletterError, null), /*#__PURE__*/React.createElement(W.PrivacyNote, {
+      size: 12.5
+    })))));
   }
   W.NewsletterPopup = NewsletterPopup;
   function Footer() {
