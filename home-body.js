@@ -981,14 +981,8 @@
        doubled so the loop is seamless; the copy is hidden from screen readers.
        Off under reduced motion. */
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /* A visible Pause / Play button (WCAG 2.2.2): hover and touch pauses are
-       not enough for keyboard and switch users. Keyboard focus inside the
-       carousel also pauses it. */
-    const [playing, setPlaying] = React.useState(true);
-    const playingRef = React.useRef(true);
-    React.useEffect(() => {
-      playingRef.current = playing;
-    }, [playing]);
+    /* Keyboard focus inside the carousel pauses it. Ginger chose not to show
+       a Pause / Play button (4/12/2026). */
     React.useEffect(() => {
       const el = trackRef.current;
       if (!el || reduceMotion) return;
@@ -1040,7 +1034,7 @@
       const tick = now => {
         const dt = Math.min(64, now - last);
         last = now;
-        if (!paused && !focused && playingRef.current) {
+        if (!paused && !focused) {
           if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
           pos += dt * 0.035;
           const half = el.scrollWidth / 2;
@@ -1165,12 +1159,7 @@
       dup: true
     })))), /*#__PURE__*/React.createElement("div", {
       style: {
-        marginTop: 26,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 16,
-        flexWrap: "wrap"
+        marginTop: 26
       }
     }, /*#__PURE__*/React.createElement("a", {
       href: GOOGLE_REVIEWS_URL,
@@ -1188,51 +1177,7 @@
     }, "See all our reviews on Google ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
       size: 17
-    })), !reduceMotion && /*#__PURE__*/React.createElement("button", {
-      type: "button",
-      onClick: () => setPlaying(p => !p),
-      "aria-pressed": !playing,
-      style: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        minHeight: 44,
-        padding: "0 16px",
-        background: "#fff",
-        border: "1px solid var(--border-subtle)",
-        borderRadius: 999,
-        cursor: "pointer",
-        font: "600 14px var(--font-sans)",
-        color: "var(--pcs-ink)"
-      }
-    }, playing ? /*#__PURE__*/React.createElement("svg", {
-      width: "14",
-      height: "14",
-      viewBox: "0 0 24 24",
-      "aria-hidden": "true"
-    }, /*#__PURE__*/React.createElement("rect", {
-      x: "6",
-      y: "4",
-      width: "4",
-      height: "16",
-      rx: "1",
-      fill: "currentColor"
-    }), /*#__PURE__*/React.createElement("rect", {
-      x: "14",
-      y: "4",
-      width: "4",
-      height: "16",
-      rx: "1",
-      fill: "currentColor"
-    })) : /*#__PURE__*/React.createElement("svg", {
-      width: "14",
-      height: "14",
-      viewBox: "0 0 24 24",
-      "aria-hidden": "true"
-    }, /*#__PURE__*/React.createElement("path", {
-      d: "M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z",
-      fill: "currentColor"
-    })), playing ? "Pause reviews" : "Play reviews")), /*#__PURE__*/React.createElement("p", {
+    }))), /*#__PURE__*/React.createElement("p", {
       style: {
         font: "400 13px/1.6 var(--font-sans)",
         color: "var(--text-muted)",
