@@ -243,7 +243,7 @@
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
       style: {
-        background: "#fff",
+        background: "var(--surface-page)",
         padding: "88px 28px"
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -353,7 +353,7 @@
       id: "events",
       className: "reveal",
       style: {
-        background: "var(--surface-page)",
+        background: "#fff",
         padding: "88px 28px",
         scrollMarginTop: 80
       }
@@ -405,7 +405,7 @@
       }
     }), " ", t))), /*#__PURE__*/React.createElement(NewsletterSignup, null)), /*#__PURE__*/React.createElement("div", {
       style: {
-        background: "#fff",
+        background: "var(--surface-page)",
         border: "1px solid var(--border-subtle)",
         borderRadius: 24,
         overflow: "hidden",
@@ -1297,7 +1297,7 @@
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
       style: {
-        background: "#fff",
+        background: "var(--surface-page)",
         padding: "88px 28px"
       }
     }, /*#__PURE__*/React.createElement("div", {
