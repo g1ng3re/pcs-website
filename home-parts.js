@@ -1394,15 +1394,7 @@
         color: "var(--pcs-ink)",
         animationDelay: ".38s"
       }
-    }, "We teach.")), " ", /*#__PURE__*/React.createElement("span", {
-      className: "pcs-hero-line"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "pcs-hero-word",
-      style: {
-        color: "#8A6310",
-        animationDelay: ".52s"
-      }
-    }, "For life."))), /*#__PURE__*/React.createElement("p", {
+    }, "We teach."))), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body pcs-hero-anim",
       style: {
         fontSize: 18.5,
