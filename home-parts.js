@@ -1426,31 +1426,31 @@
         size: 18
       })
     }, "See What You Could Borrow")), /*#__PURE__*/React.createElement("p", {
-      style: {
-        margin: "14px 0 0",
-        font: "500 14.5px/1.5 var(--font-sans)",
-        color: "var(--text-body)"
-      }
-    }, "Getting started takes about two minutes. No obligation, and no credit check at this stage."), /*#__PURE__*/React.createElement("p", {
       role: "note",
       style: {
         margin: "22px 0 0",
         maxWidth: 520,
-        background: "var(--pcs-gold-tint)",
-        borderLeft: "4px solid var(--pcs-gold)",
-        borderRadius: 10,
-        padding: "12px 16px",
-        font: "500 14px/1.5 var(--font-sans)",
-        color: "var(--pcs-ink)"
+        font: "500 13.5px/1.5 var(--font-sans)",
+        color: "var(--text-muted)",
+        display: "flex",
+        gap: 9
       }
-    }, RISK)), /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: "shield",
+      size: 17,
+      style: {
+        color: "var(--pcs-blue)",
+        flex: "none",
+        marginTop: 1
+      }
+    }), RISK)), /*#__PURE__*/React.createElement("div", {
       style: {
         position: "relative"
       }
     }, /*#__PURE__*/React.createElement(Photo, {
       className: "pcs-hero-photo",
-      id: "etp-room-front",
-      alt: "A full room listening to a speaker at an Empowerment Through Property session",
+      id: "hero-townhouse",
+      alt: "A row of classic English red-brick Victorian townhouses",
       h: 480,
       radius: 28,
       eager: true

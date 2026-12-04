@@ -103,25 +103,28 @@
       iconName: secondary.iconName
     })), lines.length > 0 &&
     /*#__PURE__*/
-    /* Risk notice (DESIGN.md Notices: gold tint, 4px gold rule). Copy is verbatim. */
+    /* Risk warning: quiet shield lines (restored 4/12/2026 at Ginger's request). Copy is verbatim. */
     React.createElement("div", {
-      role: "note",
-      style: {
-        margin: "22px 0 0",
-        maxWidth: 560,
-        background: "var(--pcs-gold-tint)",
-        borderLeft: "4px solid var(--pcs-gold)",
-        borderRadius: 10,
-        padding: "12px 16px",
-        font: "500 14px/1.5 var(--font-sans)",
-        color: "var(--pcs-ink)"
-      }
+      role: "note"
     }, lines.map((l, i) => /*#__PURE__*/React.createElement("p", {
       key: i,
       style: {
-        margin: i === 0 ? 0 : "6px 0 0"
+        margin: i === 0 ? "22px 0 0" : "8px 0 0",
+        maxWidth: 560,
+        font: "500 13.5px/1.5 var(--font-sans)",
+        color: "var(--text-muted)",
+        display: "flex",
+        gap: 9
       }
-    }, l)))), photo && /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: "shield",
+      size: 17,
+      style: {
+        color: accent,
+        flex: "none",
+        marginTop: 1
+      }
+    }), " ", l)))), photo && /*#__PURE__*/React.createElement("div", {
       style: {
         position: "relative"
       }
