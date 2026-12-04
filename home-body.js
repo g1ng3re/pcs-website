@@ -984,7 +984,7 @@
       Icon
     } = window.PCSIcons;
     const trackRef = React.useRef(null);
-    const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=Property+Clinic+Solutions";
+    const GOOGLE_REVIEWS_URL = "https://g.page/r/CfDavhsvj1iCEAI";
     const reviews = [{
       name: "Dale Marvell",
       date: "2026-11-13",
@@ -1196,13 +1196,21 @@
       style: {
         margin: "12px 0 0"
       }
-    }, "What clients say.")), /*#__PURE__*/React.createElement("div", {
+    }, "What clients say.")), /*#__PURE__*/React.createElement("a", {
+      href: GOOGLE_REVIEWS_URL,
+      target: "_blank",
+      rel: "noopener",
+      "aria-label": "Rated 5.0 on Google, opens our Google profile in a new tab",
       style: {
-        display: "flex",
+        display: "inline-flex",
         alignItems: "center",
         gap: 10,
+        minHeight: 44,
         font: "600 14px var(--font-sans)",
-        color: "var(--text-muted)"
+        color: "var(--text-muted)",
+        textDecoration: "underline",
+        textDecorationColor: "var(--border-subtle)",
+        textUnderlineOffset: 4
       }
     }, /*#__PURE__*/React.createElement(GoogleG, null), " Rated 5.0 on Google")), /*#__PURE__*/React.createElement("div", {
       style: {
