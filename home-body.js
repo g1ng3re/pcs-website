@@ -6,17 +6,6 @@
   const CALENDLY = W.CALENDLY;
   const EVENTBRITE = W.EVENTBRITE;
   const CountUp = W.CountUp;
-  function Eyebrow({
-    children,
-    color = "var(--pcs-blue)"
-  }) {
-    return /*#__PURE__*/React.createElement("span", {
-      className: "pcs-label",
-      style: {
-        color
-      }
-    }, children);
-  }
 
   /* 1 — What We Do */
   function Services() {
@@ -74,9 +63,7 @@
         maxWidth: 680,
         marginBottom: 44
       }
-    }, /*#__PURE__*/React.createElement(Eyebrow, {
-      color: "var(--pcs-emerald)"
-    }, "What We Do"), /*#__PURE__*/React.createElement("h2", {
+    }, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
         margin: "12px 0 0"
@@ -262,7 +249,7 @@
         maxWidth: 640,
         marginBottom: 50
       }
-    }, /*#__PURE__*/React.createElement(Eyebrow, null, "How We Work"), /*#__PURE__*/React.createElement("h2", {
+    }, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
         margin: "12px 0 0"
@@ -373,9 +360,7 @@
         alignItems: "center"
       },
       className: "pcs-edu-grid"
-    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, {
-      color: "var(--pcs-gold)"
-    }, "Why We Teach"), /*#__PURE__*/React.createElement("h2", {
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
         margin: "12px 0 0"
@@ -572,7 +557,7 @@
         flexWrap: "wrap",
         marginBottom: 32
       }
-    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Eyebrow, null, "On The Calendar"), /*#__PURE__*/React.createElement("h2", {
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
         margin: "12px 0 0"
@@ -1089,9 +1074,7 @@
       style: {
         maxWidth: 640
       }
-    }, /*#__PURE__*/React.createElement(Eyebrow, {
-      color: "var(--pcs-emerald)"
-    }, "Client Stories"), /*#__PURE__*/React.createElement("h2", {
+    }, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
         margin: "12px 0 0"
@@ -1234,7 +1217,7 @@
         maxWidth: 640,
         marginBottom: 44
       }
-    }, /*#__PURE__*/React.createElement(Eyebrow, null, "Your Starting Point"), /*#__PURE__*/React.createElement("h2", {
+    }, /*#__PURE__*/React.createElement("h2", {
       className: "pcs-h2",
       style: {
         margin: "12px 0 0"
@@ -1339,12 +1322,7 @@
         padding: 36,
         boxShadow: "var(--shadow-sm)"
       }
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "pcs-label",
-      style: {
-        color: "var(--pcs-emerald)"
-      }
-    }, "Stay Informed"), /*#__PURE__*/React.createElement("h2", {
+    }, /*#__PURE__*/React.createElement("h2", {
       style: {
         font: "800 30px/1.1 var(--font-display)",
         letterSpacing: "-.02em",
@@ -1449,12 +1427,7 @@
         width: 200,
         opacity: .14
       }
-    }), /*#__PURE__*/React.createElement("span", {
-      className: "pcs-label",
-      style: {
-        color: "rgba(255,255,255,.78)"
-      }
-    }, "Take the Next Step"), /*#__PURE__*/React.createElement("h2", {
+    }), /*#__PURE__*/React.createElement("h2", {
       style: {
         font: "800 34px/1.08 var(--font-display)",
         letterSpacing: "-.02em",
@@ -1475,7 +1448,7 @@
       }
     }, /*#__PURE__*/React.createElement(Button, {
       size: "lg",
-      variant: "secondary",
+      className: "pcs-btn--onblue",
       href: "get-started",
       rightIcon: /*#__PURE__*/React.createElement(Icon, {
         name: "arrowRight",

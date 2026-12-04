@@ -474,3 +474,5 @@ section[style*="background: var(--pcs-emerald)"]:has(> .pcs-strip) { background:
 }
 /* Placeholder contrast: design-system default was 2.1:1 (4/12/2026) */
 .pcs-input.pcs-input::placeholder, input::placeholder { color: #6B7385; opacity: 1; }
+/* White button on royal-blue panels: green on blue breaks the brand rules (4/12/2026) */
+.pcs-btn.pcs-btn--onblue { --_bg:#fff; --_fg:var(--pcs-blue); --_bgh:var(--pcs-blue-tint); --_bgp:var(--pcs-blue-tint); box-shadow:none; }

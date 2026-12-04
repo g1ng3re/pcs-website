@@ -1403,13 +1403,12 @@
         animationDelay: ".42s"
       }
     }, "A mortgage and protection brokerage based in South London, advising clients across the UK: first-time buyers, landlords, the self-employed and people with more complex circumstances. Support for this decision and the ones that follow."), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-hero-anim pcs-hero-ctas",
+      className: "pcs-hero-ctas",
       style: {
         display: "flex",
         gap: 12,
         marginTop: 30,
-        flexWrap: "wrap",
-        animationDelay: ".5s"
+        flexWrap: "wrap"
       }
     }, /*#__PURE__*/React.createElement(Button, {
       size: "lg",
@@ -1427,33 +1426,24 @@
         size: 18
       })
     }, "See Our Events")), /*#__PURE__*/React.createElement("p", {
-      className: "pcs-hero-anim",
       style: {
         margin: "14px 0 0",
         font: "500 14.5px/1.5 var(--font-sans)",
-        color: "var(--text-body)",
-        animationDelay: ".54s"
+        color: "var(--text-body)"
       }
     }, "About two minutes, no obligation, and it will not affect your credit score."), /*#__PURE__*/React.createElement("p", {
-      className: "pcs-hero-anim",
+      role: "note",
       style: {
         margin: "22px 0 0",
         maxWidth: 520,
-        font: "500 13.5px/1.5 var(--font-sans)",
-        color: "var(--text-muted)",
-        display: "flex",
-        gap: 9,
-        animationDelay: ".58s"
+        background: "var(--pcs-gold-tint)",
+        borderLeft: "4px solid var(--pcs-gold)",
+        borderRadius: 10,
+        padding: "12px 16px",
+        font: "500 14px/1.5 var(--font-sans)",
+        color: "var(--pcs-ink)"
       }
-    }, /*#__PURE__*/React.createElement(Icon, {
-      name: "shield",
-      size: 17,
-      style: {
-        color: "var(--pcs-blue)",
-        flex: "none",
-        marginTop: 1
-      }
-    }), RISK)), /*#__PURE__*/React.createElement("div", {
+    }, RISK)), /*#__PURE__*/React.createElement("div", {
       style: {
         position: "relative"
       }
@@ -1522,10 +1512,10 @@
         animationDelay: ".72s"
       }
     }, /*#__PURE__*/React.createElement(Icon, {
-      name: "star",
+      name: "shield",
       size: 18,
       style: {
-        color: "var(--pcs-gold)"
+        color: "var(--pcs-blue)"
       }
     }), /*#__PURE__*/React.createElement("span", {
       style: {
@@ -1951,12 +1941,7 @@
       }
     }, /*#__PURE__*/React.createElement(Button, {
       onClick: dismiss
-    }, "Done"))) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
-      className: "pcs-label",
-      style: {
-        color: "var(--pcs-emerald)"
-      }
-    }, "Stay Informed"), /*#__PURE__*/React.createElement("h2", {
+    }, "Done"))) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h2", {
       id: "pcs-np-title",
       style: {
         font: "800 27px/1.12 var(--font-display)",
@@ -2147,6 +2132,10 @@
         font: "400 12.5px/1.75 var(--font-sans)",
         color: "rgba(255,255,255,.58)"
       }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        maxWidth: "88ch"
+      }
     }, /*#__PURE__*/React.createElement("p", {
       style: {
         margin: "0 0 10px"
@@ -2167,7 +2156,7 @@
       style: {
         margin: "0 0 14px"
       }
-    }, "If we cannot resolve a complaint, you may be entitled to refer it to the Financial Ombudsman Service. Full details are available on request and at financial-ombudsman.org.uk."), /*#__PURE__*/React.createElement("p", {
+    }, "If we cannot resolve a complaint, you may be entitled to refer it to the Financial Ombudsman Service. Full details are available on request and at financial-ombudsman.org.uk.")), /*#__PURE__*/React.createElement("p", {
       style: {
         margin: 0,
         color: "rgba(255,255,255,.58)"
