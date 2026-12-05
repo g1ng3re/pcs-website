@@ -193,9 +193,9 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   .pcs-compare td::before { content: attr(data-label); display: block; font: 600 12px/1.4 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--pcs-blue); }
 }
 @media (max-width: 620px) {
-  .pcs-reviews-row { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px !important; margin: 0 -28px; padding: 0 28px 8px; scroll-padding: 0 28px; scrollbar-width: none; }
-  .pcs-reviews-row::-webkit-scrollbar { display: none; }
-  .pcs-reviews-row > * { flex: 0 0 86%; scroll-snap-align: start; }
+  .pcs-reviews-row, .pcs-swipe-row { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px !important; margin: 0 -28px; padding: 0 28px 8px; scroll-padding: 0 28px; scrollbar-width: none; }
+  .pcs-reviews-row::-webkit-scrollbar, .pcs-swipe-row::-webkit-scrollbar { display: none; }
+  .pcs-reviews-row > *, .pcs-swipe-row > * { flex: 0 0 86%; scroll-snap-align: start; }
 }
 @media (max-width: 620px) { .pcs-cost-row { grid-template-columns: 1fr !important; gap: 4px !important; } .pcs-cta-slim { padding: 24px !important; } }
 
