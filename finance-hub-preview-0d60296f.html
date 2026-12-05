@@ -126,14 +126,17 @@ h1 em, h2 em { font-style: italic; color: var(--gold-soft); }
 .reasons p { color: var(--muted-dark); font-size: 16px; max-width: 470px; }
 .why .warn { margin-top: 36px; padding: 16px 20px; background: #FBF2DB; font-size: 14.5px; color: var(--text-dark); border-left: 2px solid var(--gold-deep); }
 /* Process (dark) */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule-light); }
-.step { padding: 40px 30px 0 0; }
-.step + .step { padding-left: 30px; border-left: 1px solid var(--rule-light); }
-.step .n { font: 400 64px/1 var(--serif); color: var(--gold); }
-.step h3 { font-size: 28px; line-height: 1.15; margin: 22px 0 12px; text-wrap: balance; }
-.step p { color: var(--muted-light); font-size: 16px; max-width: 34ch; }
+#process .head { grid-template-columns: 1fr auto; margin-bottom: 80px; }
 #process .head h2 { text-wrap: balance; }
-#process .head .btn { justify-self: end; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 56px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, var(--gold) 0%, var(--rule-light) 70%); }
+.step { position: relative; padding-top: 44px; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.step::before { content: ""; position: absolute; left: 0; top: -4px; width: 9px; height: 9px; background: var(--night); border: 1px solid var(--gold); transform: rotate(45deg); }
+.step:first-child::before { background: var(--gold); }
+.step .n { display: flex; align-items: baseline; gap: 18px; font: italic 400 96px/.8 var(--serif); color: var(--gold); }
+.step .n small { font: 600 11px/1 var(--sans); font-style: normal; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); }
+.step h3 { font-size: clamp(26px, 2.15vw, 30px); line-height: 1.12; margin: 36px 0 14px; text-wrap: balance; }
+.step p { color: var(--muted-light); font-size: 16px; line-height: 1.65; max-width: 32ch; }
 .dark .head p { color: var(--muted-light); }
 
 /* Know before (ivory) */
@@ -200,11 +203,16 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   .services, .steps { grid-template-columns: 1fr; }
   .svc, .svc + .svc { padding: 36px 0; border-left: 0; border-bottom: 1px solid var(--rule-dark); }
   .svc.lead { grid-template-columns: 1fr; gap: 24px; }
-  .step, .step + .step { display: grid; grid-template-columns: 48px 1fr; column-gap: 8px; padding: 28px 0; border-left: 0; }
-  .step + .step { border-top: 1px solid var(--rule-light); }
-  .step .n { grid-row: span 2; font-size: 40px; }
-  .step h3 { font-size: 24px; margin: 2px 0 8px; }
+  #process .head { grid-template-columns: 1fr; margin-bottom: 48px; }
   #process .head .btn { justify-self: start; }
+  .steps { grid-template-columns: 1fr; }
+  .step { grid-row: auto; grid-template-rows: none; }
+  .steps { row-gap: 44px; padding-left: 28px; }
+  .steps::before { right: auto; bottom: 8px; width: 1px; height: auto; background: linear-gradient(180deg, var(--gold) 0%, var(--rule-light) 60%); }
+  .step { padding-top: 0; }
+  .step::before { left: -32px; top: 8px; }
+  .step .n { font-size: 64px; }
+  .step h3 { font-size: 28px; margin: 22px 0 10px; }
   .unsure { flex-direction: column; align-items: flex-start; padding: 28px; }
   .section { padding: 84px 0; }
 }
@@ -317,11 +325,11 @@ footer .legal { max-width: 920px; line-height: 1.6; }
         </div>
         <a class="btn btn-line" href="get-started?need=finance-hub">Book a Dubai briefing</a>
       </div>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Book a briefing</h3><p>A 20-minute call: what you want, your budget and your timeline.</p></div>
-        <div class="step"><div class="n">2</div><h3>We make the introduction</h3><p>Once you say yes, we tell you who the developer is and any fee we receive, then put you in touch.</p></div>
-        <div class="step"><div class="n">3</div><h3>We stay with you</h3><p>The developer's team handles the sale. We check in at each stage, and our advisers handle anything on the UK side.</p></div>
-      </div>
+      <ol class="steps">
+        <li class="step"><div class="n">1<small>20 minutes</small></div><h3>Book a briefing</h3><p>A 20-minute call: what you want, your budget and your timeline.</p></li>
+        <li class="step"><div class="n">2<small>Only with your yes</small></div><h3>We make the introduction</h3><p>Once you say yes, we tell you who the developer is and any fee we receive, then put you in touch.</p></li>
+        <li class="step"><div class="n">3<small>Start to finish</small></div><h3>We stay with you</h3><p>The developer's team handles the sale. We check in at each stage, and our advisers handle anything on the UK side.</p></li>
+      </ol>
     </div>
   </section>
 
