@@ -526,11 +526,6 @@
         maxWidth: 1200,
         margin: "0 auto"
       }
-    }, /*#__PURE__*/React.createElement(FreeGuide, null)), /*#__PURE__*/React.createElement("div", {
-      style: {
-        maxWidth: 1200,
-        margin: "0 auto"
-      }
     }, /*#__PURE__*/React.createElement(NewsletterSignup, null)));
   }
   W.Education = Education;
