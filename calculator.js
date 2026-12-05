@@ -213,8 +213,7 @@
       deposit: 48000,
       term: 30,
       rate: 4.8,
-      interestOnly: false,
-      income: 60000
+      interestOnly: false
     };
     const [s, setS] = React.useState(() => {
       try {
@@ -244,9 +243,6 @@
     const m = monthlyPayment(loan, rate, term, s.interestOnly);
     const totalPaid = s.interestOnly ? m * term * 12 + loan : m * term * 12;
     const totalInterest = s.interestOnly ? m * term * 12 : m * term * 12 - loan;
-    const income = Number(s.income) || 0;
-    const maxBorrow = income * 4.5;
-    const within = loan <= maxBorrow;
     const rateSteps = [-1, 0, 1, 2, 3].map(d => ({
       d,
       rate: rate + d,
@@ -339,20 +335,7 @@
       value: s.interestOnly ? "Interest Only" : "Capital and Interest",
       onChange: v => set("interestOnly")(v === "Interest Only"),
       options: ["Capital and Interest", "Interest Only"]
-    }), /*#__PURE__*/React.createElement("div", {
-      style: {
-        borderTop: "1px dashed var(--border-default)",
-        paddingTop: 18
-      }
-    }, /*#__PURE__*/React.createElement(NumField, {
-      label: "Annual income (optional)",
-      value: s.income,
-      onChange: set("income"),
-      min: 0,
-      step: 1000,
-      prefix: "£",
-      hint: "Used only for a rough affordability guide. Lenders typically lend up to ~4.5x income."
-    })))), /*#__PURE__*/React.createElement("div", {
+    }))), /*#__PURE__*/React.createElement("div", {
       style: {
         position: "sticky",
         top: 92
@@ -376,8 +359,7 @@
       label: s.interestOnly ? "Monthly payment (interest only)" : "Monthly payment",
       value: gbp0(mT),
       sub: "on a " + gbp0(loan) + " loan",
-      big: true,
-      tone: "emerald"
+      big: true
     }), /*#__PURE__*/React.createElement(Result, {
       label: "Total paid over term",
       value: gbp0(totalPaidT),
@@ -388,30 +370,8 @@
     }), /*#__PURE__*/React.createElement(Result, {
       label: "Loan to value",
       value: ltvT.toFixed(0) + "%",
-      sub: ltv > 90 ? "Higher LTV. Fewer lenders, higher rates." : ltv <= 60 ? "Low LTV. Access to the best rates." : "A typical LTV band."
-    }), income > 0 && /*#__PURE__*/React.createElement("div", {
-      style: {
-        marginTop: 18,
-        padding: "16px 18px",
-        borderRadius: 12,
-        background: within ? "rgba(16,158,108,.16)" : "rgba(219,159,31,.16)",
-        display: "flex",
-        gap: 12
-      }
-    }, /*#__PURE__*/React.createElement(Icon, {
-      name: within ? "checkCircle" : "scale",
-      size: 22,
-      style: {
-        color: within ? "#7BE0B4" : "var(--pcs-gold)",
-        flex: "none",
-        marginTop: 1
-      }
-    }), /*#__PURE__*/React.createElement("div", {
-      style: {
-        font: "500 13.5px/1.5 var(--font-sans)",
-        color: "rgba(255,255,255,.92)"
-      }
-    }, "A typical lender might advance up to ", /*#__PURE__*/React.createElement("strong", null, gbp0(maxBorrow)), " (about 4.5x income). Your loan is ", gbp0(loan), ", ", within ? "which is within that guide." : "which is above it. Specialist or stretch lenders may still help."))), /*#__PURE__*/React.createElement("div", {
+      sub: ltv > 90 ? "Higher LTV. Fewer lenders, higher rates." : ltv <= 60 ? "Low LTV. Usually the widest choice of rates." : "A typical LTV band."
+    })), /*#__PURE__*/React.createElement("div", {
       style: {
         background: "#fff",
         border: "1px solid var(--border-subtle)",
