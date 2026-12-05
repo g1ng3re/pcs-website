@@ -130,8 +130,10 @@ h1 em, h2 em { font-style: italic; color: var(--gold-soft); }
 .step { padding: 40px 30px 0 0; }
 .step + .step { padding-left: 30px; border-left: 1px solid var(--rule-light); }
 .step .n { font: 400 64px/1 var(--serif); color: var(--gold); }
-.step h3 { font-size: 26px; margin: 22px 0 10px; }
-.step p { color: var(--muted-light); font-size: 15.5px; }
+.step h3 { font-size: 28px; line-height: 1.15; margin: 22px 0 12px; text-wrap: balance; }
+.step p { color: var(--muted-light); font-size: 16px; max-width: 34ch; }
+#process .head h2 { text-wrap: balance; }
+#process .head .btn { justify-self: end; }
 .dark .head p { color: var(--muted-light); }
 
 /* Know before (ivory) */
@@ -198,7 +200,11 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   .services, .steps { grid-template-columns: 1fr; }
   .svc, .svc + .svc { padding: 36px 0; border-left: 0; border-bottom: 1px solid var(--rule-dark); }
   .svc.lead { grid-template-columns: 1fr; gap: 24px; }
-  .step, .step + .step { padding: 32px 0; border-left: 0; }
+  .step, .step + .step { display: grid; grid-template-columns: 48px 1fr; column-gap: 8px; padding: 28px 0; border-left: 0; }
+  .step + .step { border-top: 1px solid var(--rule-light); }
+  .step .n { grid-row: span 2; font-size: 40px; }
+  .step h3 { font-size: 24px; margin: 2px 0 8px; }
+  #process .head .btn { justify-self: start; }
   .unsure { flex-direction: column; align-items: flex-start; padding: 28px; }
   .section { padding: 84px 0; }
 }
@@ -309,6 +315,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
           <div class="label">How it works</div>
           <h2>Three steps. <em>You decide each one.</em></h2>
         </div>
+        <a class="btn btn-line" href="get-started?need=finance-hub">Book a Dubai briefing</a>
       </div>
       <div class="steps">
         <div class="step"><div class="n">1</div><h3>Book a briefing</h3><p>A 20-minute call: what you want, your budget and your timeline.</p></div>
