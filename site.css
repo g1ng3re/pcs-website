@@ -507,5 +507,6 @@ section[style*="background: var(--pcs-emerald)"]:has(> .pcs-strip) { background:
 /* About page team cards: stack on phones (5/12/2026). */
 @media (max-width: 620px) {
   .pcs-team-card { grid-template-columns: 1fr !important; }
-  .pcs-team-card .pcs-team-photo { height: auto !important; min-height: 0 !important; aspect-ratio: 16 / 10; }
+  .pcs-team-card .pcs-team-photo { height: auto !important; min-height: 0 !important; aspect-ratio: 4 / 3; }
+  .pcs-team-card .pcs-team-photo img { object-position: 50% 10% !important; }
 }
