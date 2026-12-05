@@ -526,6 +526,11 @@
         maxWidth: 1200,
         margin: "0 auto"
       }
+    }, /*#__PURE__*/React.createElement(FreeGuide, null)), /*#__PURE__*/React.createElement("div", {
+      style: {
+        maxWidth: 1200,
+        margin: "0 auto"
+      }
     }, /*#__PURE__*/React.createElement(NewsletterSignup, null)));
   }
   W.Education = Education;
@@ -903,113 +908,8 @@
       Icon
     } = window.PCSIcons;
     const trackRef = React.useRef(null);
-    const GOOGLE_REVIEWS_URL = "https://g.page/r/CfDavhsvj1iCEAI";
-    const reviews = [{
-      name: "Dale Marvell",
-      date: "2026-11-13",
-      rating: 5,
-      text: "Met Emmanuel my Broker by chance and it turned out to be the best thing that could happen. I got told i could not get a mortgage on the property i lived in so gave up. Emmanuel then got involved and we now own our own property. His communication and explaining everything all the way the through was amazing and was always there to answer any questions when needed. Thankful for using property clinic solutions."
-    }, {
-      name: "Vivian Ampomah",
-      date: "2026-11-04",
-      rating: 5,
-      text: "Excellent services, I will recommend"
-    }, {
-      name: "Taiwo Adio",
-      date: "2026-11-02",
-      rating: 5,
-      text: "Property Clinic has been incredibly helpful in handling my mortgage applications within a short period of time. Their communication is excellent, and they provide consistent reassurance, guidance and support throughout the entire process. They are professional, efficient and genuinely committed to helping their clients. I have been very impressed with the service they provide and would highly recommend them. Thank you, Property Clinic, for making the process so smooth and stress-free!"
-    }, {
-      name: "Roselyne Osibona",
-      date: "2026-10-29",
-      rating: 5,
-      text: "Very Excellent Service, Wonderful Customer Sevice."
-    }, {
-      name: "Sowedi Masaba",
-      date: "2026-10-22",
-      rating: 5,
-      text: "Excellent service from Emmanuel at Property Clinic! He was professional, understanding and very supportive throughout the entire process. He helped speed up my property purchase and made everything smooth and stress-free. Highly recommended!"
-    }, {
-      name: "Allen Mukuwa",
-      date: "2026-10-12",
-      rating: 5,
-      text: "I would like to thank The Property Clinic Solutions, especially Emmanuel, for his excellent support throughout my home-buying journey. He was professional, helpful and patient, providing clear guidance and reassurance at every stage. I am delighted to have now completed my purchase and moved into my new home! Thank you, Emmanuel, for your dedication and for helping me achieve this important milestone. I would highly recommend The Property Clinic to anyone looking for professional and supportive mortgage advice."
-    }, {
-      name: "R Haq",
-      date: "2026-09-08",
-      rating: 5,
-      text: "I cannot recommend Property Clinic Solutions highly enough, and in particular, Emmanuel, who has been absolutely outstanding throughout my property finance journey. What started as a particularly complex matter, with numerous challenges and obstacles along the way, was handled with an exceptional level of knowledge, professionalism and determination. Emmanuel took the time to understand my circumstances, what I was trying to achieve and the wider picture, rather than simply treating it as another mortgage application. What truly sets Emmanuel apart is his accessibility and responsiveness. He was always contactable, consistently prompt with his replies (evening out of hours!!) and never made me feel as though I was chasing for an update. No matter how complicated the situation became, he always seemed to have a solution or a practical way forward. Even when faced with the most complex issues, his approach was never simply “it can’t be done” - it was about finding out how it could be done. His knowledge, persistence and ability to navigate the complexities of the process made a tremendous difference. He remained proactive, approachable and committed to getting the matter over the line, even when the challenges seemed never-ending. I’m extremely grateful for all the hard work, support and genuine personal attention. Emmanuel has earned my complete confidence, and I would have no hesitation in recommending him and Property Clinic Solutions to anyone looking for a knowledgeable, reliable and genuinely dedicated mortgage broker. Thank you again, Emmanuel. It has been a pleasure working with you, and I look forward to working together on many more property transactions in the future!"
-    }, {
-      name: "Mike Dara",
-      date: "2026-08-28",
-      rating: 5,
-      text: "I had an excellent experience working with my mortgage broker from start to finish. The whole mortgage process was made much easier and less stressful thanks to their professionalism, knowledge, and constant support. They were always available to answer my questions, explained everything clearly, and guided me through every step of the process. I really appreciated the effort and dedication they put into helping me secure my mortgage. I would highly recommend them to anyone looking for a reliable, professional, and supportive mortgage broker. Thank you again for all your help!"
-    }, {
-      name: "d a",
-      date: "2026-07-08",
-      rating: 5,
-      text: "Emmanuel has been exceptional he really went over and beyond for my mortgage. Was always available when I needed him. Thank you sooo much for all your hard work"
-    }, {
-      name: "Jas Rai",
-      date: "2026-07-06",
-      rating: 5,
-      text: "Emmanuel is the best guy for the job! He helped purchasing my dream home & I will always be grateful to him!"
-    }, {
-      name: "Patience Mensah",
-      date: "2026-05-24",
-      rating: 5,
-      text: "Emmanuel work is professional and unique we just met Emmanuel two months ago with sad and sorrow but Emmanuel told us, he will help us to get a mortgage offer that time our hope was gone because we was having a different broker who didn't help us to got an offer and our money was wasted but when we met Emmanuel everything was consistently and happy😊😃 and Emmanuel brought hope to our side. Anytime we give Emmanuel a message, he responds quickly, and even weekends always respond to our calls. Recently, Emmanuel has been the best broker. I recommended Emmanuel to everybody who is struggling to get a mortgage offer. Emmanuel is very expect. come, and you will laugh 😃 we are thankful for your tremendous support during this time. Your generous work was a blessing to us. Your thoughtfulness and generosity deeply move us to get an offer. We're overwhelmed with gratitude for your kindness. Word can not express how grateful we are. thank you very much. God bless you Emmanuel 🙏❤️ ♥️ 💖 Patience 🙏"
-    }, {
-      name: "Mary Oberiko",
-      date: "2026-05-17",
-      rating: 5,
-      text: "We cannot recommend Emmanuel enough. From the very beginning, he was straightforward, professional, and incredibly easy to talk to. He kept us informed throughout the whole process and made what had been a stressful journey feel much more manageable. Not only did he secure our mortgage offer, but he also went the extra mile to negotiate us a better deal, which we truly appreciated. His communication, knowledge, and dedication were outstanding from start to finish. Emmanuel was genuinely a breath of fresh air, and we now feel we have a trusted broker for life. We would highly recommend him to anyone looking for a reliable, honest, and hardworking mortgage broker."
-    }, {
-      name: "Adeola Banjo",
-      date: "2026-05-03",
-      rating: 5,
-      text: "I am happy I chose PCS. Thank you for a job well-done."
-    }, {
-      name: "Aasia Henry",
-      date: "2026-04-05",
-      rating: 5,
-      text: "I had an outstanding experience with Property Clinic Solutions. After several unsuccessful attempts to secure a mortgage with other providers, they made what felt impossible, possible. Emmanuel, in particular, went above and beyond, working tirelessly, staying persistent, and guiding me through every step of the process. His dedication, expertise, and clear communication made all the difference. I’m incredibly grateful for the support I received and would highly recommend Property Clinic Solutions to anyone struggling to get a mortgage. Truly a first-class service."
-    }, {
-      name: "Sheila Nyaluyima",
-      date: "2026-03-01",
-      rating: 5,
-      text: "Emmanuel was a great help to me in achieving my mortgage offer. He worked really hard and was there to answer any questions I had. I would greatly recommend him. He was not frustrated once with the painful process of applying to different lenders each time, really appreciate all you did for me and my family. Thank you from the bottom of my heart."
-    }, {
-      name: "Risikat Adekoluejo",
-      date: "2026-03-01",
-      rating: 5,
-      text: "I had an exceptional experience working with Property Clinic Solutions. From the very beginning, it was clear that he always puts his clients first. He was incredibly dedicated, never backing down until we received that important call confirming our mortgage approval. His perseverance and commitment made a significant difference in our journey to homeownership. The day we walked into our new house, we felt a wave of gratitude, knowing that we had the best support throughout the process. I highly recommend Mr Emmanuel Olutokun to anyone looking to secure a mortgage. His professionalism and client-focused approach truly set him apart from others. Thank you for your time, support, help and service 🙏"
-    }, {
-      name: "Augustus Kodua",
-      date: "2026-02-22",
-      rating: 5,
-      text: "The entire Property Clinic Solutions team were brilliant and went over and beyond in helping me own my 1st ever home. Emmanuel was extremely helpful in liaising with the solicitors and although they had got me a mortgage, they continued to offer support until I finally completed and got my keys. I will surely be using them again and will recommend them to all my family and friends."
-    }, {
-      name: "Shazna Begum",
-      date: "2026-02-22",
-      rating: 5,
-      text: "I had an excellent experience with Property Clinic. Emmanuel was a great adviser who supported me throughout the process of securing a mortgage on my Right to Buy property. The process took around two years, and during that time he was extremely helpful, particularly when it came to renewing my mortgage. I am very grateful for his consistent support and the clear, reliable communication he provided throughout. I would highly recommend Emmanuel to anyone considering purchasing a home or needing expert mortgage advice."
-    }, {
-      name: "Elizabeth Afon",
-      date: "2026-01-25",
-      rating: 5,
-      text: "It took sometime to get a good broker, I tried 5 different brokers who made it seem getting on the ladder was almost impossible. However I was referred to Property Clinic Solutions and everything happened so smoothly. Mr Emmanuel was so professional and calmly talked/walked me through the process (whilst being also very practical). I do not regret using Property Clinic Solutions and would recommend them over and over again. Thank you for making this journey easy and possible."
-    }, {
-      name: "Femi Olowe",
-      date: "2026-01-18",
-      rating: 5,
-      text: "Great service, enquiries responded to on time."
-    }, {
-      name: "Emmanuel",
-      date: "2026-01-18",
-      rating: 5,
-      text: "The absolute best. Demonstrated in-depth knowledge of the processes, very warm attitude, courteous and professional. I highly recommend."
-    }];
+    const GOOGLE_REVIEWS_URL = W.GOOGLE_REVIEWS_URL;
+    const reviews = W.REVIEWS; /* data lives in home-parts.jsx so service pages can use it */
     /* Continuous scroll through the reviews. Pauses while the pointer is over
        the carousel (arrows included) and carries on when it leaves. On touch it
        pauses while a finger is down and resumes shortly after. The list is
@@ -1231,6 +1131,156 @@
 
   /* Monthly email sign-up, sitting with the teaching content it belongs to
      (moved out of the closing band on 4/12/2026 so the page ends on one ask). */
+  function FreeGuide() {
+    const {
+      Button,
+      Input
+    } = window.PCSDesignSystem_269f6d;
+    const {
+      Icon
+    } = window.PCSIcons;
+    const [done, setDone] = React.useState(false);
+    const [status, setStatus] = React.useState("idle");
+    const pdf = W.path ? W.path("assets/guides/pcs-first-time-buyer-guide.pdf") : "assets/guides/pcs-first-time-buyer-guide.pdf";
+    const cover = W.path ? W.path("assets/guides/ftb-guide-cover.jpg") : "assets/guides/ftb-guide-cover.jpg";
+    return /*#__PURE__*/React.createElement("div", {
+      id: "guides",
+      className: "pcs-edu-grid",
+      style: {
+        marginTop: 56,
+        paddingTop: 36,
+        borderTop: "1px solid var(--border-subtle)",
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: "18px 56px",
+        alignItems: "start",
+        scrollMarginTop: 90
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 22,
+        alignItems: "flex-start"
+      }
+    }, /*#__PURE__*/React.createElement("img", {
+      src: cover,
+      alt: "Cover of the PCS first-time buyer guide",
+      width: "104",
+      height: "147",
+      loading: "lazy",
+      style: {
+        flex: "none",
+        width: 104,
+        height: 147,
+        objectFit: "cover",
+        borderRadius: 6,
+        boxShadow: "var(--shadow-md)",
+        border: "1px solid var(--border-subtle)"
+      }
+    }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+      className: "pcs-eyebrow",
+      style: {
+        color: "var(--pcs-blue)"
+      }
+    }, "Free Guide"), /*#__PURE__*/React.createElement("h3", {
+      style: {
+        font: "700 20px/1.2 var(--font-display)",
+        letterSpacing: "-.01em",
+        color: "var(--pcs-ink)",
+        margin: "8px 0 0"
+      }
+    }, "Buying your first home"), /*#__PURE__*/React.createElement("p", {
+      className: "pcs-body",
+      style: {
+        fontSize: 15.5,
+        margin: "8px 0 0"
+      }
+    }, "Eleven pages on deposits, schemes, the real costs and what happens from offer to keys. Written by our advisers, updated December 2026."))), /*#__PURE__*/React.createElement("div", null, done ? /*#__PURE__*/React.createElement("div", {
+      role: "status",
+      style: {
+        padding: "16px 18px",
+        borderRadius: 14,
+        background: "var(--pcs-blue-tint)"
+      }
+    }, /*#__PURE__*/React.createElement("p", {
+      style: {
+        margin: 0,
+        font: "600 15px/1.5 var(--font-sans)",
+        color: "var(--pcs-ink)"
+      }
+    }, "Your guide is ready."), /*#__PURE__*/React.createElement("div", {
+      style: {
+        marginTop: 12
+      }
+    }, /*#__PURE__*/React.createElement(Button, {
+      size: "lg",
+      href: pdf,
+      target: "_blank",
+      rel: "noopener",
+      rightIcon: /*#__PURE__*/React.createElement(Icon, {
+        name: "arrowRight",
+        size: 18
+      })
+    }, "Download the Guide")), /*#__PURE__*/React.createElement("p", {
+      style: {
+        margin: "12px 0 0",
+        font: "400 13.5px/1.5 var(--font-sans)",
+        color: "var(--text-muted)"
+      }
+    }, "We have also emailed you a link to join our monthly email. Confirm it if you would like to hear from us; the guide is yours either way.")) : /*#__PURE__*/React.createElement("form", {
+      onSubmit: async e => {
+        e.preventDefault();
+        if (status === "sending") return;
+        setStatus("sending");
+        const ok = await W.subscribeNewsletter(e.target);
+        if (!ok) {
+          setStatus("error");
+          return;
+        }
+        setStatus("idle");
+        setDone(true);
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 10,
+        alignItems: "flex-end",
+        flexWrap: "wrap"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        flex: "1 1 220px"
+      }
+    }, /*#__PURE__*/React.createElement(Input, {
+      label: "Email address",
+      name: "EMAIL",
+      type: "email",
+      placeholder: "you@example.com",
+      required: true,
+      leftIcon: /*#__PURE__*/React.createElement(Icon, {
+        name: "mail",
+        size: 18
+      })
+    })), /*#__PURE__*/React.createElement(Button, {
+      type: "submit",
+      size: "lg",
+      disabled: status === "sending",
+      "aria-busy": status === "sending"
+    }, status === "sending" ? "Sending…" : "Get the Guide")), status === "error" && /*#__PURE__*/React.createElement(W.NewsletterError, null), /*#__PURE__*/React.createElement("p", {
+      style: {
+        font: "400 12.5px/1.5 var(--font-sans)",
+        color: "var(--text-muted)",
+        margin: "12px 0 0"
+      }
+    }, "We will also email you a link to join our monthly email, which you can ignore. See our ", /*#__PURE__*/React.createElement("a", {
+      href: W.path ? W.path("privacy") : "privacy",
+      style: {
+        color: "var(--pcs-blue)",
+        fontWeight: 600
+      }
+    }, "Privacy Policy"), "."))));
+  }
+  W.FreeGuide = FreeGuide;
   function NewsletterSignup() {
     const {
       Button,

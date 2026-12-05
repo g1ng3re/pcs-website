@@ -21,6 +21,7 @@
     return /*#__PURE__*/React.createElement(Button, {
       size: c.size || "lg",
       variant: c.variant || "primary",
+      className: c.className,
       href: (window.PCSHome && window.PCSHome.path ? window.PCSHome.path(c.href) : c.href) || CALENDLY,
       target: ext ? "_blank" : undefined,
       rel: ext ? "noopener" : undefined,
@@ -333,6 +334,8 @@
     const {
       Icon
     } = window.PCSIcons;
+    /* Never leave an empty column when a page passes fewer items than columns. */
+    const cols = Math.min(columns, items.length);
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
       style: {
@@ -351,10 +354,10 @@
       accent: accent,
       dark: dark
     }), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-grid-" + columns,
+      className: "pcs-grid-" + cols,
       style: {
         display: "grid",
-        gridTemplateColumns: "repeat(" + columns + ",1fr)",
+        gridTemplateColumns: "repeat(" + cols + ",1fr)",
         gap: card ? 20 : 2
       }
     }, items.map((it, i) => /*#__PURE__*/React.createElement("div", {
@@ -411,6 +414,12 @@
   K.IconCards = IconCards;
 
   /* ---- Service cards (linked, with optional bullets) ---- */
+  /* Every linked card shows where it goes, so it never looks like a plain card. */
+  function linkLabel(href) {
+    if (/^blog\//.test(href || "")) return "Read the Guide";
+    if (/^get-started/.test(href || "")) return "Talk to Us About This";
+    return "Find Out More";
+  }
   function ServiceCards({
     eyebrow,
     title,
@@ -528,7 +537,7 @@
         flex: "none",
         marginTop: 2
       }
-    }), " ", b))), it.link && /*#__PURE__*/React.createElement("span", {
+    }), " ", b))), (it.link || it.href) && /*#__PURE__*/React.createElement("span", {
       className: "pcs-link-row",
       style: {
         marginTop: "auto",
@@ -539,7 +548,7 @@
         alignItems: "center",
         gap: 6
       }
-    }, it.link, " ", /*#__PURE__*/React.createElement(Icon, {
+    }, it.link || linkLabel(it.href), " ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
       size: 16
     })))))));
@@ -555,7 +564,7 @@
     cta: ctaObj,
     accent = "var(--pcs-blue)",
     bg = "var(--surface-page)",
-    stepLabel = "var(--pcs-emerald)"
+    stepLabel = "var(--pcs-blue)"
   }) {
     const {
       Icon
@@ -1050,6 +1059,131 @@
   }
   K.FAQ = FAQ;
 
+  /* ---- Client reviews (real Google reviews from W.REVIEWS, picked by name) ---- */
+  function Reviews({
+    names = [],
+    eyebrow = "Client Reviews",
+    title = "What clients say about working with us",
+    bg = "#fff"
+  }) {
+    const H = window.PCSHome || {};
+    const {
+      Icon
+    } = window.PCSIcons;
+    const all = H.REVIEWS || [];
+    const picked = names.map(n => all.find(r => r.name === n)).filter(Boolean);
+    if (!picked.length) return null;
+    const rating = H.GOOGLE_RATING;
+    return /*#__PURE__*/React.createElement("section", {
+      className: "reveal",
+      style: {
+        background: bg,
+        padding: "80px 28px"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        maxWidth: MAX,
+        margin: "0 auto"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "flex-end",
+        gap: "12px 32px",
+        flexWrap: "wrap"
+      }
+    }, /*#__PURE__*/React.createElement(Head, {
+      eyebrow: eyebrow,
+      title: title
+    }), rating && H.GoogleMark && /*#__PURE__*/React.createElement("a", {
+      href: H.GOOGLE_REVIEWS_URL,
+      target: "_blank",
+      rel: "noopener",
+      style: {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 9,
+        marginBottom: 44,
+        font: "600 15px var(--font-sans)",
+        color: "var(--pcs-ink)",
+        textDecoration: "none"
+      }
+    }, /*#__PURE__*/React.createElement(H.GoogleMark, null), " ", /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+      "aria-hidden": "true",
+      style: {
+        color: "#B8860B",
+        letterSpacing: 1
+      }
+    }, "★★★★★"), " Rated ", rating.avg, " on Google"))), /*#__PURE__*/React.createElement("div", {
+      className: "pcs-grid-3",
+      style: {
+        display: "grid",
+        gridTemplateColumns: "repeat(" + Math.min(3, picked.length) + ",1fr)",
+        gap: 20
+      }
+    }, picked.map(r => /*#__PURE__*/React.createElement("figure", {
+      key: r.name,
+      style: {
+        margin: 0,
+        background: bg === "#fff" ? "var(--surface-page)" : "#fff",
+        border: "1px solid var(--border-subtle)",
+        borderRadius: 18,
+        padding: 26,
+        display: "flex",
+        flexDirection: "column"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      "aria-label": (r.rating || 5) + " out of 5 stars",
+      style: {
+        color: "#B8860B",
+        letterSpacing: 2,
+        fontSize: 16
+      }
+    }, "★".repeat(r.rating || 5)), /*#__PURE__*/React.createElement("blockquote", {
+      style: {
+        margin: "12px 0 0",
+        font: "400 15.5px/1.6 var(--font-sans)",
+        color: "var(--text-body)"
+      }
+    }, r.text), /*#__PURE__*/React.createElement("figcaption", {
+      style: {
+        marginTop: "auto",
+        paddingTop: 16,
+        font: "700 15px var(--font-sans)",
+        color: "var(--pcs-ink)"
+      }
+    }, r.name)))), /*#__PURE__*/React.createElement("div", {
+      style: {
+        marginTop: 26
+      }
+    }, /*#__PURE__*/React.createElement("a", {
+      href: H.GOOGLE_REVIEWS_URL,
+      target: "_blank",
+      rel: "noopener",
+      className: "pcs-link-row",
+      style: {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 7,
+        font: "700 15px var(--font-sans)",
+        color: "var(--pcs-blue)",
+        textDecoration: "none"
+      }
+    }, "See All Our Reviews on Google ", /*#__PURE__*/React.createElement(Icon, {
+      name: "arrowRight",
+      size: 17
+    }))), /*#__PURE__*/React.createElement("p", {
+      style: {
+        font: "400 13px/1.6 var(--font-sans)",
+        color: "var(--text-muted)",
+        margin: "18px 0 0",
+        maxWidth: 720
+      }
+    }, "Reviews describe individual clients' experiences. Mortgage availability and outcomes depend on personal circumstances, lender criteria and status.")));
+  }
+  K.Reviews = Reviews;
+
   /* ---- Final CTA band ---- */
   function CTABand({
     eyebrow,
@@ -1121,7 +1255,8 @@
       }
     }, cta({
       ...primary,
-      variant: "secondary"
+      variant: "primary",
+      className: "pcs-btn--onblue"
     }))))));
   }
   K.CTABand = CTABand;
