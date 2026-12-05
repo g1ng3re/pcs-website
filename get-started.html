@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="_ds/pcs-design-system-269f6d9a-2c62-49e0-9664-5f46432df18c/tokens/spacing.css" />
 <link rel="stylesheet" href="_ds/pcs-design-system-269f6d9a-2c62-49e0-9664-5f46432df18c/tokens/base.css" />
 <link rel="stylesheet" href="_ds/pcs-design-system-269f6d9a-2c62-49e0-9664-5f46432df18c/styles.css" />
-<link rel="stylesheet" href="site.css?v=1796479641806" />
+<link rel="stylesheet" href="site.css?v=1796480210654" />
 <style>
   /* ---- Multi-step enquiry funnel ---- */
   .pcs-funnel { max-width: 680px; margin: 0 auto; }
@@ -35,6 +35,9 @@
     padding: 38px 38px 34px; box-shadow: var(--shadow-sm); }
 
   /* Progress bar */
+  /* Protection enquiries turn the form green (mortgage blue, protection green, 5/12/2026).
+     Re-pointing the blue tokens inside the form recolours every control at once. */
+  .pcs-funnel--protection { --pcs-blue: var(--pcs-emerald-press); --pcs-blue-tint: var(--pcs-emerald-tint); --pcs-blue-hover: #096645; --pcs-blue-press: #07573B; }
   .pcs-fn-progress { height: 8px; border-radius: 999px; background: var(--pcs-blue-tint, #E7ECFB); overflow: hidden; }
   .pcs-fn-progress__bar { height: 100%; border-radius: 999px; background: var(--pcs-blue);
     transition: width .35s cubic-bezier(.4,0,.2,1); }
@@ -112,9 +115,9 @@
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
 <script src="_ds/pcs-design-system-269f6d9a-2c62-49e0-9664-5f46432df18c/_ds_bundle.js"></script>
-<script src="icons.js?v=1796479641806"></script>
-<script src="home-parts.js?v=1796479641806"></script>
-<script src="page-kit.js?v=1796479641806"></script>
+<script src="icons.js?v=1796480210654"></script>
+<script src="home-parts.js?v=1796480210654"></script>
+<script src="page-kit.js?v=1796480210654"></script>
 
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "FinancialService", "name": "Property Clinic Solutions Limited", "areaServed": "GB", "url": "https://propertyclinicsolutions.com/get-started", "telephone": "+44 333 404 0589", "email": "info@propertyclinicsolutions.com", "address": { "@type": "PostalAddress", "streetAddress": "1 Mychell House, Pincott Road", "addressLocality": "London", "postalCode": "SW19 2NN", "addressCountry": "GB" } }
@@ -709,7 +712,7 @@ function Funnel() {
     }
   };
   return /*#__PURE__*/React.createElement("div", {
-    className: "pcs-funnel",
+    className: "pcs-funnel" + (answers.help === "Protection & insurance" ? " pcs-funnel--protection" : ""),
     ref: topRef
   }, /*#__PURE__*/React.createElement("div", {
     className: "pcs-funnel-card"
