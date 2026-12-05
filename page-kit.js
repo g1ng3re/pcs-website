@@ -98,7 +98,10 @@
         marginTop: 30,
         flexWrap: "wrap"
       }
-    }, cta(primary), secondary && cta({
+    }, cta(primary && !primary.variant && accent.indexOf("emerald") !== -1 ? {
+      ...primary,
+      variant: "secondary"
+    } : primary), secondary && cta({
       ...secondary,
       variant: secondary.variant || "outline",
       iconName: secondary.iconName
@@ -325,7 +328,7 @@
     items,
     columns = 3,
     accent = "var(--pcs-blue)",
-    tint = "var(--pcs-blue-tint)",
+    tint,
     bg = "var(--surface-page)",
     dark,
     card = true,
@@ -334,6 +337,8 @@
     const {
       Icon
     } = window.PCSIcons;
+    /* Icon tiles take the tint of their accent: never a green icon on a blue tint. */
+    tint = tint || (accent.indexOf("emerald") !== -1 ? "var(--pcs-emerald-tint)" : "var(--pcs-blue-tint)");
     /* Never leave an empty column when a page passes fewer items than columns. */
     const cols = Math.min(columns, items.length);
     return /*#__PURE__*/React.createElement("section", {
@@ -564,8 +569,9 @@
     cta: ctaObj,
     accent = "var(--pcs-blue)",
     bg = "var(--surface-page)",
-    stepLabel = "var(--pcs-blue)"
+    stepLabel
   }) {
+    stepLabel = stepLabel || textTone(accent);
     const {
       Icon
     } = window.PCSIcons;
@@ -951,6 +957,8 @@
   }
 
   /* ---- FAQ accordion ---- */
+  /* Text in an accent colour must stay readable: emerald is too light for text on white, so use its darker press shade. */
+  const textTone = a => a && a.indexOf("emerald") !== -1 ? "var(--pcs-emerald-press)" : a;
   function FAQ({
     eyebrow,
     title,
@@ -1029,9 +1037,12 @@
         padding: "80px 28px"
       }
     }, /*#__PURE__*/React.createElement("div", {
+      className: "pcs-faq-wrap",
       style: {
-        maxWidth: 840,
-        margin: "0 auto"
+        maxWidth: MAX,
+        margin: "0 auto",
+        "--faq-accent": accent,
+        "--faq-text": textTone(accent)
       }
     }, /*#__PURE__*/React.createElement(Head, {
       eyebrow: eyebrow,
@@ -1091,7 +1102,7 @@
         alignItems: "center",
         gap: 7,
         font: "600 16px/1.4 var(--font-sans)",
-        color: "var(--pcs-blue)",
+        color: textTone(accent),
         textDecoration: "none"
       }
     }, r.title, " ", /*#__PURE__*/React.createElement(Icon, {
@@ -1442,11 +1453,16 @@
     title,
     body,
     primary,
-    slim
+    slim,
+    accent
   }) {
     const {
       Icon
     } = window.PCSIcons;
+    /* Protection pages are green, mortgage pages blue. The green band uses the darker shade so white text stays readable. */
+    const green = !!(accent && accent.indexOf("emerald") !== -1);
+    const bandBg = green ? "var(--pcs-emerald-press)" : "var(--pcs-blue)";
+    const btnClass = green ? "pcs-btn--onblue pcs-btn--ongreen" : "pcs-btn--onblue";
     if (slim) {
       /* Slim closing strip: one line and the button (piloted on first-time buyers, 05/12/2026). */
       return /*#__PURE__*/React.createElement("section", {
@@ -1460,7 +1476,7 @@
         style: {
           maxWidth: MAX,
           margin: "0 auto",
-          background: "var(--pcs-blue)",
+          background: bandBg,
           borderRadius: 22,
           padding: "28px 36px",
           color: "#fff",
@@ -1489,7 +1505,7 @@
       }, body)), cta({
         ...primary,
         variant: "primary",
-        className: "pcs-btn--onblue"
+        className: btnClass
       })));
     }
     return /*#__PURE__*/React.createElement("section", {
@@ -1506,7 +1522,7 @@
     }, /*#__PURE__*/React.createElement("div", {
       className: "pcs-spotlight",
       style: {
-        background: "var(--pcs-blue)",
+        background: bandBg,
         borderRadius: 28,
         padding: "56px 48px",
         color: "#fff",
@@ -1554,7 +1570,7 @@
     }, cta({
       ...primary,
       variant: "primary",
-      className: "pcs-btn--onblue"
+      className: btnClass
     }))))));
   }
   K.CTABand = CTABand;

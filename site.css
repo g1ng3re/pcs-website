@@ -123,7 +123,7 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .faq summary { list-style: none; cursor: pointer; padding: 20px 22px; display: flex; align-items: center;
   justify-content: space-between; gap: 16px; font: 700 17px var(--font-sans); color: var(--pcs-ink); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary .chev { flex: none; width: 24px; height: 24px; transition: transform .2s var(--ease-out); color: var(--pcs-blue); }
+.faq summary .chev { flex: none; width: 24px; height: 24px; transition: transform .2s var(--ease-out); color: var(--faq-text, var(--pcs-blue)); }
 .faq[open] summary .chev { transform: rotate(180deg); }
 .faq .faq-body { padding: 0 22px 22px; overflow: hidden; }
 .faq.is-closing summary .chev { transform: none; }
@@ -298,8 +298,8 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 
 /* FAQ: open answer is clearly highlighted (25/09/2026) */
 .faq { transition: border-color .15s ease, box-shadow .15s ease; }
-.faq[open]:not(.is-closing) { border-color: var(--pcs-blue); box-shadow: 0 10px 30px rgba(12,42,177,.08); }
-.faq[open]:not(.is-closing) summary { color: var(--pcs-blue); }
+.faq[open]:not(.is-closing) { border-color: var(--faq-accent, var(--pcs-blue)); box-shadow: 0 10px 30px rgba(12,42,177,.08); }
+.faq[open]:not(.is-closing) summary { color: var(--faq-text, var(--pcs-blue)); }
 .faq[open] .faq-body p { animation: pcs-faq-in .22s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes pcs-faq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
@@ -499,3 +499,7 @@ section[style*="background: var(--pcs-emerald)"]:has(> .pcs-strip) { background:
   @media (max-width: 860px) { .pcs-footer-legal { grid-template-columns: 1fr !important; } }
 
 .pcs-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* FAQ: readable width, but on the same left edge as every other section (5/12/2026) */
+.pcs-faq-wrap > * { max-width: 840px; }
+.pcs-btn.pcs-btn--ongreen { --_fg:var(--pcs-emerald-press); --_bgh:var(--pcs-emerald-tint); --_bgp:var(--pcs-emerald-tint); }
