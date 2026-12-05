@@ -567,11 +567,17 @@
     links,
     footnote,
     overview,
-    onNavigate
+    onNavigate,
+    tone = "blue"
   }) {
     const {
       Icon
     } = window.PCSIcons;
+    /* One colour per panel: mortgages blue, protection green (5/12/2026). */
+    const g = tone === "green";
+    const ac = g ? "var(--pcs-emerald)" : "var(--pcs-blue)",
+      acText = g ? "var(--pcs-emerald-press)" : "var(--pcs-blue)",
+      tint = g ? "var(--pcs-emerald-tint)" : "var(--pcs-blue-tint)";
     return /*#__PURE__*/React.createElement("div", {
       style: {
         display: "grid",
@@ -591,7 +597,7 @@
         borderRadius: 12,
         textDecoration: "none",
         font: "700 14px var(--font-sans)",
-        color: "var(--pcs-blue)"
+        color: acText
       }
     }, overview.label, " ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
@@ -614,8 +620,8 @@
         width: 40,
         height: 40,
         borderRadius: 10,
-        background: "var(--pcs-blue-tint)",
-        color: "var(--pcs-blue)",
+        background: tint,
+        color: ac,
         display: "flex",
         alignItems: "center",
         justifyContent: "center"
@@ -642,7 +648,7 @@
         marginTop: 6,
         padding: "14px 16px",
         borderRadius: 12,
-        background: "var(--pcs-emerald-tint)",
+        background: tint,
         display: "flex",
         alignItems: "center",
         gap: 12
@@ -654,7 +660,7 @@
         height: 34,
         borderRadius: 9,
         background: "#fff",
-        color: "var(--pcs-emerald)",
+        color: ac,
         display: "flex",
         alignItems: "center",
         justifyContent: "center"
@@ -1111,7 +1117,8 @@
         href: "protection"
       },
       footnote: "Whole of market protection advice. Reviewed every year.",
-      onNavigate: closeAll
+      onNavigate: closeAll,
+      tone: "green"
     }), shownPanel === "about" && /*#__PURE__*/React.createElement(MegaPanel, {
       links: ABOUT_LINKS,
       footnote: "Advise. Protect. Teach. For life.",
@@ -1186,7 +1193,8 @@
     }, [close]);
     const Section = ({
       title,
-      links
+      links,
+      color = "var(--pcs-blue)"
     }) => /*#__PURE__*/React.createElement("div", {
       style: {
         borderTop: "1px solid var(--border-subtle)",
@@ -1195,7 +1203,7 @@
     }, /*#__PURE__*/React.createElement("div", {
       className: "pcs-label",
       style: {
-        color: "var(--pcs-blue)",
+        color,
         marginBottom: 10
       }
     }, title), /*#__PURE__*/React.createElement("div", {
@@ -1278,7 +1286,8 @@
       links: MORTGAGE_LINKS
     }), /*#__PURE__*/React.createElement(Section, {
       title: "Protection",
-      links: PROTECTION_LINKS
+      links: PROTECTION_LINKS,
+      color: "var(--pcs-emerald-press)"
     }), /*#__PURE__*/React.createElement(Section, {
       title: "More",
       links: [{
