@@ -503,3 +503,9 @@ section[style*="background: var(--pcs-emerald)"]:has(> .pcs-strip) { background:
 /* FAQ: readable width, but on the same left edge as every other section (5/12/2026) */
 .pcs-faq-wrap > * { max-width: 840px; }
 .pcs-btn.pcs-btn--ongreen { --_fg:var(--pcs-emerald-press); --_bgh:var(--pcs-emerald-tint); --_bgp:var(--pcs-emerald-tint); }
+
+/* About page team cards: stack on phones (5/12/2026). */
+@media (max-width: 620px) {
+  .pcs-team-card { grid-template-columns: 1fr !important; }
+  .pcs-team-card .pcs-team-photo { height: auto !important; min-height: 0 !important; aspect-ratio: 16 / 10; }
+}
