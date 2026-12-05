@@ -176,7 +176,7 @@
     }, {
       value: "8",
       label: "Property events run",
-      note: "Including Empowerment Through Property in Purley, Manchester and Hammersmith, plus online sessions"
+      note: "Including Empowerment Through Property in Croydon, Manchester and Hammersmith, plus online sessions"
     }];
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
@@ -491,7 +491,7 @@
         fontSize: 15.5,
         margin: "12px 0 0"
       }
-    }, "Three editions ran across 2026, in Purley, Manchester and Hammersmith. From here we run two a year."), /*#__PURE__*/React.createElement("p", {
+    }, "Three editions ran in 2026, in Croydon, Manchester and Hammersmith."), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body",
       style: {
         fontSize: 15.5,
