@@ -956,7 +956,8 @@
     title,
     items,
     accent = "var(--pcs-blue)",
-    bg = "var(--surface-page)"
+    bg = "var(--surface-page)",
+    reading
   }) {
     const {
       Icon
@@ -1055,7 +1056,51 @@
       className: "faq-body"
     }, /*#__PURE__*/React.createElement("p", {
       "data-faq-a": true
-    }, a)))))));
+    }, a))))), reading && reading.length > 0 &&
+    /*#__PURE__*/
+    /* Guides as a short reading list under the answers, not a section of their own. */
+    React.createElement("div", {
+      style: {
+        marginTop: 36,
+        paddingTop: 24,
+        borderTop: "1px solid var(--border-subtle)"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        font: "700 13px var(--font-sans)",
+        letterSpacing: ".12em",
+        textTransform: "uppercase",
+        color: "var(--text-muted)"
+      }
+    }, "Further Reading"), /*#__PURE__*/React.createElement("ul", {
+      style: {
+        listStyle: "none",
+        padding: 0,
+        margin: "12px 0 0",
+        display: "flex",
+        flexDirection: "column",
+        gap: 10
+      }
+    }, reading.map(r => /*#__PURE__*/React.createElement("li", {
+      key: r.href
+    }, /*#__PURE__*/React.createElement("a", {
+      href: window.PCSHome && window.PCSHome.path ? window.PCSHome.path(r.href) : r.href,
+      className: "pcs-link-row",
+      style: {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 7,
+        font: "600 16px/1.4 var(--font-sans)",
+        color: "var(--pcs-blue)",
+        textDecoration: "none"
+      }
+    }, r.title, " ", /*#__PURE__*/React.createElement(Icon, {
+      name: "arrowRight",
+      size: 16,
+      style: {
+        flex: "none"
+      }
+    }))))))));
   }
   K.FAQ = FAQ;
 
@@ -1116,7 +1161,7 @@
         letterSpacing: 1
       }
     }, "★★★★★"), " Rated ", rating.avg, " on Google"))), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-grid-3",
+      className: "pcs-grid-3 pcs-reviews-row",
       style: {
         display: "grid",
         gridTemplateColumns: "repeat(" + Math.min(3, picked.length) + ",1fr)",
@@ -1184,16 +1229,269 @@
   }
   K.Reviews = Reviews;
 
+  /* ---- Checklist: "What you'll need" signature section. Facts only, never advice. ---- */
+  function Checklist({
+    eyebrow = "What You'll Need",
+    title,
+    lead,
+    groups,
+    note,
+    bg = "var(--surface-page)",
+    accent = "var(--pcs-blue)"
+  }) {
+    const {
+      Icon
+    } = window.PCSIcons;
+    const cols = Math.min(4, groups.length);
+    return /*#__PURE__*/React.createElement("section", {
+      className: "reveal",
+      style: {
+        background: bg,
+        padding: "80px 28px"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        maxWidth: MAX,
+        margin: "0 auto"
+      }
+    }, /*#__PURE__*/React.createElement(Head, {
+      eyebrow: eyebrow,
+      title: title,
+      lead: lead,
+      accent: accent
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "pcs-grid-" + cols,
+      style: {
+        display: "grid",
+        gridTemplateColumns: "repeat(" + cols + ",1fr)",
+        gap: 20
+      }
+    }, groups.map((g, i) => /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: {
+        background: "#fff",
+        border: "1px solid var(--border-subtle)",
+        borderRadius: 16,
+        padding: "24px 24px 22px",
+        boxShadow: "var(--shadow-sm)"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        marginBottom: 16
+      }
+    }, g.icon && /*#__PURE__*/React.createElement("span", {
+      style: {
+        width: 40,
+        height: 40,
+        borderRadius: 11,
+        background: "var(--pcs-blue-tint)",
+        color: accent,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flex: "none"
+      }
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: g.icon,
+      size: 20
+    })), /*#__PURE__*/React.createElement("h3", {
+      style: {
+        font: "700 18px/1.2 var(--font-display)",
+        letterSpacing: "-.01em",
+        color: "var(--pcs-ink)",
+        margin: 0
+      }
+    }, g.title)), /*#__PURE__*/React.createElement("ul", {
+      style: {
+        listStyle: "none",
+        margin: 0,
+        padding: 0,
+        display: "grid",
+        gap: 10
+      }
+    }, g.items.map((t, j) => /*#__PURE__*/React.createElement("li", {
+      key: j,
+      style: {
+        display: "flex",
+        gap: 10,
+        alignItems: "flex-start",
+        font: "400 15px/1.5 var(--font-sans)",
+        color: "var(--text-body)"
+      }
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: "check",
+      size: 17,
+      style: {
+        color: "var(--pcs-emerald)",
+        flex: "none",
+        marginTop: 3
+      }
+    }), /*#__PURE__*/React.createElement("span", null, t))))))), note && /*#__PURE__*/React.createElement("p", {
+      className: "pcs-body",
+      style: {
+        fontSize: 14,
+        margin: "24px 0 0",
+        color: "var(--text-muted)",
+        maxWidth: 720
+      }
+    }, note)));
+  }
+  K.Checklist = Checklist;
+
+  /* ---- Compare: two-column comparison table (e.g. HMO vs standard buy to let). ---- */
+  function Compare({
+    eyebrow,
+    title,
+    lead,
+    cols,
+    rows,
+    note,
+    bg = "#fff",
+    accent = "var(--pcs-blue)"
+  }) {
+    const cell = {
+      padding: "16px 20px",
+      borderTop: "1px solid var(--border-subtle)",
+      font: "400 15px/1.5 var(--font-sans)",
+      color: "var(--text-body)",
+      verticalAlign: "top",
+      textAlign: "left"
+    };
+    return /*#__PURE__*/React.createElement("section", {
+      className: "reveal",
+      style: {
+        background: bg,
+        padding: "80px 28px"
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        maxWidth: MAX,
+        margin: "0 auto"
+      }
+    }, /*#__PURE__*/React.createElement(Head, {
+      eyebrow: eyebrow,
+      title: title,
+      lead: lead,
+      accent: accent
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "pcs-compare",
+      style: {
+        background: "#fff",
+        border: "1px solid var(--border-subtle)",
+        borderRadius: 16,
+        overflow: "hidden",
+        boxShadow: "var(--shadow-sm)"
+      }
+    }, /*#__PURE__*/React.createElement("table", {
+      style: {
+        width: "100%",
+        borderCollapse: "collapse"
+      }
+    }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+      style: {
+        background: "var(--pcs-blue-tint)"
+      }
+    }, /*#__PURE__*/React.createElement("th", {
+      style: {
+        ...cell,
+        borderTop: 0,
+        width: "22%"
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "pcs-sr-only"
+    }, "Feature")), cols.map((c, i) => /*#__PURE__*/React.createElement("th", {
+      key: i,
+      scope: "col",
+      style: {
+        ...cell,
+        borderTop: 0,
+        font: "700 16px/1.3 var(--font-display)",
+        color: i === cols.length - 1 ? accent : "var(--pcs-ink)"
+      }
+    }, c)))), /*#__PURE__*/React.createElement("tbody", null, rows.map((r, i) => /*#__PURE__*/React.createElement("tr", {
+      key: i
+    }, /*#__PURE__*/React.createElement("th", {
+      scope: "row",
+      style: {
+        ...cell,
+        font: "600 15px/1.4 var(--font-sans)",
+        color: "var(--pcs-ink)"
+      }
+    }, r[0]), r.slice(1).map((v, j) => /*#__PURE__*/React.createElement("td", {
+      key: j,
+      "data-label": cols[j],
+      style: cell
+    }, v))))))), note && /*#__PURE__*/React.createElement("p", {
+      className: "pcs-body",
+      style: {
+        fontSize: 14,
+        margin: "20px 0 0",
+        color: "var(--text-muted)",
+        maxWidth: 720
+      }
+    }, note)));
+  }
+  K.Compare = Compare;
+
   /* ---- Final CTA band ---- */
   function CTABand({
     eyebrow,
     title,
     body,
-    primary
+    primary,
+    slim
   }) {
     const {
       Icon
     } = window.PCSIcons;
+    if (slim) {
+      /* Slim closing strip: one line and the button (piloted on first-time buyers, 05/12/2026). */
+      return /*#__PURE__*/React.createElement("section", {
+        className: "reveal",
+        style: {
+          background: "var(--surface-page)",
+          padding: "56px 28px"
+        }
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "pcs-spotlight pcs-cta-slim",
+        style: {
+          maxWidth: MAX,
+          margin: "0 auto",
+          background: "var(--pcs-blue)",
+          borderRadius: 22,
+          padding: "28px 36px",
+          color: "#fff",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "18px 32px",
+          flexWrap: "wrap"
+        }
+      }, /*#__PURE__*/React.createElement("div", {
+        style: {
+          maxWidth: 680
+        }
+      }, /*#__PURE__*/React.createElement("h2", {
+        style: {
+          font: "800 clamp(22px,2.4vw,26px)/1.15 var(--font-display)",
+          letterSpacing: "-.015em",
+          margin: 0
+        }
+      }, title), body && /*#__PURE__*/React.createElement("p", {
+        style: {
+          font: "400 16px/1.5 var(--font-sans)",
+          color: "rgba(255,255,255,.88)",
+          margin: "6px 0 0"
+        }
+      }, body)), cta({
+        ...primary,
+        variant: "primary",
+        className: "pcs-btn--onblue"
+      })));
+    }
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
       style: {

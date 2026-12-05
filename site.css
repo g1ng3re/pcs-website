@@ -184,6 +184,21 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   .pcs-trust-strip > span svg { margin-top: 1px; flex: none; }
 }
 
+@media (max-width: 620px) {
+  .pcs-compare thead { display: none; }
+  .pcs-compare tr { display: block; padding: 6px 0; border-top: 1px solid var(--border-subtle); }
+  .pcs-compare tr:first-child { border-top: 0; }
+  .pcs-compare th, .pcs-compare td { display: block; border-top: 0 !important; padding: 6px 20px !important; }
+  .pcs-compare th[scope=row] { padding-top: 14px !important; }
+  .pcs-compare td::before { content: attr(data-label); display: block; font: 600 12px/1.4 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--pcs-blue); }
+}
+@media (max-width: 620px) {
+  .pcs-reviews-row { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px !important; margin: 0 -28px; padding: 0 28px 8px; scroll-padding: 0 28px; scrollbar-width: none; }
+  .pcs-reviews-row::-webkit-scrollbar { display: none; }
+  .pcs-reviews-row > * { flex: 0 0 86%; scroll-snap-align: start; }
+}
+@media (max-width: 620px) { .pcs-cost-row { grid-template-columns: 1fr !important; gap: 4px !important; } .pcs-cta-slim { padding: 24px !important; } }
+
 /* Long button labels wrap instead of overflowing the screen on small phones */
 @media (max-width: 480px) {
   .pcs-btn { white-space: normal !important; text-align: center; }
@@ -482,3 +497,5 @@ section[style*="background: var(--pcs-emerald)"]:has(> .pcs-strip) { background:
 
 /* Footer legal text: two columns on desktop, one on phones (4/12/2026) */
   @media (max-width: 860px) { .pcs-footer-legal { grid-template-columns: 1fr !important; } }
+
+.pcs-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
