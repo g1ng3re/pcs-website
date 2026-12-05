@@ -332,7 +332,7 @@
     }, /*#__PURE__*/React.createElement("span", {
       style: {
         font: "800 15px var(--font-display)",
-        color: "var(--pcs-emerald)"
+        color: "var(--pcs-blue)"
       }
     }, "Step ", s.n)), /*#__PURE__*/React.createElement("h3", {
       style: {
