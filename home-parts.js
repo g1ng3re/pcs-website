@@ -1479,7 +1479,7 @@
         color: "#B8860B",
         letterSpacing: 1
       }
-    }, "★★★★★"), " ", GOOGLE_RATING.avg, " from ", GOOGLE_RATING.count, " Google reviews")), /*#__PURE__*/React.createElement("p", {
+    }, "★★★★★"), " Rated ", GOOGLE_RATING.avg, " on Google")), /*#__PURE__*/React.createElement("p", {
       role: "note",
       style: {
         margin: "10px 0 0",

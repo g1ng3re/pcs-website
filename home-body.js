@@ -1094,7 +1094,7 @@
         el.removeEventListener("touchend", onTouchEnd);
       };
     }, []);
-    const ratingLabel = `Rated ${W.GOOGLE_RATING.avg} from ${W.GOOGLE_RATING.count} Google reviews`;
+    const ratingLabel = `Rated ${W.GOOGLE_RATING.avg} on Google`;
     const scroll = dir => {
       const el = trackRef.current;
       if (!el) return;
