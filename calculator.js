@@ -333,7 +333,7 @@
     })), /*#__PURE__*/React.createElement(Select, {
       label: "Repayment type",
       value: s.interestOnly ? "Interest Only" : "Capital and Interest",
-      onChange: v => set("interestOnly")(v === "Interest Only"),
+      onChange: e => set("interestOnly")((e && e.target ? e.target.value : e) === "Interest Only"),
       options: ["Capital and Interest", "Interest Only"]
     }))), /*#__PURE__*/React.createElement("div", {
       style: {
