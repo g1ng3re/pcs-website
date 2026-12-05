@@ -397,7 +397,7 @@
       style: {
         margin: 0
       }
-    }, "Most brokers will not explain it. We will."), /*#__PURE__*/React.createElement("p", {
+    }, "Property decisions, explained before you make them."), /*#__PURE__*/React.createElement("p", {
       className: "pcs-body",
       style: {
         fontSize: 18,
