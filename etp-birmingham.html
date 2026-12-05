@@ -91,9 +91,11 @@
   .opt { color: rgba(255,244,230,.55); font-weight: 400; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
   .row.one { grid-template-columns: 1fr; }
-  input[type=text], input[type=email], input[type=tel] { width: 100%; font: 400 16px/1.4 var(--sans); color: var(--cream); background: rgba(30,5,11,.75); border: 1.5px solid rgba(255,244,230,.2); border-radius: 12px; padding: 14px 15px; appearance: none; }
-  input::placeholder { color: rgba(255,244,230,.62); }
-  input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(242,196,107,.2); }
+  input[type=text], input[type=email], input[type=tel], textarea { width: 100%; font: 400 16px/1.4 var(--sans); color: var(--cream); background: rgba(30,5,11,.75); border: 1.5px solid rgba(255,244,230,.2); border-radius: 12px; padding: 14px 15px; appearance: none; }
+  input::placeholder, textarea::placeholder { color: rgba(255,244,230,.62); }
+  textarea { resize: vertical; min-height: 92px; }
+  .opt { font-weight: 400; color: rgba(255,244,230,.65); }
+  input:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(242,196,107,.2); }
   input[aria-invalid="true"] { border-color: #FF6A55; }
   .chips { display: flex; flex-wrap: wrap; gap: 9px; }
   .chip { border: 1.5px solid rgba(255,244,230,.25); background: transparent; border-radius: 999px; cursor: pointer; font: 600 14.5px var(--sans); color: var(--cream); padding: 10px 16px; min-height: 44px; transition: background .12s, border-color .12s, color .12s; }
@@ -200,7 +202,7 @@
       <p>We are still confirming the date, venue and speakers. Register now and you will be among the first to know when tickets open.</p>
       <ul class="list">
         <li><span>01</span><div><strong>First to hear.</strong> Date, venue and speakers go to the early list before we announce them anywhere else.</div></li>
-        <li><span>02</span><div><strong>First to book.</strong> You get the ticket link before it goes on general sale.</div></li>
+        <li><span>02</span><div><strong>First to book.</strong> You get the booking link as soon as places open.</div></li>
         <li><span>03</span><div><strong>Shape the day.</strong> Tell us what you want covered and we will build the programme around it.</div></li>
       </ul>
     </section>
@@ -208,7 +210,7 @@
     <section class="card" id="register" aria-labelledby="reg-h">
       <div id="formWrap">
         <h2 id="reg-h">Register your interest</h2>
-        <p class="sub">Just your name and email. Free, and it does not commit you to anything.</p>
+        <p class="sub">Your name and email, plus anything you would like covered. Free, and it does not commit you to anything.</p>
 
         <div class="notice" id="errNote" role="alert" hidden></div>
 
@@ -223,6 +225,13 @@
             <div>
               <label class="lbl" for="email">Email address</label>
               <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="row one">
+            <div>
+              <label class="lbl" for="topics">What would you like covered? <span class="opt">(optional)</span></label>
+              <textarea id="topics" rows="3" maxlength="600" placeholder="For example: buying your first home, growing a portfolio, protecting your income"></textarea>
             </div>
           </div>
 
@@ -244,7 +253,7 @@
       <div class="done" id="doneWrap" hidden>
         <span class="tick" aria-hidden="true">&#10003;</span>
         <h2 tabindex="-1" id="doneH">You are on the early list.</h2>
-        <p>We will email you as soon as the date, venue and speakers are confirmed, before tickets go on general sale.</p>
+        <p>We will email you as soon as the date, venue and speakers are confirmed.</p>
       </div>
     </section>
   </div>
@@ -255,7 +264,7 @@
     <div class="track-wrap">
       <div class="track" aria-hidden="true"></div>
       <ol class="stops" style="list-style:none;margin:0;padding:0">
-        <li class="st"><i aria-hidden="true"></i><b>Purley</b><small>April 2026</small></li>
+        <li class="st"><i aria-hidden="true"></i><b>Croydon</b><small>April 2026</small></li>
         <li class="st"><i aria-hidden="true"></i><b>Manchester</b><small>May 2026</small></li>
         <li class="st"><i aria-hidden="true"></i><b>Hammersmith</b><small>August 2026</small></li>
         <li class="st now"><i aria-hidden="true"></i><b>Birmingham</b><small>2027 · Next stop</small></li>
@@ -307,6 +316,8 @@
     fd.append("Event", "Empowerment Through Property: Birmingham 2027");
     fd.append("Name", name);
     fd.append("Email", em);
+    var topics = $("topics").value.trim();
+    if (topics) fd.append("Topics requested", topics);
     fd.append("Consent", "Agreed to ETP Birmingham emails, " + new Date().toISOString());
 
     var btn = $("submitBtn");
