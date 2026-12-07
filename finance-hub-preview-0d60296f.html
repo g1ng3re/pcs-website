@@ -67,7 +67,7 @@ p { text-wrap: pretty; }
 .cover { position: relative; aspect-ratio: 1800 / 1110; min-height: 600px; overflow: hidden; background: #C7CFDD; isolation: isolate; }
 .cover .ph, .cover .cut { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 100% auto; background-position: center top; }
 .cover .ph { background-image: url("assets/photos/finance-hub-dubai-museum.jpg"); }
-.cover .cut { background-image: url("assets/photos/finance-hub-dubai-museum-cut.webp"); z-index: 2; -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 21.6vw, #000 22.4vw); mask-image: linear-gradient(180deg, transparent 0, transparent 21.6vw, #000 22.4vw); }
+.cover .cut { background-image: url("assets/photos/finance-hub-dubai-museum-cut.webp"); z-index: 2; --m: linear-gradient(90deg, #000 0, #000 75.8%, transparent 76.6%), linear-gradient(180deg, transparent 0, transparent 25.1vw, #000 25.7vw); -webkit-mask-image: var(--m); mask-image: var(--m); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-composite: source-over; mask-composite: add; }
 .cover .word { position: absolute; left: 0; right: 0; top: 6.6vw; z-index: 1; text-align: center; font: 900 24.5vw/.8 var(--display); font-stretch: 112%; letter-spacing: -.02em; color: var(--navy); user-select: none; animation: rise 1100ms var(--ease-out) 150ms both; }
 @keyframes rise { from { transform: translateY(14%); } }
 .cover .shade { position: absolute; inset: auto 0 0 0; height: 58%; z-index: 3; background: linear-gradient(0deg, rgba(15,28,51,.96) 0%, rgba(15,28,51,.88) 38%, rgba(15,28,51,.5) 66%, rgba(15,28,51,0) 100%); }
@@ -162,6 +162,36 @@ footer .links a { text-decoration: none; transition: color 150ms ease; }
 footer p + p { margin-top: 12px; }
 footer .legal { max-width: 920px; line-height: 1.6; }
 
+
+/* Motion. Content is visible by default; these only run where scroll timelines are supported. */
+.front h1, .front .wrap > div { animation: lift 900ms var(--ease-out) both; }
+.front h1 { animation-delay: 450ms; } .front .wrap > div { animation-delay: 600ms; }
+@keyframes lift { from { opacity: 0; transform: translateY(24px); } }
+@supports (animation-timeline: view()) {
+  .cover .word { translate: 0 0; }
+  .cover { view-timeline: --cover block; }
+  .cover .word { animation: rise 1100ms var(--ease-out) 150ms both, drift linear both; animation-timeline: auto, --cover; animation-range: normal, exit 0% exit 100%; }
+  @keyframes drift { to { translate: 0 -9vw; } }
+  .cover .ph, .cover .cut { transform-origin: 50% 30%; animation: push linear both; animation-timeline: --cover; animation-range: exit 0% exit 100%; }
+  @keyframes push { to { transform: scale(1.08); } }
+  .reveal { animation: up linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+  @keyframes up { from { opacity: 0; transform: translateY(48px); } }
+  .spread .img { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  .s-asset .img { animation-name: unveil-r; }
+  @keyframes unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes unveil-r { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+  .bar { view-timeline: --bar block; }
+  .bar > div { animation: fill linear both; animation-timeline: --bar; }
+  .bar .built { animation-range: entry 40% cover 35%; }
+  .bar .hand { animation-range: entry 70% cover 50%; }
+  @keyframes fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .steps { view-timeline: --steps block; }
+  .step { animation: up linear both; animation-timeline: --steps; }
+  .step:nth-child(1) { animation-range: entry 20% cover 30%; }
+  .step:nth-child(2) { animation-range: entry 35% cover 40%; }
+  .step:nth-child(3) { animation-range: entry 50% cover 50%; }
+}
+
 @media (max-width: 1100px) {
   .top nav a.opt { display: none; }
 }
@@ -192,7 +222,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn:active { transform: none; }
-  .cover .word { animation: none; }
+  .cover .word, .cover .ph, .cover .cut, .front h1, .front .wrap > div, .reveal, .spread .img, .bar > div, .step { animation: none !important; }
   .faq details[open] p { animation-name: fade; }
   @keyframes fade { from { opacity: 0; } }
 }
@@ -243,7 +273,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   </section>
 
   <div class="band" id="services">
-    <div class="wrap"><h2 class="h2">Dubai first. Asset finance too.</h2></div>
+    <div class="wrap"><h2 class="h2 reveal">Dubai first. Asset finance too.</h2></div>
   </div>
 
   <section class="spread s-dubai" id="dubai">
@@ -274,9 +304,9 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   </section>
 
   <section class="why" id="why">
-    <div class="band"><div class="wrap"><h2 class="h2">The developer sells. We make sure you are ready.</h2></div></div>
+    <div class="band"><div class="wrap"><h2 class="h2 reveal">The developer sells. We make sure you are ready.</h2></div></div>
     <div class="wrap">
-      <div class="reasons">
+      <div class="reasons reveal">
         <div><h3>Seen first-hand</h3><p>We have walked the sites and met the sales teams in Dubai. You hear what we saw before you book anything.</p></div>
         <div><h3>One contact in London, start to finish</h3><p>Dubai is four hours ahead, and the sales team can change. Your contact at PCS stays the same, and we check in as it goes.</p></div>
         <div><h3>The UK side, handled alongside</h3><p>Releasing money from a UK home, a buy-to-let, or protection for your family: our regulated advisers deal with the UK side, so both halves line up.</p></div>
@@ -288,7 +318,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   <section class="process" id="process">
     <div class="wrap">
       <div class="head">
-        <h2 class="h2">Three steps. You decide each one.</h2>
+        <h2 class="h2 reveal">Three steps. You decide each one.</h2>
         <a class="btn btn-line" href="get-started?need=finance-hub">Book a Dubai briefing</a>
       </div>
       <ol class="steps">
@@ -328,7 +358,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 
   <section class="close">
     <div class="wrap">
-      <h2>Is 2027 your year for Dubai?</h2>
+      <h2 class="reveal">Is 2027 your year for Dubai?</h2>
       <div class="on-light">
         <p>Book a 20-minute briefing. You decide what happens next.</p>
         <a class="btn btn-copper" href="get-started?need=finance-hub">Book a Dubai briefing</a>
