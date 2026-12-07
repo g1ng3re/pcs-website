@@ -94,9 +94,6 @@ p { text-wrap: pretty; }
 .glass span { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.4; color: #E6E9F0; }
 
 /* Ticker */
-.ticker { overflow: hidden; padding: clamp(18px, 2vw, 28px) 0; border-bottom: 1px solid var(--rule); }
-.tk { display: flex; align-items: center; gap: 28px; width: max-content; font: 800 clamp(26px, 2.8vw, 40px)/1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
-.tk i { width: 10px; height: 10px; background: var(--copper); transform: rotate(45deg); flex: none; }
 
 /* Section head bands */
 .band { padding: clamp(88px, 9vw, 140px) var(--gut) clamp(40px, 4vw, 64px); max-width: 1400px; }
@@ -109,6 +106,7 @@ p { text-wrap: pretty; }
 .panel-wrap + .panel-wrap { margin-top: var(--frame); }
 .pnl { border-radius: var(--r); overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); padding: clamp(12px, 1.2vw, 18px); }
 .pnl .img { border-radius: var(--r-in); background-size: cover; background-position: center; min-height: 420px; }
+.media .img { min-height: 0; }
 .pnl .txt { display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 4vw, 72px) clamp(12px, 3vw, 56px) clamp(32px, 4vw, 72px) 0; }
 .pnl h2 { font-size: clamp(40px, 4.4vw, 66px); line-height: 1; letter-spacing: -.03em; }
 .pnl .txt > p { margin-top: 20px; max-width: 46ch; font-size: 18px; }
@@ -128,15 +126,24 @@ p { text-wrap: pretty; }
 .s-asset .txt { padding: clamp(32px, 4vw, 72px) 0 clamp(32px, 4vw, 72px) clamp(20px, 4vw, 56px); }
 .s-asset .txt > p { color: var(--on-navy); }
 .s-asset .textlink { align-self: flex-start; margin-top: 30px; }
+.media { position: relative; min-height: 420px; display: grid; overflow: clip; border-radius: var(--r-in); }
+.media > .img, .media > .drive { grid-area: 1 / 1; }
+.drive, .drive .tilt { height: 100%; }
 .tilt { perspective: 900px; }
+.tag { position: absolute; z-index: 2; padding: 10px 16px; border-radius: 999px; font: 600 14px/1 var(--sans); color: var(--paper); background: rgba(15,28,51,.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), 0 12px 28px -14px rgba(0,0,0,.5); white-space: nowrap; pointer-events: none; }
+.s-dubai .t1 { left: 24px; top: 48px; } .s-dubai .t2 { right: 24px; top: 40%; } .s-dubai .t3 { left: 24px; bottom: 52px; }
+.s-asset .t1 { left: 24px; top: 48px; } .s-asset .t2 { right: 24px; top: 32%; } .s-asset .t3 { right: 24px; bottom: 52px; }
+.pnl .txt > * { transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out); transition-delay: calc(var(--k, 0) * 90ms); }
+.pnl.armed .txt > * { opacity: 0; transform: translateX(36px); }
+.pnl.armed.in .txt > * { opacity: 1; transform: none; }
 .tilt .img { height: 100%; min-height: 460px; background-size: 115% auto; background-position: 50% 60%; transform-style: preserve-3d; transition: transform 500ms var(--ease-out); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
 
 /* Why: stacking cards */
 .why { padding-bottom: clamp(72px, 8vw, 120px); }
-.stack { padding: 0 var(--frame); display: grid; gap: clamp(16px, 2vw, 28px); }
-.card { position: sticky; top: calc(var(--frame) + 12px + var(--i, 0) * 22px); min-height: clamp(260px, 28vw, 360px); border-radius: var(--r); padding: clamp(28px, 4vw, 64px) var(--gut); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; box-shadow: 0 -18px 40px -28px rgba(15,28,51,.45); transform-origin: 50% 0; }
-.card h3 { font-size: clamp(34px, 4vw, 60px); line-height: 1; letter-spacing: -.03em; }
-.card p { font-size: 18px; max-width: 40ch; }
+.stack { padding: 0 var(--frame); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--frame); }
+.card { border-radius: var(--r); padding: clamp(26px, 2.6vw, 40px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: clamp(240px, 20vw, 300px); }
+.card h3 { font-size: clamp(26px, 2.3vw, 34px); line-height: 1.05; letter-spacing: -.02em; }
+.card p { font-size: 16px; max-width: 38ch; }
 .c1 { --i: 0; background: var(--sand); }
 .c1 p { color: var(--ink-soft); }
 .c2 { --i: 1; background: var(--navy); color: var(--paper); }
@@ -236,7 +243,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 /* ---------- Motion: each section has its own kind ---------- */
 /* Hero: DUBAI's letters rise one by one from behind the museum; glass cards sharpen in */
 .hero .l { animation: letter 1000ms var(--ease-out) both; animation-delay: calc(200ms + var(--k) * 80ms); }
-@keyframes letter { from { transform: translateY(55%); opacity: 0; } }
+@keyframes letter { from { transform: translateY(55%); opacity: 0; } to { transform: none; opacity: 1; } }
 .hero .glass .g { animation: frost 900ms var(--ease-out) both; }
 .hero .glass .g:nth-child(1) { animation-delay: 900ms; } .hero .glass .g:nth-child(2) { animation-delay: 1050ms; }
 @keyframes frost { from { opacity: 0; transform: translateX(24px); filter: blur(8px); } }
@@ -244,19 +251,16 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 .hero .front h1 { animation-delay: 550ms; } .hero .front .side > p { animation-delay: 1150ms; } .hero .front .ctas { animation-delay: 1250ms; }
 @keyframes lift { from { opacity: 0; transform: translateY(20px); } }
 /* Pointer depth: the word moves against the photo (set by script) */
-.hero .word { transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -10px), 0); transition: transform 600ms var(--ease-out); }
-.hero .ph, .hero .cut { transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 5px), 0) scale(1.03); transition: transform 600ms var(--ease-out); }
-/* Ticker runs continuously */
-.tk { animation: tick 38s linear infinite; }
-.ticker:hover .tk { animation-play-state: paused; }
-@keyframes tick { to { transform: translateX(-50%); } }
+.cover[data-depth] .word { transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -10px), 0); transition: transform 600ms var(--ease-out); }
+.cover[data-depth] .ph, .cover[data-depth] .cut { transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 5px), 0) scale(1.03); transition: transform 600ms var(--ease-out); }
 /* Headings: words rise out of a mask when they enter (script adds .in) */
 .words.split .w > span { transform: translateY(105%); transition: transform 900ms var(--ease-out); transition-delay: calc(var(--k) * 70ms); }
 .words.split.in .w > span { transform: none; }
 /* Odometer: the last digit rolls up to 7 (script adds .in) */
-.odo .strip { transition: transform 2200ms cubic-bezier(0.2, 0.9, 0.1, 1); }
-.odo.ready .strip { transform: translateY(0); }
-.odo.ready.in .strip { transform: translateY(-7em); }
+.back.armed .l { opacity: 0; transform: translateY(55%); }
+.back.armed.in .l { animation: letter 1000ms var(--ease-out) both; animation-delay: calc(var(--k) * 90ms); }
+.back.armed .strip { transform: translateY(0); }
+.back.armed.in .strip { transform: translateY(-7em); transition: transform 2200ms cubic-bezier(0.2, 0.9, 0.1, 1) 450ms; }
 
 @supports (animation-timeline: view()) {
   /* Hero drifts apart as you leave it */
@@ -273,9 +277,18 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   .bar .hand { animation-range: entry 70% cover 50%; }
   @keyframes fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   /* Stacking cards: each one shrinks back as the next slides over it */
-  .card { animation: recede linear both; animation-timeline: view(); animation-range: exit -60% exit 40%; }
-  .c3 { animation: none; }
-  @keyframes recede { to { scale: .93; filter: brightness(.82); } }
+  /* Why: the three cards start as a fanned stack in the middle and deal out into a row */
+  .stack { view-timeline: --stack block; }
+  .card { animation: deal linear both; animation-timeline: --stack; animation-range: entry 10% cover 45%; }
+  .c1 { --dx: 100%; --rot: -5deg; } .c2 { --dx: 0%; --rot: 2deg; } .c3 { --dx: -100%; --rot: 6deg; }
+  @keyframes deal { from { transform: translateX(var(--dx)) translateY(40px) rotate(var(--rot)); } }
+  .c2 { z-index: 2; } .c1 { z-index: 1; } .c3 { z-index: 3; }
+  /* Panels: tags drift at their own speeds; the car drives in */
+  .tag { animation: float linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .t1 { --f: 26px; } .t2 { --f: -34px; } .t3 { --f: 40px; }
+  @keyframes float { from { translate: 0 var(--f); } to { translate: 0 calc(var(--f) * -1); } }
+  .drive { animation: drive linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  @keyframes drive { from { transform: translateX(22%); opacity: .2; } }
   /* Steps: the page pins and the rail runs sideways */
   @media (min-width: 901px) {
     .hs { view-timeline: --hs block; height: 300vh; }
@@ -288,6 +301,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 }
 
 @media (max-width: 1180px) { .pills .opt { display: none; } }
+@media (max-width: 900px) { .card { --dx: 0% !important; --rot: 0deg !important; } }
 @media (max-width: 900px) {
   .top { position: static; background: var(--paper); padding: 14px 18px; }
   .pills { display: none; }
@@ -311,7 +325,10 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   .s-asset .txt { order: 2; }
   .pnl .img, .tilt .img { min-height: 0; aspect-ratio: 4 / 3; }
   .pnl .txt, .s-asset .txt { padding: 24px 10px 28px; }
-  .card { grid-template-columns: 1fr; gap: 16px; min-height: 0; }
+  .stack { grid-template-columns: 1fr; }
+  .card { min-height: 0; }
+  .media { min-height: 0; aspect-ratio: 4 / 3; }
+  .tag { font-size: 12.5px; padding: 8px 12px; }
   .rail { flex-direction: column; width: auto; padding: 48px 22px; }
   .panel, .intro-p { width: auto; }
   .step { min-height: 0; gap: 28px; }
@@ -327,7 +344,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0ms !important; }
   .words.split .w > span { transform: none; }
-  .hero .word, .hero .ph, .hero .cut { transform: none; }
+  .cover .word, .cover .ph, .cover .cut { transform: none; }
   .odo .strip { transform: translateY(-7em) !important; }
 }
 
@@ -378,15 +395,18 @@ footer .legal { max-width: 920px; line-height: 1.6; }
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div class="tk"><span>Off-plan</span><i></i><span>Ready to move into</span><i></i><span>Apartments</span><i></i><span>Villas</span><i></i><span>Penthouses</span><i></i><span>30/70 payment plans</span><i></i><span>Watches</span><i></i><span>Jewellery</span><i></i><span>Classic cars</span><i></i><span>Off-plan</span><i></i><span>Ready to move into</span><i></i><span>Apartments</span><i></i><span>Villas</span><i></i><span>Penthouses</span><i></i><span>30/70 payment plans</span><i></i><span>Watches</span><i></i><span>Jewellery</span><i></i><span>Classic cars</span><i></i></div></div>
-
   <div class="band" id="services">
     <h2 class="h2 words">Dubai first. Asset finance too.</h2>
   </div>
 
   <section class="panel-wrap" id="dubai">
     <div class="pnl s-dubai">
-      <div class="img zoom" role="img" aria-label="Apartment towers and a pool at Dubai Marina" style="background-image:url('assets/photos/finance-hub-dubai-marina.jpg')"></div>
+      <div class="media">
+        <div class="img zoom" role="img" aria-label="Apartment towers and a pool at Dubai Marina" style="background-image:url('assets/photos/finance-hub-dubai-marina.jpg')"></div>
+        <span class="tag t1" aria-hidden="true">Off-plan</span>
+        <span class="tag t2" aria-hidden="true">Ready to move into</span>
+        <span class="tag t3" aria-hidden="true">Apartments, villas, penthouses</span>
+      </div>
       <div class="txt">
         <h2>Dubai property</h2>
         <p>Apartments, villas and penthouses, off-plan or ready to move into. We introduce you to a developer's sales team, and make sure you know what to ask before you speak to them.</p>
@@ -410,7 +430,12 @@ footer .legal { max-width: 920px; line-height: 1.6; }
         <p>Finance against a watch, jewellery or a classic car, whether you own it already or are buying it.</p>
         <a class="textlink" href="#briefing" data-service="Asset finance">Ask about asset finance</a>
       </div>
-      <div class="tilt"><div class="img" role="img" aria-label="A grey classic Porsche 911 parked in low evening sun" style="background-image:url('assets/photos/finance-hub-classic-car.jpg')"></div></div>
+      <div class="media">
+        <div class="drive"><div class="tilt"><div class="img" role="img" aria-label="A grey classic Porsche 911 parked in low evening sun" style="background-image:url('assets/photos/finance-hub-classic-car.jpg')"></div></div></div>
+        <span class="tag t1" aria-hidden="true">Watches</span>
+        <span class="tag t2" aria-hidden="true">Jewellery</span>
+        <span class="tag t3" aria-hidden="true">Classic cars</span>
+      </div>
     </div>
   </section>
 
@@ -467,10 +492,10 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   </section>
 
   <section class="close" id="briefing">
-    <div class="cover back">
+    <div class="cover back" data-depth>
       <div class="art">
         <div class="ph" role="img" aria-label="The Museum of the Future in Dubai at golden hour"></div>
-        <div class="word odo" aria-hidden="true"><span>2</span><span>0</span><span>2</span><span class="roll"><span class="strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></span></span></div>
+        <div class="word odo" aria-hidden="true"><span class="wl"><span class="l">2</span><span class="l">0</span><span class="l">2</span><span class="l roll"><span class="strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></span></span></span></div>
         <div class="cut" aria-hidden="true"></div>
         <div class="shade"></div>
       </div>
@@ -622,7 +647,8 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  document.querySelectorAll(".hero .l").forEach(function (l, k) { l.style.setProperty("--k", k); });
+  document.querySelectorAll(".cover .word").forEach(function (w) { w.querySelectorAll(".l").forEach(function (l, k) { l.style.setProperty("--k", k); }); });
+  document.querySelectorAll(".pnl .txt").forEach(function (t) { Array.prototype.forEach.call(t.children, function (c, k) { c.style.setProperty("--k", k); }); });
   if (reduce) return;
 
   /* Headings: split into words that rise out of a mask */
@@ -637,20 +663,28 @@ footer .legal { max-width: 920px; line-height: 1.6; }
     io.observe(h);
   });
 
-  /* Odometer on the back cover */
-  var odo = document.querySelector(".odo");
-  if (odo) {
-    odo.classList.add("ready");
-    new IntersectionObserver(function (es, o) {
-      es.forEach(function (e) { if (e.isIntersecting) { odo.classList.add("in"); o.disconnect(); } });
-    }, { threshold: 0.45 }).observe(odo.closest(".cover"));
+  /* Back cover: 2027 rises like DUBAI and the 7 rolls up, every time it comes into view */
+  var back = document.querySelector(".back");
+  if (back) {
+    back.classList.add("armed");
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.4) back.classList.add("in");
+        else if (!e.isIntersecting) back.classList.remove("in");
+      });
+    }, { threshold: [0, 0.4] }).observe(back);
   }
+
+  /* Panels: text slides in line by line */
+  var pio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); pio.unobserve(e.target); } });
+  }, { threshold: 0.3 });
+  document.querySelectorAll(".pnl").forEach(function (p) { p.classList.add("armed"); pio.observe(p); });
 
   if (!fine) return;
 
-  /* Hero depth: the word moves against the photo with the pointer */
-  var hero = document.querySelector(".hero");
-  if (hero) {
+  /* Covers: the word moves against the photo with the pointer */
+  document.querySelectorAll("[data-depth]").forEach(function (hero) {
     var raf = 0;
     hero.addEventListener("pointermove", function (e) {
       var r = hero.getBoundingClientRect();
@@ -659,7 +693,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
       raf = requestAnimationFrame(function () { hero.style.setProperty("--px", x.toFixed(3)); hero.style.setProperty("--py", y.toFixed(3)); });
     });
     hero.addEventListener("pointerleave", function () { hero.style.setProperty("--px", 0); hero.style.setProperty("--py", 0); });
-  }
+  });
 
   /* Magnetic buttons */
   document.querySelectorAll(".magnet").forEach(function (b) {
