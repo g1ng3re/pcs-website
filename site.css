@@ -548,3 +548,30 @@ section[style*="background: var(--pcs-emerald)"]:has(> .pcs-strip) { background:
   main :is(div, article, li, a, figure, blockquote):is([style*="padding: 32px"], [style*="padding: 30px"], [style*="padding: 28px"]) { padding: 22px !important; }
   .pcs-reviews-row, .pcs-swipe-row { margin: 0 -20px !important; padding: 0 20px 8px !important; scroll-padding: 0 20px; }
 }
+
+@media (max-width: 620px) {
+  /* FAQ answers, slim CTA sections, blog articles (07/12/2026). */
+  .faq .faq-body p { font-size: 15px !important; line-height: 1.6 !important; }
+  main section[style*="padding: 56px 28px"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+  main h1[style*="clamp(28px"] { font-size: 26px !important; }
+  .art-hero { padding: 40px 20px 36px !important; }
+  .art-body { padding: 36px 20px 52px !important; }
+  .art-body h2 { font-size: 20px !important; margin: 32px 0 10px !important; }
+  .art-body h3, .step h3 { font-size: 16.5px !important; }
+  .art-body p, .art-body li { font-size: 15.5px !important; line-height: 1.7 !important; }
+  .art-body p { margin-bottom: 16px !important; }
+  .step p { font-size: 15px !important; line-height: 1.65 !important; }
+  .art-pull { font-size: 15.5px !important; padding: 16px 18px !important; margin: 22px 0 !important; }
+  .art-tip { font-size: 14.5px !important; padding: 16px 18px !important; }
+  .art-cta-band h3 { font-size: 22px !important; }
+}
+
+@media (max-width: 620px) {
+  /* Hero photos shorter on phones; floating badges stay inside the screen;
+     split sections close the gap under the heading (07/12/2026). */
+  .pcs-hero-grid { gap: 32px !important; }
+  .pcs-hero-grid > div:nth-child(2) > :first-child { height: 280px !important; min-height: 0 !important; }
+  .pcs-hero-grid > div:nth-child(2) > div[style*="bottom: -20px"], .pcs-hero-chip--a { left: 12px !important; bottom: -14px !important; padding: 10px 14px !important; }
+  .pcs-hero-chip--b { right: 10px !important; top: 14px !important; }
+  .pcs-split-grid { gap: 18px !important; }
+}
