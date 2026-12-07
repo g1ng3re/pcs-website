@@ -191,7 +191,9 @@ p { text-wrap: pretty; }
 
 /* Back cover with odometer 2027, and the form overlapping it */
 .close { padding-bottom: clamp(56px, 6vw, 96px); }
-.back .shade { height: 62%; }
+.back .shade { height: 100%; background: linear-gradient(0deg, rgba(15,28,51,.92) 0%, rgba(15,28,51,.55) 22%, rgba(15,28,51,0) 48%), linear-gradient(90deg, rgba(15,28,51,.8) 0%, rgba(15,28,51,.45) 30%, rgba(15,28,51,0) 50%); }
+.back .ph { background-image: url("assets/photos/finance-hub-burj-al-arab.jpg"); }
+.back .cut { background-image: url("assets/photos/finance-hub-burj-al-arab-cut.webp"); -webkit-mask-image: none; mask-image: none; }
 .back .front { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); }
 .back .intro h2 { font-size: clamp(44px, 5cqw, 76px); line-height: .98; letter-spacing: -.025em; }
 .back .intro p { margin-top: 18px; font-size: 18px; }
@@ -494,7 +496,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   <section class="close" id="briefing">
     <div class="cover back" data-depth>
       <div class="art">
-        <div class="ph" role="img" aria-label="The Museum of the Future in Dubai at golden hour"></div>
+        <div class="ph" role="img" aria-label="The Burj Al Arab hotel in evening light, with the Dubai Marina skyline behind"></div>
         <div class="word odo" aria-hidden="true"><span class="wl"><span class="l">2</span><span class="l">0</span><span class="l">2</span><span class="l roll"><span class="strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></span></span></span></div>
         <div class="cut" aria-hidden="true"></div>
         <div class="shade"></div>
