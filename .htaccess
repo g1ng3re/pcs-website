@@ -15,6 +15,31 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # --- PCS Finance Hub on its own domain (07/12/2026) ---
+  # pcsfinancehub.com is a parked domain on this hosting (same files).
+  # HTTPS + non-www for the new domain.
+  RewriteCond %{HTTP_HOST} ^(www\.)?pcsfinancehub\.com$ [NC]
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://pcsfinancehub.com%{REQUEST_URI} [L,R=301]
+  # /finance-hub typed on the new domain -> its root (original request only).
+  RewriteCond %{HTTP_HOST} ^pcsfinancehub\.com$ [NC]
+  RewriteCond %{THE_REQUEST} \s/+finance-hub(\.html)?/?[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  # The root shows the Finance Hub page.
+  RewriteCond %{HTTP_HOST} ^pcsfinancehub\.com$ [NC]
+  RewriteRule ^$ /finance-hub.html [L]
+  # Anything else on the new domain belongs to the main site, except the
+  # files the page itself loads.
+  RewriteCond %{HTTP_HOST} ^pcsfinancehub\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(assets|_ds|vendor)/
+  RewriteCond %{REQUEST_URI} !^/(finance-hub\.html|robots\.txt)$
+  RewriteRule ^(.*)$ https://propertyclinicsolutions.com/$1 [R=301,L]
+  # STEP 2, enable once pcsfinancehub.com resolves to Hostinger everywhere
+  # (about 48h after 07/12/2026), or old GoDaddy forwards will loop:
+  # RewriteCond %{HTTP_HOST} ^(www\.)?propertyclinicsolutions\.com$ [NC]
+  # RewriteRule ^finance-hub(\.html)?/?$ https://pcsfinancehub.com/ [R=301,L]
+
   # HTTPS + canonical non-www host
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.propertyclinicsolutions\.com [NC]
