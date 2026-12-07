@@ -2197,7 +2197,10 @@
       links: [["All Protection", "protection"], ["Life Insurance", "life-insurance"], ["Critical Illness", "critical-illness"], ["Income Protection", "income-protection"], ["Buildings and Contents", "buildings-contents"]]
     }, {
       h: "Company",
-      links: [["About Us", "about"], ["Careers", "careers"], ["Events", "events"], ["ETP Birmingham 2027", "etp-birmingham"], ["Blog", "blog/"], ["Contact", "contact"], ["Mortgage Calculator", "calculator"], ["Finance Hub", "finance-hub"], ["Property Listings", "https://pcs.property-listings.co.uk/"]]
+      links: [["About Us", "about"], ["Careers", "careers"], ["Events", "events"], ["Blog", "blog/"], ["Contact", "contact"], ["Mortgage Calculator", "calculator"]]
+    }, {
+      h: "Other",
+      links: [["ETP Birmingham 2027", "etp-birmingham"], ["Finance Hub", "finance-hub"], ["Property Listings", "https://pcs.property-listings.co.uk/"]]
     }, {
       h: "Legal",
       links: [["Privacy Policy", "privacy"], ["Complaints", "complaints"], ["Cookie Policy", "cookie-policy"]]
@@ -2218,8 +2221,8 @@
       className: "pcs-footer-grid",
       style: {
         display: "grid",
-        gridTemplateColumns: "1.5fr 1fr 1fr 1fr 1fr",
-        gap: 40
+        gridTemplateColumns: "1.4fr repeat(5, 1fr)",
+        gap: 32
       }
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("img", {
       src: window.__resources && window.__resources.logoHRev || path("assets/logos/pcs-logo-horizontal-reversed-web.svg"),
