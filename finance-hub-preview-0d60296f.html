@@ -6,7 +6,7 @@
 <title>PCS Finance Hub · Buying property in Dubai from the UK</title>
 <meta name="description" content="Thinking about buying in Dubai? Book a 20-minute briefing with PCS. We introduce you to the right developer and stay with you throughout." />
 <!-- DRAFT: hidden preview only (finance-hub-preview-0d60296f). Needs BSL approval before /finance-hub goes live. Copy v3, 02/12/2026.
-     Deliberately not in the main PCS look: PCS Finance Hub has its own "private wealth" identity (30/11/2026). -->
+     PCS Finance Hub has its own identity: "The Launch Book" (07/12/2026), navy, sand and copper. -->
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://propertyclinicsolutions.com/finance-hub" />
 <meta property="og:url" content="https://propertyclinicsolutions.com/finance-hub" />
@@ -15,189 +15,184 @@
 <meta property="og:description" content="Buying in Dubai from the UK? Book a 20-minute briefing with PCS." />
 <link rel="icon" type="image/svg+xml" href="assets/logos/pcs-favicon.svg" />
 <link rel="icon" href="assets/favicon/favicon.ico" sizes="any" />
-<meta name="theme-color" content="#0B0B0D" />
+<meta name="theme-color" content="#0F1C33" />
+<link rel="preload" as="image" href="assets/photos/finance-hub-dubai-museum-cut.webp" />
 <link rel="stylesheet" href="_ds/pcs-design-system-269f6d9a-2c62-49e0-9664-5f46432df18c/tokens/fonts.css" />
 <style>
-/* PCS Finance Hub identity. Near-black, ivory, champagne gold. Serif display, Hanken Grotesk body. */
+/* PCS Finance Hub identity: "The Launch Book". Navy, sand, copper. Archivo display, Hanken Grotesk reading. */
 :root {
-  --night: #0B0B0D; --night-2: #141417; --ivory: #F4EFE6; --ivory-2: #EAE3D6;
-  --gold: #C9A96E; --gold-soft: #DCC79E; --gold-deep: #7A6236;
-  --text-dark: #1B1A18; --muted-dark: #5C574E; --muted-light: rgba(244,239,230,.66);
-  --rule-light: rgba(201,169,110,.28); --rule-dark: rgba(27,26,24,.14);
-  --serif: "Cormorant Garamond", "Baskerville", "Libre Baskerville", "Iowan Old Style", Georgia, serif;
+  --navy: #0F1C33; --navy-2: #172744; --sand: #E9DCC4; --sand-2: #DFCFB2; --copper: #C98A3D; --copper-hi: #D99A4C; --paper: #F7F4EE;
+  --ink-soft: #46506A; --on-navy: #C9D0DE; --rule: rgba(15,28,51,.16); --rule-navy: rgba(233,220,196,.22);
+  --display: "Archivo", "Hanken Grotesk", sans-serif;
   --sans: "Hanken Grotesk", system-ui, sans-serif;
-  --max: 1160px;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --max: 1240px; --gut: clamp(22px, 5vw, 72px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--night); color: var(--ivory); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
-.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; background: var(--gold); color: var(--night); padding: 8px 12px; z-index: 10; }
-.label { font: 600 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
-.rule { width: 56px; height: 1px; background: var(--gold); margin: 22px 0; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.005em; text-wrap: balance; }
-h1 em, h2 em { font-style: italic; color: var(--gold-soft); }
-
-/* Header */
-.top { border-bottom: 1px solid var(--rule-light); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.mark { text-decoration: none; display: flex; flex-direction: column; gap: 5px; }
-.mark b { font: 500 21px/1 var(--serif); letter-spacing: .02em; }
-.mark small { font: 500 9.5px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted-light); }
-.top nav { display: flex; gap: 34px; align-items: center; font: 500 14px var(--sans); }
-.top nav a { text-decoration: none; color: var(--muted-light); }
-.top nav a:not(.btn) { transition: color 150ms ease; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; font: 600 14px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--gold); transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out); }
-.btn:active { transform: scale(0.97); }
-.btn-gold { background: var(--gold); color: var(--night) !important; }
-.btn-line { color: var(--ivory) !important; }
-@media (hover: hover) and (pointer: fine) {
-  .top nav a:hover { color: var(--ivory); }
-  .btn-gold:hover { background: var(--gold-soft); }
-  .btn-line:hover { background: rgba(201,169,110,.12); }
-  footer .links a:hover { color: var(--ivory); }
-}
-.top nav .btn { padding: 11px 18px; font-size: 12px; }
-
-/* Hero */
-.hero { position: relative; overflow: hidden; min-height: min(88vh, 840px); display: flex; align-items: flex-end; }
-.hero h1 { font-size: clamp(46px, 5.6vw, 80px); line-height: 1.02; max-width: min(660px, 50vw); }
-.hero p.sub { font-size: 19px; color: var(--muted-light); max-width: min(540px, 40vw); margin-top: 30px; }
-.hero .ctas { display: flex; gap: 14px; margin-top: 44px; flex-wrap: wrap; }
-.hero .photo { position: absolute; inset: 0; background: url("assets/photos/finance-hub-dubai-museum.jpg") 80% center / cover no-repeat; }
-.hero .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,13,.92) 0%, rgba(11,11,13,.82) 42%, rgba(11,11,13,.3) 64%, rgba(11,11,13,0) 85%), linear-gradient(0deg, rgba(11,11,13,.88) 0%, rgba(11,11,13,0) 42%); }
-.hero .photo { filter: brightness(1.08) saturate(1.05); animation: settle 900ms var(--ease-out) both; }
-@keyframes settle { from { opacity: 0; transform: scale(1.03); } }
-.hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 150px; padding-bottom: 96px; }
-.hero h1, .hero p.sub { text-shadow: 0 2px 24px rgba(11,11,13,.6); }
-
-/* Services (ivory) */
-.light { background: var(--ivory); color: var(--text-dark); }
-.light .label { color: var(--gold-deep); }
-.section { padding: 120px 0; }
-.head { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: end; margin-bottom: 64px; }
-.head h2 { font-size: clamp(38px, 4.4vw, 58px); line-height: 1.05; margin-top: 18px; max-width: 20ch; }
-.head h2 em { display: block; }
+html { scroll-behavior: smooth; scrollbar-color: var(--navy) var(--paper); }
+body { background: var(--paper); color: var(--navy); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; caret-color: var(--copper); }
+::selection { background: var(--copper); color: var(--navy); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; background: var(--copper); color: var(--navy); padding: 8px 12px; z-index: 10; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
 p { text-wrap: pretty; }
-.hero h1 { text-wrap: pretty; } .hero h1 em { white-space: nowrap; }
-.light h2 em { color: var(--gold-deep); }
-.services { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--rule-dark); }
-.svc.lead .pic { aspect-ratio: 4 / 3; margin: 0; }
-.svc.lead .txt { display: flex; flex-direction: column; justify-content: center; }
-.svc.lead .btn { align-self: flex-start; margin-top: 30px; }
-.svc.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 0 64px; padding: 52px 0 48px; border-bottom: 1px solid var(--rule-dark); }
-.svc.lead h3 { font-size: clamp(44px, 5vw, 64px); line-height: 1.02; margin: 0 0 18px; }
-.svc.lead p { font-size: 18px; max-width: 560px; }
-.also { grid-column: 1 / -1; padding: 30px 0 0; }
-.svc.asset { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 0 64px; padding: 36px 0 0; }
-.svc.asset .pic { margin: 0; aspect-ratio: 16 / 10; }
-.svc .pic { aspect-ratio: 16 / 9; background-size: cover; background-position: center; margin-bottom: 26px; }
-.svc { padding: 44px 36px 40px 0; display: flex; flex-direction: column; }
-.svc + .svc { padding-left: 36px; border-left: 1px solid var(--rule-dark); }
-.svc h3 { font-size: 36px; line-height: 1.05; margin: 0 0 12px; }
-.svc p { color: var(--muted-dark); font-size: 16px; max-width: 46ch; }
-.light .btn-line { color: var(--text-dark) !important; border-color: var(--gold-deep); }
+.h2 { font-size: clamp(38px, 4.6vw, 66px); line-height: 1.02; }
 
-/* Why PCS (ivory-2) */
-.why { background: var(--ivory-2); color: var(--text-dark); }
-.why .label { color: var(--gold-deep); } .why h2 em { color: var(--gold-deep); }
-.reasons { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--rule-dark); }
-.reasons > div { padding: 40px 48px 40px 0; border-bottom: 1px solid var(--rule-dark); }
-.reasons > div:nth-child(even) { padding: 40px 0 40px 48px; border-left: 1px solid var(--rule-dark); }
-.reasons .num { font: italic 500 22px var(--serif); color: var(--gold-deep); }
-.reasons h3 { font-size: 32px; line-height: 1.1; margin: 14px 0 12px; }
-.reasons p { color: var(--muted-dark); font-size: 16px; max-width: 470px; }
-.why .warn { margin-top: 36px; padding: 16px 20px; background: #FBF2DB; font-size: 14.5px; color: var(--text-dark); border-left: 2px solid var(--gold-deep); }
-/* Process (dark) */
-#process .head { grid-template-columns: 1fr auto; margin-bottom: 80px; }
-#process .head h2 { text-wrap: balance; }
-.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 56px; position: relative; }
-.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, var(--gold) 0%, var(--rule-light) 70%); }
-.step { position: relative; padding-top: 44px; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
-.step::before { content: ""; position: absolute; left: 0; top: -4px; width: 9px; height: 9px; background: var(--night); border: 1px solid var(--gold); transform: rotate(45deg); }
-.step:first-child::before { background: var(--gold); }
-.step .n { display: flex; align-items: baseline; gap: 18px; font: italic 400 96px/.8 var(--serif); color: var(--gold); }
-.step .n small { font: 600 11px/1 var(--sans); font-style: normal; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); }
-.step h3 { font-size: clamp(26px, 2.15vw, 30px); line-height: 1.12; margin: 36px 0 14px; text-wrap: balance; }
-.step p { color: var(--muted-light); font-size: 16px; line-height: 1.65; max-width: 32ch; }
-.dark .head p { color: var(--muted-light); }
+/* Buttons */
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; padding: 17px 28px; font: 600 15px/1 var(--sans); text-decoration: none; border: 1.5px solid transparent; border-radius: 2px; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms var(--ease-out); }
+.btn:active { transform: scale(0.97); }
+.btn-copper { background: var(--copper); color: var(--navy); }
+.btn-line { border-color: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-copper:hover { background: var(--copper-hi); }
+  .btn-line:hover { background: rgba(247,244,238,.1); }
+  .on-light .btn-line:hover { background: rgba(15,28,51,.06); }
+  .top nav a:not(.btn):hover { text-decoration: underline; }
+  footer a:hover { color: var(--paper); }
+}
 
-/* FAQ (dark) */
-#faq { border-top: 1px solid var(--rule-light); padding-bottom: 96px; }
-.faq { max-width: 860px; }
-.faq details { border-top: 1px solid var(--rule-light); }
-.faq details:last-child { border-bottom: 1px solid var(--rule-light); }
-.faq summary { list-style: none; cursor: pointer; padding: 26px 40px 26px 0; position: relative; font: 500 24px/1.3 var(--serif); }
+/* Header, laid over the cover's sky */
+.top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+.top .wrap { max-width: none; display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.mark { text-decoration: none; display: flex; flex-direction: column; gap: 4px; }
+.mark b { font: 800 19px/1 var(--display); letter-spacing: -.01em; }
+.mark small { font: 500 11px/1 var(--sans); color: var(--ink-soft); }
+.top nav { display: flex; gap: 30px; align-items: center; font: 500 14.5px var(--sans); }
+.top nav a { text-decoration: none; }
+.top nav .btn { padding: 12px 18px; font-size: 14px; }
+
+/* Cover */
+.cover { position: relative; aspect-ratio: 1800 / 1110; min-height: 600px; overflow: hidden; background: #C7CFDD; isolation: isolate; }
+.cover .ph, .cover .cut { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 100% auto; background-position: center top; }
+.cover .ph { background-image: url("assets/photos/finance-hub-dubai-museum.jpg"); }
+.cover .cut { background-image: url("assets/photos/finance-hub-dubai-museum-cut.webp"); z-index: 2; -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 21.6vw, #000 22.4vw); mask-image: linear-gradient(180deg, transparent 0, transparent 21.6vw, #000 22.4vw); }
+.cover .word { position: absolute; left: 0; right: 0; top: 6.6vw; z-index: 1; text-align: center; font: 900 24.5vw/.8 var(--display); font-stretch: 112%; letter-spacing: -.02em; color: var(--navy); user-select: none; animation: rise 1100ms var(--ease-out) 150ms both; }
+@keyframes rise { from { transform: translateY(14%); } }
+.cover .shade { position: absolute; inset: auto 0 0 0; height: 58%; z-index: 3; background: linear-gradient(0deg, rgba(15,28,51,.96) 0%, rgba(15,28,51,.88) 38%, rgba(15,28,51,.5) 66%, rgba(15,28,51,0) 100%); }
+.front { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; color: var(--paper); }
+.front .wrap { max-width: none; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px; align-items: end; padding-bottom: clamp(36px, 4vw, 60px); }
+.front h1 { font-size: clamp(42px, 4.5vw, 68px); line-height: 1; }
+.front p { color: #E2E6EE; max-width: 46ch; }
+.front .ctas { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.front .ctas { align-items: center; gap: 28px; }
+.textlink { font: 600 15px/1 var(--sans); color: var(--paper); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+
+/* Section head band */
+.band { padding: clamp(88px, 9vw, 136px) 0 clamp(48px, 5vw, 72px); }
+.band .h2 { max-width: 16ch; }
+
+/* Spreads */
+.spread { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(520px, 52vw, 760px); }
+.spread .img { background-size: cover; background-position: center; min-height: 340px; }
+.spread .txt { display: flex; flex-direction: column; justify-content: center; padding: clamp(56px, 7vw, 112px) clamp(28px, 6.5vw, 104px); }
+.spread h2 { font-size: clamp(40px, 4.6vw, 68px); line-height: 1; }
+.spread p { margin-top: 22px; max-width: 46ch; font-size: 18px; }
+.spread .btn { align-self: flex-start; margin-top: 36px; }
+.s-dubai .txt { background: var(--sand); }
+.s-dubai p { color: var(--ink-soft); }
+.s-asset { grid-template-columns: 5fr 7fr; min-height: 0; background: var(--navy); color: var(--paper); }
+.s-asset .img { aspect-ratio: 1 / 1; }
+.s-asset h2 { font-size: clamp(36px, 3.8vw, 54px); }
+.s-asset p { color: var(--on-navy); }
+
+/* Why: the plan board, then three reasons */
+.why { padding-bottom: clamp(88px, 9vw, 136px); }
+.plan { margin-top: 40px; padding-top: 28px; border-top: 2px solid var(--navy); max-width: 560px; }
+.plan h3 { font-size: clamp(22px, 1.9vw, 26px); line-height: 1.15; }
+.plan p { margin-top: 12px; font-size: 16px; }
+.plan .bar { margin-top: 24px; }
+.bar { display: grid; grid-template-columns: 3fr 7fr; font: 600 14px/1.3 var(--sans); }
+.bar > div { padding: 16px 16px 18px; min-height: 128px; display: flex; flex-direction: column; justify-content: space-between; }
+.bar b { font: 800 clamp(44px, 4.6vw, 64px)/.9 var(--display); letter-spacing: -.03em; }
+.bar .built { background: var(--paper); }
+.bar .hand { background: var(--copper); }
+.reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; border-top: 2px solid var(--navy); padding-top: 40px; }
+.reasons h3 { font-size: 26px; line-height: 1.1; }
+.reasons p { margin-top: 12px; color: var(--ink-soft); font-size: 16px; max-width: 36ch; }
+.warn { margin-top: 56px; padding: 18px 22px; background: #FBF2DB; border: 1px solid #EBD9AE; font-size: 15px; color: var(--navy); }
+
+/* Process (navy) */
+.process { background: var(--navy); color: var(--paper); padding: clamp(88px, 9vw, 136px) 0; }
+.process .head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 72px; }
+.process .btn-line { color: var(--paper); }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 56px; border-top: 1px solid var(--rule-navy); }
+.step { padding-top: 36px; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.step .n { display: flex; align-items: baseline; gap: 16px; font: 800 104px/.8 var(--display); letter-spacing: -.04em; color: var(--sand); }
+.step .n small { font: 600 13px/1 var(--sans); letter-spacing: 0; color: var(--copper-hi); }
+.step h3 { font-size: clamp(24px, 2vw, 28px); line-height: 1.12; margin: 32px 0 12px; }
+.step p { color: var(--on-navy); font-size: 16px; max-width: 32ch; }
+
+/* FAQ */
+.faqs { padding-top: clamp(88px, 9vw, 136px); padding-bottom: 96px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; }
+.faqs h2 { font-size: clamp(36px, 3.8vw, 54px); line-height: 1.02; }
+.faq details { border-top: 1px solid var(--rule); }
+.faq details:last-child { border-bottom: 1px solid var(--rule); }
+.faq summary { list-style: none; cursor: pointer; padding: 24px 44px 24px 0; position: relative; font: 700 20px/1.3 var(--display); letter-spacing: -.01em; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 0; top: 22px; font: 300 28px var(--sans); color: var(--gold); transition: transform 200ms var(--ease-out); }
+.faq summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: linear-gradient(var(--navy), var(--navy)) center / 14px 2px no-repeat, linear-gradient(var(--navy), var(--navy)) center / 2px 14px no-repeat; transition: transform 220ms var(--ease-out); }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { color: var(--muted-light); padding: 0 40px 28px 0; font-size: 16px; }
-.faq details[open] p { animation: reveal 220ms var(--ease-out); }
+.faq details p { color: var(--ink-soft); padding: 0 44px 26px 0; font-size: 16px; max-width: 64ch; }
+.faq details[open] p { animation: reveal 240ms var(--ease-out); }
 @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } }
 
-/* Notice (slim, above closing) */
-.notice { border-top: 1px solid var(--rule-light); padding: 44px 0; }
-.notice p { max-width: 860px; font-size: 14px; line-height: 1.6; color: var(--muted-light); }
-.notice p b { color: var(--ivory); font-weight: 600; }
-.notice summary { margin-top: 14px; cursor: pointer; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); list-style: none; }
+/* Notice */
+.notice { border-top: 1px solid var(--rule); padding: 44px 0 56px; }
+.notice p { max-width: 880px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.notice p b { color: var(--navy); font-weight: 600; }
+.notice summary { margin-top: 14px; cursor: pointer; font: 600 14px/1 var(--sans); color: var(--navy); text-decoration: underline; text-underline-offset: 3px; list-style: none; }
 .notice summary::-webkit-details-marker { display: none; }
 .notice summary::after { content: " +"; } .notice details[open] summary::after { content: " \2212"; }
-.notice ol { margin: 18px 0 0 18px; max-width: 860px; display: grid; gap: 10px; font-size: 13.5px; line-height: 1.6; color: var(--muted-light); }
-.notice details[open] ol { animation: reveal 220ms var(--ease-out); }
-/* Closing CTA */
-.close { text-align: center; padding: 110px 0 130px; border-top: 1px solid var(--rule-light); }
-.close h2 { font-size: clamp(40px, 5vw, 68px); line-height: 1.05; }
-.close p { color: var(--muted-light); margin: 22px auto 40px; max-width: 520px; }
-.close .rule { margin: 26px auto; }
+.notice ol { margin: 18px 0 0 18px; max-width: 880px; display: grid; gap: 10px; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); }
+
+/* Closing */
+.close { background: var(--sand); padding: clamp(96px, 10vw, 150px) 0; }
+.close .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; align-items: end; }
+.close h2 { font-size: clamp(48px, 6.4vw, 96px); line-height: .95; letter-spacing: -.03em; }
+.close p { color: var(--ink-soft); font-size: 18px; margin-bottom: 28px; max-width: 34ch; }
 
 /* Footer */
-footer { background: #070708; border-top: 1px solid var(--rule-light); padding: 56px 0 44px; font-size: 13px; color: rgba(244,239,230,.6); }
-footer .row { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid rgba(244,239,230,.1); margin-bottom: 26px; }
+footer { background: var(--navy); color: rgba(247,244,238,.72); padding: 56px 0 44px; font-size: 13px; }
+footer .row { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid var(--rule-navy); margin-bottom: 26px; }
+footer .mark b { color: var(--paper); }
+footer .mark small { color: rgba(247,244,238,.72); }
 footer .links { display: flex; gap: 24px; flex-wrap: wrap; }
 footer .links a { text-decoration: none; transition: color 150ms ease; }
 footer p + p { margin-top: 12px; }
 footer .legal { max-width: 920px; line-height: 1.6; }
 
+@media (max-width: 1100px) {
+  .top nav a.opt { display: none; }
+}
 @media (max-width: 900px) {
+  .top { position: static; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .top .wrap { height: 64px; }
   .top nav a:not(.btn) { display: none; }
-  .wrap { padding: 0 22px; }
-  .top .wrap { height: 60px; gap: 16px; }
-  .mark { gap: 4px; }
-  .mark b { font-size: 18px; }
-  .mark small { font-size: 8px; letter-spacing: .14em; white-space: nowrap; color: rgba(244,239,230,.82); }
-  .top nav .btn { padding: 10px 14px; font-size: 11px; }
-  .hero { display: block; min-height: 0; padding: 0 0 72px; }
-  .hero .wrap { padding-top: 0; padding-bottom: 0; }
-  .hero h1, .hero p.sub { max-width: none; }
-  .hero .ctas { flex-direction: column; align-items: stretch; }
-  .hero .ctas .btn { justify-content: center; }
-  .hero .photo { position: relative; inset: auto; width: 100%; height: 300px; margin-bottom: 40px; background-position: 55% center; }
-  .hero .photo::after { background: linear-gradient(0deg, var(--night) 0%, rgba(11,11,13,0) 45%); }
-  .reasons { grid-template-columns: 1fr; }
-  .reasons > div, .reasons > div:nth-child(even) { padding: 32px 0; border-left: 0; }
-  .head { gap: 24px; }
-  .services, .steps { grid-template-columns: 1fr; }
-  .svc, .svc + .svc { padding: 36px 0; border-left: 0; border-bottom: 1px solid var(--rule-dark); }
-  .svc.lead, .svc.asset { grid-template-columns: 1fr; gap: 24px; }
-  #process .head { grid-template-columns: 1fr; margin-bottom: 48px; }
-  #process .head .btn { justify-self: start; }
-  .steps { grid-template-columns: 1fr; }
+  .cover { aspect-ratio: auto; min-height: 0; background: var(--navy); }
+  .cover .art { position: relative; aspect-ratio: 1800 / 1110; overflow: hidden; }
+  .cover .shade { height: 40%; background: linear-gradient(0deg, var(--navy) 0%, rgba(15,28,51,0) 100%); }
+  .front { position: static; }
+  .front .wrap { grid-template-columns: 1fr; gap: 18px; padding-top: 8px; padding-bottom: 56px; }
+  .front .ctas { flex-direction: column; align-items: stretch; gap: 20px; }
+  .textlink { align-self: flex-start; }
+  .spread, .s-asset { grid-template-columns: 1fr; min-height: 0; }
+  .spread .img { min-height: 0; aspect-ratio: 4 / 3; }
+  .spread p { font-size: 17px; }
+  .bar > div { min-height: 120px; }
+  .reasons { grid-template-columns: 1fr; gap: 32px; }
+  .process .head { flex-direction: column; align-items: flex-start; margin-bottom: 48px; }
+  .steps { grid-template-columns: 1fr; row-gap: 40px; }
   .step { grid-row: auto; grid-template-rows: none; }
-  .steps { row-gap: 44px; padding-left: 28px; }
-  .steps::before { right: auto; bottom: 8px; width: 1px; height: auto; background: linear-gradient(180deg, var(--gold) 0%, var(--rule-light) 60%); }
-  .step { padding-top: 0; }
-  .step::before { left: -32px; top: 8px; }
-  .step .n { font-size: 64px; }
-  .step h3 { font-size: 28px; margin: 22px 0 10px; }
-  .section { padding: 84px 0; }
-  #faq { padding-bottom: 64px; }
+  .step .n { font-size: 72px; }
+  .step h3 { margin: 20px 0 10px; }
+  .faqs { grid-template-columns: 1fr; gap: 32px; padding-bottom: 64px; }
+  .close .wrap { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn:active { transform: none; }
-  .hero .photo { animation-name: fade; }
+  .cover .word { animation: none; }
   .faq details[open] p { animation-name: fade; }
   @keyframes fade { from { opacity: 0; } }
 }
@@ -208,7 +203,6 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
-
 <header class="top">
   <div class="wrap">
     <a class="mark" href="finance-hub-preview-0d60296f.html" aria-label="PCS Finance Hub home">
@@ -216,85 +210,85 @@ footer .legal { max-width: 920px; line-height: 1.6; }
       <small>by Property Clinic Solutions</small>
     </a>
     <nav aria-label="Finance Hub">
-      <a href="#services">Services</a>
-      <a href="#why">Why PCS</a>
+      <a href="#dubai">Dubai property</a>
+      <a href="#asset">Asset finance</a>
       <a href="#process">How it works</a>
-      <a href="#faq">Questions</a>
-      <a href="/">Mortgages and protection</a>
-      <a class="btn btn-gold" href="get-started?need=finance-hub">Get started</a>
+      <a class="opt" href="#faq">Questions</a>
+      <a class="opt" href="/">Mortgages and protection</a>
+      <a class="btn btn-line" href="get-started?need=finance-hub">Get started</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="photo" role="img" aria-label="The Museum of the Future in Dubai at golden hour"></div>
-    <div class="wrap">
-      <div class="label">PCS Finance Hub · Dubai property</div>
-      <div class="rule"></div>
-      <h1>Buying in Dubai from the UK? <em>Start here.</em></h1>
-      <p class="sub">We have been to Dubai and seen the developments for ourselves. Tell us what you are looking for and we will introduce you to the right developer's sales team, with one contact at PCS from the first call onwards.</p>
-      <div class="ctas">
-        <a class="btn btn-gold" href="get-started?need=finance-hub">Book a Dubai briefing</a>
-        <a class="btn btn-line" href="#process">How it works</a>
+  <section class="cover">
+    <div class="art">
+      <div class="ph" role="img" aria-label="The Museum of the Future in Dubai at golden hour"></div>
+      <div class="word" aria-hidden="true">DUBAI</div>
+      <div class="cut" aria-hidden="true"></div>
+      <div class="shade"></div>
+    </div>
+    <div class="front">
+      <div class="wrap">
+        <h1>Buying in Dubai from the UK? Start here.</h1>
+        <div>
+          <p>We have been to Dubai and seen the developments for ourselves. Tell us what you are looking for and we will introduce you to the right developer's sales team, with one contact at PCS from the first call onwards.</p>
+          <div class="ctas">
+            <a class="btn btn-copper" href="get-started?need=finance-hub">Book a Dubai briefing</a>
+            <a class="textlink" href="#process">How it works</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="light section" id="services">
-    <div class="wrap">
-      <div class="head">
+  <div class="band" id="services">
+    <div class="wrap"><h2 class="h2">Dubai first. Asset finance too.</h2></div>
+  </div>
+
+  <section class="spread s-dubai" id="dubai">
+    <div class="img" role="img" aria-label="Apartment towers and a pool at Dubai Marina" style="background-image:url('assets/photos/finance-hub-dubai-marina.jpg')"></div>
+    <div class="txt on-light">
+      <h2>Dubai property</h2>
+      <p>Apartments, villas and penthouses, off-plan or ready to move into. We introduce you to a developer's sales team, and make sure you know what to ask before you speak to them.</p>
+      <div class="plan">
         <div>
-          <div class="label">What we cover</div>
-          <h2>Dubai first. <em>Asset finance too.</em></h2>
+          <h3>Know the numbers before the first call</h3>
+          <p>On a 30/70 plan, you pay 30% while the property is built and 70% when it is handed over. We take you through what that means in pounds, the fees on top and what to ask.</p>
+        </div>
+        <div class="bar" role="img" aria-label="A 30/70 payment plan: 30% while the property is built, 70% on handover">
+          <div class="built"><span>While it is built</span><b>30%</b></div>
+          <div class="hand"><span>On handover</span><b>70%</b></div>
         </div>
       </div>
-      <div class="services">
-        <article class="svc lead">
-          <div class="pic" role="img" aria-label="Apartment towers and a pool at Dubai Marina" style="background-image:url('assets/photos/finance-hub-dubai-marina.jpg')"></div>
-          <div class="txt">
-            <h3>Dubai property</h3>
-            <p>Apartments, villas and penthouses, off-plan or ready to move into. We introduce you to a developer's sales team, and make sure you know what to ask before you speak to them.</p>
-            <a class="btn btn-line" href="get-started?need=finance-hub">Book a Dubai briefing</a>
-          </div>
-        </article>
-        <div class="also label">Also through PCS</div>
-        <article class="svc asset">
-          <div class="pic" role="img" aria-label="A gold watch resting on dark stone" style="background-image:url('assets/photos/finance-hub-watch.jpg');background-position:center 28%"></div>
-          <div class="txt">
-            <h3>Asset finance</h3>
-            <p>Finance against a watch, jewellery or a classic car, whether you own it already or are buying it.</p>
-          </div>
-        </article>
-      </div>
+      <a class="btn btn-copper" href="get-started?need=finance-hub">Book a Dubai briefing</a>
     </div>
   </section>
 
-  <section class="why section" id="why">
+  <section class="spread s-asset" id="asset">
+    <div class="img" role="img" aria-label="A gold watch resting on dark stone" style="background-image:url('assets/photos/finance-hub-watch.jpg');background-position:center 28%"></div>
+    <div class="txt">
+      <h2>Asset finance</h2>
+      <p>Finance against a watch, jewellery or a classic car, whether you own it already or are buying it.</p>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="band"><div class="wrap"><h2 class="h2">The developer sells. We make sure you are ready.</h2></div></div>
     <div class="wrap">
-      <div class="head">
-        <div>
-          <div class="label">Why come through PCS</div>
-          <h2>The developer sells. <em>We make sure you are ready.</em></h2>
-        </div>
-      </div>
       <div class="reasons">
-        <div><span class="num">i.</span><h3>Seen first-hand</h3><p>We have walked the sites and met the sales teams in Dubai. You hear what we saw before you book anything.</p></div>
-        <div><span class="num">ii.</span><h3>Know the numbers before the first call</h3><p>On a 30/70 plan, you pay 30% while the property is built and 70% when it is handed over. We take you through what that means in pounds, the fees on top and what to ask.</p></div>
-        <div><span class="num">iii.</span><h3>One contact in London, start to finish</h3><p>Dubai is four hours ahead, and the sales team can change. Your contact at PCS stays the same, and we check in as it goes.</p></div>
-        <div><span class="num">iv.</span><h3>The UK side, handled alongside</h3><p>Releasing money from a UK home, a buy-to-let, or protection for your family: our regulated advisers deal with the UK side, so both halves line up.</p></div>
+        <div><h3>Seen first-hand</h3><p>We have walked the sites and met the sales teams in Dubai. You hear what we saw before you book anything.</p></div>
+        <div><h3>One contact in London, start to finish</h3><p>Dubai is four hours ahead, and the sales team can change. Your contact at PCS stays the same, and we check in as it goes.</p></div>
+        <div><h3>The UK side, handled alongside</h3><p>Releasing money from a UK home, a buy-to-let, or protection for your family: our regulated advisers deal with the UK side, so both halves line up.</p></div>
       </div>
       <p class="warn">Your home may be repossessed if you do not keep up repayments on your mortgage.</p>
     </div>
   </section>
 
-  <section class="dark section" id="process">
+  <section class="process" id="process">
     <div class="wrap">
       <div class="head">
-        <div>
-          <div class="label">How it works</div>
-          <h2>Three steps. <em>You decide each one.</em></h2>
-        </div>
+        <h2 class="h2">Three steps. You decide each one.</h2>
         <a class="btn btn-line" href="get-started?need=finance-hub">Book a Dubai briefing</a>
       </div>
       <ol class="steps">
@@ -305,17 +299,14 @@ footer .legal { max-width: 920px; line-height: 1.6; }
     </div>
   </section>
 
-  <section class="dark section" id="faq">
-    <div class="wrap">
-      <div class="label">Questions</div>
-      <h2 style="font-size:clamp(36px,4vw,52px);line-height:1.05;margin:18px 0 48px">Common <em>questions.</em></h2>
-      <div class="faq">
+  <section class="wrap faqs" id="faq">
+    <h2>Common questions</h2>
+    <div class="faq">
         <details open><summary>Do I pay PCS for an introduction?</summary><p>No. You do not pay PCS anything for an introduction. PCS may receive a fee from the partner, and we tell you about it before we introduce you.</p></details>
         <details><summary>Will PCS advise me on which Dubai property to buy?</summary><p>No. We do not give investment advice on overseas property. The partner explains the developments and the process, and you should take independent legal advice before committing.</p></details>
         <details><summary>Does using the Hub affect my mortgage or protection advice?</summary><p>No. Your mortgage and protection advice is separate and stands on its own. You do not have to use the Hub to work with PCS.</p></details>
         <details><summary>What happens to my details?</summary><p>We only pass your details to a partner with your agreement. Our <a href="privacy">privacy notice</a> explains how we handle your information.</p></details>
       </div>
-    </div>
   </section>
 
   <section class="notice">
@@ -337,11 +328,11 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 
   <section class="close">
     <div class="wrap">
-      <div class="label">PCS Finance Hub</div>
-      <div class="rule"></div>
-      <h2>Is 2027 your year <em>for Dubai?</em></h2>
-      <p>Book a 20-minute briefing. You decide what happens next.</p>
-      <a class="btn btn-gold" href="get-started?need=finance-hub">Book a Dubai briefing</a>
+      <h2>Is 2027 your year for Dubai?</h2>
+      <div class="on-light">
+        <p>Book a 20-minute briefing. You decide what happens next.</p>
+        <a class="btn btn-copper" href="get-started?need=finance-hub">Book a Dubai briefing</a>
+      </div>
     </div>
   </section>
 </main>
@@ -349,7 +340,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 <footer>
   <div class="wrap">
     <div class="row">
-      <div class="mark"><b style="color:var(--ivory)">PCS Finance Hub</b><small>by Property Clinic Solutions</small></div>
+      <div class="mark"><b>PCS Finance Hub</b><small>by Property Clinic Solutions</small></div>
       <div class="links">
         <a href="/">Mortgages and protection</a>
         <a href="contact">Contact</a>
