@@ -540,7 +540,9 @@
     img: "assets/photos/1714647211923-a3881cd1300f.jpg",
     title: "New Year = New Keys",
     when: "Sunday 31 January, 6:00pm",
-    where: "Online"
+    where: "Online",
+    href: "https://us06web.zoom.us/meeting/register/7Op9XzWNSzuwfoVl_S5KSA",
+    cta: "Register on Zoom"
   }, {
     date: "2027-02-28",
     tag: "Online",
@@ -548,7 +550,9 @@
     img: "assets/photos/finance-hub-dubai-marina.jpg",
     title: "Property Investment in Dubai",
     when: "Sunday 28 February, 6:00pm",
-    where: "Online"
+    where: "Online",
+    href: "https://us06web.zoom.us/meeting/register/KJM0OlFPTA2rmBFVy6w3vg",
+    cta: "Register on Zoom"
   }, {
     date: "2027-03-31",
     tag: "In person",
