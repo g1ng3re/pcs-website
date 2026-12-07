@@ -104,7 +104,7 @@ p { text-wrap: pretty; }
 /* Rounded panels */
 .panel-wrap { padding: 0 var(--frame); }
 .panel-wrap + .panel-wrap { margin-top: var(--frame); }
-.pnl { border-radius: var(--r); overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); padding: clamp(12px, 1.2vw, 18px); }
+.pnl { border-radius: var(--r); overflow: clip; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); padding: clamp(12px, 1.2vw, 18px); }
 .pnl .img { border-radius: var(--r-in); background-size: cover; background-position: center; min-height: 420px; }
 .media .img { min-height: 0; }
 .pnl .txt { display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 4vw, 72px) clamp(12px, 3vw, 56px) clamp(32px, 4vw, 72px) 0; }
@@ -154,17 +154,18 @@ p { text-wrap: pretty; }
 /* How it works: sideways rail inside a navy frame */
 .hs { margin: 0 var(--frame); border-radius: var(--r); background: var(--navy); color: var(--paper); }
 .pin { overflow: hidden; }
-.rail { list-style: none; display: flex; gap: clamp(16px, 2vw, 28px); padding: clamp(56px, 6vw, 96px) var(--gut); width: max-content; }
-.panel { width: min(78vw, 560px); flex: none; }
-.intro-p { width: min(84vw, 620px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.rail { list-style: none; display: grid; grid-template-columns: minmax(0, 1.15fr) repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); padding: clamp(40px, 4.4vw, 72px) var(--gut); }
+.panel { min-width: 0; }
+.intro-p { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-right: clamp(0px, 2vw, 32px); }
+.intro-p .h2 { font-size: clamp(34px, 3.4vw, 54px); }
 .intro-p .btn-pill { align-self: flex-start; }
 .hint { font: 600 13px/1 var(--sans); color: var(--copper-hi); display: flex; align-items: center; gap: 12px; }
 .hint::after { content: ""; width: 56px; height: 2px; background: currentColor; }
-.step { border-radius: var(--r-in); background: var(--navy-2); padding: clamp(24px, 2.6vw, 40px); display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(420px, 34vw, 520px); box-shadow: inset 0 0 0 1px var(--rule-navy); }
-.step .n { font: 900 clamp(150px, 16vw, 250px)/.74 var(--display); font-stretch: 112%; letter-spacing: -.05em; color: var(--sand); margin-left: -.05em; }
+.step { border-radius: var(--r-in); background: var(--navy-2); padding: clamp(24px, 2.6vw, 40px); display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(280px, 22vw, 340px); gap: 24px; box-shadow: inset 0 0 0 1px var(--rule-navy); overflow: hidden; }
+.step .n { font: 900 clamp(84px, 8vw, 128px)/.74 var(--display); font-stretch: 112%; letter-spacing: -.05em; color: var(--sand); margin-left: -.05em; }
 .step .meta { font: 600 13px/1 var(--sans); color: var(--copper-hi); }
-.step h3 { font-size: clamp(26px, 2.2vw, 32px); line-height: 1.1; margin: 12px 0 10px; }
-.step p { color: var(--on-navy); font-size: 16px; max-width: 36ch; }
+.step h3 { font-size: clamp(22px, 1.7vw, 26px); line-height: 1.1; margin: 12px 0 10px; }
+.step p { color: var(--on-navy); font-size: 15.5px; max-width: 36ch; }
 
 /* FAQ */
 .faqs { padding: clamp(88px, 9vw, 140px) var(--gut) 96px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; max-width: 1400px; }
@@ -289,20 +290,24 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   .tag { animation: float linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   .t1 { --f: 26px; } .t2 { --f: -34px; } .t3 { --f: 40px; }
   @keyframes float { from { translate: 0 var(--f); } to { translate: 0 calc(var(--f) * -1); } }
-  .drive { animation: drive linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-  @keyframes drive { from { transform: translateX(22%); opacity: .2; } }
-  /* Steps: the page pins and the rail runs sideways */
-  @media (min-width: 901px) {
-    .hs { view-timeline: --hs block; height: 300vh; }
-    .pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
-    .rail { animation: sideways linear both; animation-timeline: --hs; animation-range: contain 0% contain 100%; }
-    @keyframes sideways { to { transform: translateX(calc(-100% + 100vw - 2 * var(--frame))); } }
-    .step .n { animation: numeral linear both; animation-timeline: --hs; animation-range: contain 0% contain 100%; }
-    @keyframes numeral { from { translate: 30% 0; } to { translate: -12% 0; } }
-  }
+  /* Photos wipe in from the outside edge; the car pans as you scroll past */
+  .s-dubai .media { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  @keyframes unveil { from { clip-path: inset(0 100% 0 0 round var(--r-in)); } to { clip-path: inset(0 0 0 0 round var(--r-in)); } }
+  .s-asset .media { animation: unveil-r linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  @keyframes unveil-r { from { clip-path: inset(0 0 0 100% round var(--r-in)); } to { clip-path: inset(0 0 0 0 round var(--r-in)); } }
+  .s-asset .img { background-size: 118% auto; animation: pan linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  @keyframes pan { from { background-position: 0% 60%; } to { background-position: 100% 60%; } }
+  /* Steps: numerals climb up into their cards one after another */
+  .rail { view-timeline: --hs block; }
+  .step .n { animation: numeral linear both; animation-timeline: --hs; }
+  .step:nth-child(2) .n { animation-range: entry 20% cover 40%; }
+  .step:nth-child(3) .n { animation-range: entry 35% cover 50%; }
+  .step:nth-child(4) .n { animation-range: entry 50% cover 60%; }
+  @keyframes numeral { from { translate: 0 80%; opacity: 0; } }
 }
 
 @media (max-width: 1180px) { .pills .opt { display: none; } }
+@media (min-width: 901px) and (max-width: 1180px) { .rail { grid-template-columns: repeat(3, minmax(0, 1fr)); } .intro-p { grid-column: 1 / -1; flex-direction: row; align-items: end; } }
 @media (max-width: 900px) { .card { --dx: 0% !important; --rot: 0deg !important; } }
 @media (max-width: 900px) {
   .top { position: static; background: var(--paper); padding: 14px 18px; }
@@ -331,10 +336,9 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   .card { min-height: 0; }
   .media { min-height: 0; aspect-ratio: 4 / 3; }
   .tag { font-size: 12.5px; padding: 8px 12px; }
-  .rail { flex-direction: column; width: auto; padding: 48px 22px; }
-  .panel, .intro-p { width: auto; }
-  .step { min-height: 0; gap: 28px; }
-  .step .n { font-size: 120px; }
+  .rail { grid-template-columns: 1fr; padding: 44px 22px; }
+  .step { min-height: 0; }
+  .step .n { font-size: 96px; }
   .faqs { grid-template-columns: 1fr; gap: 28px; padding: 72px 22px 56px; }
   .notice { padding: 36px 22px 44px; }
   .formband { grid-template-columns: 1fr; padding: 0 var(--frame); }
@@ -457,7 +461,6 @@ footer .legal { max-width: 920px; line-height: 1.6; }
         <li class="panel intro-p">
           <h2 class="h2">Three steps. You decide each one.</h2>
           <a class="btn-pill line magnet" href="#briefing"><span>Book a Dubai briefing</span><em><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></em></a>
-          <div class="hint" aria-hidden="true">Keep scrolling</div>
         </li>
           <li class="panel step"><div class="n" aria-hidden="true">1</div><div class="st"><span class="meta">20 minutes</span><h3><span class="sr">Step 1: </span>Book a briefing</h3><p>A 20-minute call: what you want, your budget and your timeline.</p></div></li>
           <li class="panel step"><div class="n" aria-hidden="true">2</div><div class="st"><span class="meta">Only with your yes</span><h3><span class="sr">Step 2: </span>We make the introduction</h3><p>Once you say yes, we tell you who the developer is and any fee we receive, then put you in touch.</p></div></li>
