@@ -74,6 +74,7 @@ p { text-wrap: pretty; }
 .front { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; color: var(--paper); }
 .front .wrap { max-width: none; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px; align-items: end; padding-bottom: clamp(36px, 4vw, 60px); }
 .front h1 { font-size: clamp(42px, 4.5vw, 68px); line-height: 1; }
+.back .word { font-stretch: 100%; }
 .front p { color: #E2E6EE; max-width: 46ch; }
 .front .ctas { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
 .front .ctas { align-items: center; gap: 28px; }
@@ -109,7 +110,9 @@ p { text-wrap: pretty; }
 .bar b { font: 800 clamp(44px, 4.6vw, 64px)/.9 var(--display); letter-spacing: -.03em; }
 .bar .built { background: var(--paper); }
 .bar .hand { background: var(--copper); }
-.reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; border-top: 2px solid var(--navy); padding-top: 40px; }
+.reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+.reasons > div { position: relative; padding-top: 36px; }
+.reasons > div::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--navy); transform-origin: left; }
 .reasons h3 { font-size: 26px; line-height: 1.1; }
 .reasons p { margin-top: 12px; color: var(--ink-soft); font-size: 16px; max-width: 36ch; }
 .warn { margin-top: 56px; padding: 18px 22px; background: #FBF2DB; border: 1px solid #EBD9AE; font-size: 15px; color: var(--navy); }
@@ -118,9 +121,10 @@ p { text-wrap: pretty; }
 .process { background: var(--navy); color: var(--paper); padding: clamp(88px, 9vw, 136px) 0; }
 .process .head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 72px; }
 .process .btn-line { color: var(--paper); }
-.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 56px; border-top: 1px solid var(--rule-navy); }
-.step { padding-top: 36px; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
-.step .n { display: flex; align-items: baseline; gap: 16px; font: 800 104px/.8 var(--display); letter-spacing: -.04em; color: var(--sand); }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 56px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--copper); transform-origin: left; }
+.step { padding-top: 40px; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.step .n { display: flex; align-items: baseline; gap: 14px; font: 900 clamp(120px, 13vw, 200px)/.78 var(--display); font-stretch: 112%; letter-spacing: -.04em; color: var(--sand); margin-left: -.04em; }
 .step .n small { font: 600 13px/1 var(--sans); letter-spacing: 0; color: var(--copper-hi); }
 .step h3 { font-size: clamp(24px, 2vw, 28px); line-height: 1.12; margin: 32px 0 12px; }
 .step p { color: var(--on-navy); font-size: 16px; max-width: 32ch; }
@@ -136,6 +140,9 @@ p { text-wrap: pretty; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { color: var(--ink-soft); padding: 0 44px 26px 0; font-size: 16px; max-width: 64ch; }
 .faq details[open] p { animation: reveal 240ms var(--ease-out); }
+.faq details::details-content { block-size: 0; overflow: hidden; transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+:root { interpolate-size: allow-keywords; }
 @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } }
 
 /* Notice */
@@ -148,14 +155,17 @@ p { text-wrap: pretty; }
 .notice ol { margin: 18px 0 0 18px; max-width: 880px; display: grid; gap: 10px; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); }
 
 /* Closing */
-.close { background: var(--sand); padding: clamp(96px, 10vw, 150px) 0; }
-.close { scroll-margin-top: 0; }
-.close .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-.close h2 { font-size: clamp(48px, 6vw, 92px); line-height: .95; letter-spacing: -.03em; }
-.close .intro p { color: var(--ink-soft); font-size: 18px; margin-top: 24px; max-width: 34ch; }
-.close .intro ul { list-style: none; margin-top: 32px; display: grid; gap: 12px; font-size: 16px; }
-.close .intro li { padding-left: 26px; position: relative; }
-.close .intro li::before { content: ""; position: absolute; left: 0; top: .62em; width: 12px; height: 2px; background: var(--navy); }
+/* Back cover: the hero's device again, with 2027 behind the museum */
+.close { background: var(--sand); padding: 0 0 clamp(72px, 8vw, 120px); }
+.back .shade { height: 62%; }
+.back .front .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); }
+.back .intro h2 { font-size: clamp(44px, 5vw, 76px); line-height: .98; letter-spacing: -.025em; }
+.back .intro p { margin-top: 18px; font-size: 18px; }
+.back .intro ul { list-style: none; margin-top: 22px; display: grid; gap: 8px; font-size: 16px; color: #E2E6EE; }
+.back .intro li { padding-left: 24px; position: relative; }
+.back .intro li::before { content: ""; position: absolute; left: 0; top: .66em; width: 12px; height: 2px; background: var(--copper-hi); }
+.formband .wrap { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; }
+.formband .brief { grid-column: 2; position: relative; z-index: 6; margin-top: calc(-1 * clamp(260px, 26vw, 400px)); }
 
 /* Briefing form */
 .brief { background: var(--paper); padding: clamp(28px, 3.4vw, 48px); box-shadow: 0 24px 48px -24px rgba(15,28,51,.35); }
@@ -164,7 +174,8 @@ p { text-wrap: pretty; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .chips label { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1.5px solid var(--rule); border-radius: 2px; font: 500 15px/1.2 var(--sans); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
-.chips input:checked + label { background: var(--navy); border-color: var(--navy); color: var(--paper); }
+.chips input:checked + label { background: var(--navy); border-color: var(--navy); color: var(--paper); animation: pop 260ms var(--ease-out); }
+@keyframes pop { 40% { transform: scale(.95); } }
 .chips input:focus-visible + label { outline: 2px solid var(--copper); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .chips label:hover { border-color: var(--navy); } }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -193,32 +204,48 @@ footer .legal { max-width: 920px; line-height: 1.6; }
 
 
 /* Motion. Content is visible by default; these only run where scroll timelines are supported. */
-.front h1, .front .wrap > div { animation: lift 900ms var(--ease-out) both; }
-.front h1 { animation-delay: 450ms; } .front .wrap > div { animation-delay: 600ms; }
+.cover:not(.back) .front h1, .cover:not(.back) .front .wrap > div { animation: lift 900ms var(--ease-out) both; }
+.cover:not(.back) .front h1 { animation-delay: 450ms; } .cover:not(.back) .front .wrap > div { animation-delay: 600ms; }
 @keyframes lift { from { opacity: 0; transform: translateY(24px); } }
 @supports (animation-timeline: view()) {
+  /* 1. Covers: type rises from behind the museum */
   .cover .word { translate: 0 0; }
-  .cover { view-timeline: --cover block; }
-  .cover .word { animation: rise 1100ms var(--ease-out) 150ms both, drift linear both; animation-timeline: auto, --cover; animation-range: normal, exit 0% exit 100%; }
+  .cover:not(.back) { view-timeline: --cover block; }
+  .cover:not(.back) .word { animation: rise 1100ms var(--ease-out) 150ms both, drift linear both; animation-timeline: auto, --cover; animation-range: normal, exit 0% exit 100%; }
   @keyframes drift { to { translate: 0 -9vw; } }
-  .cover .ph, .cover .cut { transform-origin: 50% 30%; animation: push linear both; animation-timeline: --cover; animation-range: exit 0% exit 100%; }
+  .cover:not(.back) .ph, .cover:not(.back) .cut { transform-origin: 50% 30%; animation: push linear both; animation-timeline: --cover; animation-range: exit 0% exit 100%; }
   @keyframes push { to { transform: scale(1.08); } }
-  .reveal { animation: up linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
-  @keyframes up { from { opacity: 0; transform: translateY(48px); } }
+  .back { view-timeline: --back block; }
+  .back .word { animation: rise-scrub linear both; animation-timeline: --back; animation-range: entry 15% cover 50%; }
+  @keyframes rise-scrub { from { transform: translateY(34%); } to { transform: translateY(0); } }
+  /* 2. Band headings slide in from the left edge, like a turned page */
+  .reveal { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @keyframes slide { from { opacity: 0; transform: translateX(-6vw); } }
+  /* 3. Photos: wipe in, then the car drifts across its frame */
   .spread .img { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-  .s-asset .img { animation-name: unveil-r; }
   @keyframes unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .s-asset .img { animation: unveil-r linear both, pan linear both; animation-timeline: view(), view(); animation-range: entry 0% cover 40%, entry 0% exit 100%; background-size: 118% auto; }
   @keyframes unveil-r { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes pan { from { background-position: 0% 60%; } to { background-position: 100% 60%; } }
+  /* 4. The plan fills in two payments */
   .bar { view-timeline: --bar block; }
   .bar > div { animation: fill linear both; animation-timeline: --bar; }
   .bar .built { animation-range: entry 40% cover 35%; }
   .bar .hand { animation-range: entry 70% cover 50%; }
   @keyframes fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  /* 5. Rules draw across, one reason at a time */
+  .reasons { view-timeline: --reasons block; }
+  .reasons > div::before { animation: draw linear both; animation-timeline: --reasons; }
+  .reasons > div:nth-child(1)::before { animation-range: entry 30% cover 30%; }
+  .reasons > div:nth-child(2)::before { animation-range: entry 45% cover 40%; }
+  .reasons > div:nth-child(3)::before { animation-range: entry 60% cover 50%; }
+  @keyframes draw { from { transform: scaleX(0); } }
+  /* 6. Steps: the copper line runs, the big numerals settle at different speeds */
   .steps { view-timeline: --steps block; }
-  .step { animation: up linear both; animation-timeline: --steps; }
-  .step:nth-child(1) { animation-range: entry 20% cover 30%; }
-  .step:nth-child(2) { animation-range: entry 35% cover 40%; }
-  .step:nth-child(3) { animation-range: entry 50% cover 50%; }
+  .steps::before { animation: draw linear both; animation-timeline: --steps; animation-range: entry 20% cover 45%; }
+  .step .n { animation: settle linear both; animation-timeline: --steps; animation-range: entry 0% cover 55%; }
+  .step:nth-child(1) .n { --d: 40px; } .step:nth-child(2) .n { --d: 110px; } .step:nth-child(3) .n { --d: 180px; }
+  @keyframes settle { from { transform: translateY(var(--d)); } }
 }
 
 @media (max-width: 1100px) {
@@ -243,16 +270,20 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   .process .head { flex-direction: column; align-items: flex-start; margin-bottom: 48px; }
   .steps { grid-template-columns: 1fr; row-gap: 40px; }
   .step { grid-row: auto; grid-template-rows: none; }
-  .step .n { font-size: 72px; }
+  .step .n { font-size: 112px; }
   .step h3 { margin: 20px 0 10px; }
   .faqs { grid-template-columns: 1fr; gap: 32px; padding-bottom: 64px; }
-  .close .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .back .front .wrap, .formband .wrap { grid-template-columns: 1fr; }
+  .formband .brief { grid-column: 1; margin-top: 0; }
+  .close { padding-bottom: 64px; }
+  .back .shade { height: 40%; }
   .row2 { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn:active { transform: none; }
-  .cover .word, .cover .ph, .cover .cut, .front h1, .front .wrap > div, .reveal, .spread .img, .bar > div, .step { animation: none !important; }
+  .cover .word, .cover .ph, .cover .cut, .front h1, .front .wrap > div, .reveal, .spread .img, .bar > div, .step .n, .steps::before, .reasons > div::before, .chips input:checked + label { animation: none !important; }
+  .faq details::details-content { transition: none; }
   .faq details[open] p { animation-name: fade; }
   @keyframes fade { from { opacity: 0; } }
 }
@@ -337,7 +368,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   <section class="why" id="why">
     <div class="band"><div class="wrap"><h2 class="h2 reveal">The developer sells. We make sure you are ready.</h2></div></div>
     <div class="wrap">
-      <div class="reasons reveal">
+      <div class="reasons">
         <div><h3>Seen first-hand</h3><p>We have walked the sites and met the sales teams in Dubai. You hear what we saw before you book anything.</p></div>
         <div><h3>One contact in London, start to finish</h3><p>Dubai is four hours ahead, and the sales team can change. Your contact at PCS stays the same, and we check in as it goes.</p></div>
         <div><h3>The UK side, handled alongside</h3><p>Releasing money from a UK home, a buy-to-let, or protection for your family: our regulated advisers deal with the UK side, so both halves line up.</p></div>
@@ -388,17 +419,30 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   </section>
 
   <section class="close" id="briefing">
-    <div class="wrap">
-      <div class="intro">
-        <h2 class="reveal">Is 2027 your year for Dubai?</h2>
-        <p>Book a 20-minute briefing. You decide what happens next.</p>
-        <ul>
-          <li>A phone call at a time that suits you</li>
-          <li>Nothing is passed to a partner without your yes</li>
-          <li>No charge to you for an introduction</li>
-        </ul>
+    <div class="cover back">
+      <div class="art">
+        <div class="ph" role="img" aria-label="The Museum of the Future in Dubai at golden hour"></div>
+        <div class="word" aria-hidden="true">2027</div>
+        <div class="cut" aria-hidden="true"></div>
+        <div class="shade"></div>
       </div>
-      <div class="brief on-light">
+      <div class="front">
+        <div class="wrap">
+          <div class="intro">
+            <h2>Is 2027 your year for Dubai?</h2>
+            <p>Book a 20-minute briefing. You decide what happens next.</p>
+            <ul>
+              <li>A phone call at a time that suits you</li>
+              <li>Nothing is passed to a partner without your yes</li>
+              <li>No charge to you for an introduction</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="formband">
+      <div class="wrap">
+        <div class="brief on-light">
         <form id="brief-form" novalidate>
           <fieldset>
             <legend>What would you like to talk about?</legend>
@@ -449,6 +493,7 @@ footer .legal { max-width: 920px; line-height: 1.6; }
           <h3>Thank you. Your briefing request is in.</h3>
           <p>We will call you to book your 20-minute briefing, usually within one working day. If it is urgent, call us on <a href="tel:03334040589">0333 404 0589</a>.</p>
         </div>
+      </div>
       </div>
     </div>
   </section>
