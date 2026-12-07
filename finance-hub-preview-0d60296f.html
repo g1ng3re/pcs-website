@@ -394,7 +394,11 @@ footer .legal { max-width: 920px; line-height: 1.6; }
   .brief input[type=text], .brief input[type=email], .brief input[type=tel], .brief select { height: 46px; padding: 0 14px; border-radius: 10px; }
   .brief .btn { height: 50px; }
   .brief .small { font-size: 12.5px; margin-top: 12px; }
-  footer { padding: 44px 22px 36px; }
+  footer { padding: 26px 20px 24px; border-radius: var(--r-in); }
+  footer .row { gap: 16px; padding-bottom: 18px; margin-bottom: 16px; }
+  footer .links { gap: 10px 16px; font-size: 13px; }
+  footer .legal { font-size: 12px; line-height: 1.5; }
+  footer p + p { margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
