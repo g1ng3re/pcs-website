@@ -534,43 +534,31 @@
      date, and the whole section hides when nothing is left. Keep in step with
      the MoreEvents list on events.html. */
   const UPCOMING = [{
-    date: "2026-10-10",
-    tag: "In person",
-    tagTone: "blue",
-    price: "Free",
-    img: "assets/photos/black-history-month-flyer.jpg",
-    title: "Black History Month",
-    when: "Saturday 10 October, 11:00am",
-    where: "Sherwood Park Hall, Mitcham"
-  }, {
-    date: "2026-10-17",
-    tag: "In person",
-    tagTone: "blue",
-    price: "Ticketed",
-    img: "assets/photos/uk-black-business-show-logo.jpg",
-    imgFit: "contain",
-    title: "UK Black Business Show",
-    when: "Saturday 17 October, 9:00am",
-    where: "ExCeL London"
-  }, {
-    date: "2026-10-18",
+    date: "2027-01-31",
     tag: "Online",
     tagTone: "emerald",
-    price: "Free",
-    img: "assets/photos/first-time-landlord-flyer.jpg",
-    title: "First Time Landlord",
-    when: "Sunday 18 October, 6:00pm",
-    where: "Online",
-    href: "https://www.eventbrite.co.uk/e/first-time-landlord-tickets-2002241294611?lid=qpplj5ya16y0"
+    img: "assets/photos/1714647211923-a3881cd1300f.jpg",
+    title: "New Year = New Keys",
+    when: "Sunday 31 January, 6:00pm",
+    where: "Online"
   }, {
-    date: "2026-11-21",
+    date: "2027-02-28",
+    tag: "Online",
+    tagTone: "emerald",
+    img: "assets/photos/finance-hub-dubai-marina.jpg",
+    title: "Property Investment in Dubai",
+    when: "Sunday 28 February, 6:00pm",
+    where: "Online"
+  }, {
+    date: "2027-03-31",
     tag: "In person",
     tagTone: "blue",
-    price: "Free",
-    img: "assets/photos/property-problem-solutions-flyer.jpg",
-    title: "Property Problem Solutions",
-    when: "Saturday 21 November, 11:00am",
-    where: "Sherwood Park Hall, Mitcham"
+    img: "assets/photos/etp-birmingham-flyer.jpg",
+    title: "ETP Birmingham",
+    when: "March 2027, date to be confirmed",
+    where: "Birmingham, venue to be confirmed",
+    href: "etp-birmingham",
+    cta: "Register your interest"
   }];
   function UpcomingEvents() {
     const {
@@ -665,7 +653,7 @@
     }, /*#__PURE__*/React.createElement(Badge, {
       tone: e.tagTone,
       variant: "outline"
-    }, e.tag), /*#__PURE__*/React.createElement(Badge, {
+    }, e.tag), e.price && /*#__PURE__*/React.createElement(Badge, {
       tone: "gold",
       variant: "outline"
     }, e.price)), /*#__PURE__*/React.createElement("h3", {
@@ -716,7 +704,7 @@
       }
     }), " ", e.where)), /*#__PURE__*/React.createElement("a", {
       href: e.href || "events#upcoming",
-      ...(e.href ? {
+      ...(e.href && e.href.startsWith("http") ? {
         target: "_blank",
         rel: "noopener"
       } : {}),
@@ -731,7 +719,7 @@
         color: "var(--pcs-blue)",
         textDecoration: "none"
       }
-    }, e.href ? "Book your place" : "See details", " ", /*#__PURE__*/React.createElement(Icon, {
+    }, e.cta || (e.href ? "Book your place" : "See details"), " ", /*#__PURE__*/React.createElement(Icon, {
       name: "arrowRight",
       size: 16
     })))))));
