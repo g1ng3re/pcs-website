@@ -537,7 +537,7 @@
     date: "2027-01-31",
     tag: "Online",
     tagTone: "emerald",
-    img: "assets/photos/new-year-new-key-flyer.jpg",
+    img: "assets/photos/new-year-new-key-card.jpg",
     title: "New Year = New Key",
     when: "Sunday 31 January, 6:00pm",
     where: "Online",
