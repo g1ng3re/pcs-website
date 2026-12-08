@@ -611,7 +611,7 @@
         size: 18
       })
     }, "See All Events")), /*#__PURE__*/React.createElement("div", {
-      className: "pcs-grid-3",
+      className: "pcs-grid-3 pcs-swipe-row",
       style: {
         display: "grid",
         gridTemplateColumns: "repeat(3,1fr)",
