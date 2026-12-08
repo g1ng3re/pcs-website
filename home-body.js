@@ -547,7 +547,7 @@
     date: "2027-02-28",
     tag: "Online",
     tagTone: "emerald",
-    img: "assets/photos/finance-hub-dubai-marina.jpg",
+    img: "assets/photos/dubai-property-investment-flyer.jpg",
     title: "Property Investment in Dubai",
     when: "Sunday 28 February, 6:00pm",
     where: "Online",
