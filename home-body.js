@@ -538,7 +538,7 @@
     tag: "Online",
     tagTone: "emerald",
     img: "assets/photos/new-year-new-key-flyer.jpg",
-    title: "New Year = New Keys",
+    title: "New Year = New Key",
     when: "Sunday 31 January, 6:00pm",
     where: "Online",
     href: "https://us06web.zoom.us/meeting/register/7Op9XzWNSzuwfoVl_S5KSA",
