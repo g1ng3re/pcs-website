@@ -2200,7 +2200,7 @@
       links: [["About Us", "about"], ["Careers", "careers"], ["Events", "events"], ["Blog", "blog/"], ["Contact", "contact"], ["Mortgage Calculator", "calculator"]]
     }, {
       h: "Other",
-      links: [["ETP Birmingham 2027", "etp-birmingham"], ["Finance Hub", "finance-hub"], ["Property Listings", "https://pcs.property-listings.co.uk/"]]
+      links: [["ETP Birmingham 2027", "etp-birmingham"], ["Finance Hub", "https://pcsfinancehub.com/"], ["Property Listings", "https://pcs.property-listings.co.uk/"]]
     }, {
       h: "Legal",
       links: [["Privacy Policy", "privacy"], ["Complaints", "complaints"], ["Cookie Policy", "cookie-policy"]]
