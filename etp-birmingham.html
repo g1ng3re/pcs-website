@@ -218,7 +218,7 @@
           <div class="row one">
             <div>
               <label class="lbl" for="name">Your name</label>
-              <input id="name" type="text" autocomplete="name" required />
+              <input id="name" type="text" autocomplete="name" placeholder="First and last name" required />
             </div>
           </div>
           <div class="row one">
@@ -237,7 +237,11 @@
 
           <label class="consent">
             <input type="checkbox" id="consent" required />
-            <span>I agree that Property Clinic Solutions may email me about ETP Birmingham, and I accept the <a href="privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+            <span>I agree that Property Clinic Solutions may email me about ETP events, and I accept the <a href="privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" id="updates" />
+            <span>Keep me updated by email on other ETP and PCS events, news and services. <span class="opt">(Optional. Unsubscribe at any time.)</span></span>
           </label>
 
           <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
@@ -318,7 +322,8 @@
     fd.append("Email", em);
     var topics = $("topics").value.trim();
     if (topics) fd.append("Topics requested", topics);
-    fd.append("Consent", "Agreed to ETP Birmingham emails, " + new Date().toISOString());
+    fd.append("Consent", "Agreed to ETP event emails, " + new Date().toISOString());
+    fd.append("Marketing opt-in", $("updates").checked ? "Yes, ETP and PCS events, news and services" : "No");
 
     var btn = $("submitBtn");
     btn.disabled = true; btn.textContent = "Sending...";

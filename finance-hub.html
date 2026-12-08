@@ -237,6 +237,10 @@ p { text-wrap: pretty; }
 .brief .btn:hover { background: var(--copper-hi); }
 .brief .btn[disabled] { opacity: .6; cursor: progress; }
 .hp { position: absolute; left: -9999px; }
+.brief .consent { display: flex; gap: 10px; align-items: flex-start; font: 400 14px/1.5 var(--sans); color: var(--ink-soft); margin: 2px 0 14px; cursor: pointer; }
+.brief .consent input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--navy); }
+.brief .consent a { color: var(--navy); }
+.brief .consent .opt { color: var(--ink-soft); opacity: .8; }
 .done h3 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.05; }
 .done p { margin-top: 14px; color: var(--ink-soft); }
 
@@ -628,15 +632,17 @@ footer .legal { max-width: 920px; line-height: 1.6; }
               <input type="radio" name="Best time to call" id="bt-e" value="Evening"><label for="bt-e">Evening</label>
             </div>
           </fieldset>
-          <div class="fld"><label class="f" for="bf-name">Full name</label><input type="text" id="bf-name" name="Name" autocomplete="name" required></div>
+          <div class="fld"><label class="f" for="bf-name">Full name</label><input type="text" id="bf-name" name="Name" autocomplete="name" placeholder="For example, Amaka Johnson" required></div>
           <div class="row2">
-            <div class="fld"><label class="f" for="bf-email">Email</label><input type="email" id="bf-email" name="Email" autocomplete="email" required></div>
-            <div class="fld"><label class="f" for="bf-phone">Phone</label><input type="tel" id="bf-phone" name="Phone" autocomplete="tel" required></div>
+            <div class="fld"><label class="f" for="bf-email">Email</label><input type="email" id="bf-email" name="Email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>
+            <div class="fld"><label class="f" for="bf-phone">Phone</label><input type="tel" id="bf-phone" name="Phone" autocomplete="tel" placeholder="07123 456789" required></div>
           </div>
+          <label class="consent"><input type="checkbox" id="bf-consent" required><span>I agree that Property Clinic Solutions may contact me to arrange my briefing, and I accept the <a href="https://propertyclinicsolutions.com/privacy" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+          <label class="consent"><input type="checkbox" id="bf-updates"><span>Keep me updated by email on other PCS events, news and services. <span class="opt">(Optional. Unsubscribe at any time.)</span></span></label>
           <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-copper" type="submit">Book my briefing</button>
           <p class="err" role="alert" hidden></p>
-          <p class="small">We use your details to arrange your briefing. We only pass them to a partner with your agreement. See our <a href="https://propertyclinicsolutions.com/privacy">privacy notice</a>.</p>
+          <p class="small">We only pass your details to a partner with your agreement.</p>
         </form>
         <div class="done" hidden tabindex="-1">
           <h3>Thank you. Your briefing request is in.</h3>
@@ -691,6 +697,11 @@ footer .legal { max-width: 920px; line-height: 1.6; }
     bad(email, !okEmail); if (!okEmail) missing.push("a valid email");
     var okPhone = phone.value.replace(/[^0-9]/g, "").length >= 10;
     bad(phone, !okPhone); if (!okPhone) missing.push("a phone number");
+    var consent = document.getElementById("bf-consent");
+    if (!missing.length && !consent.checked) {
+      err.textContent = "Please tick the first box so we can contact you to arrange your briefing.";
+      err.hidden = false; consent.focus(); return;
+    }
     if (missing.length) {
       err.textContent = "Please add " + missing.join(", ").replace(/, ([^,]*)$/, " and $1") + ".";
       err.hidden = false;
@@ -704,6 +715,8 @@ footer .legal { max-width: 920px; line-height: 1.6; }
     var service = fd.get("Service");
     var q = new URLSearchParams(location.search);
     fd.append("Enquiry page", "finance-hub");
+    fd.append("Consent", "Agreed to be contacted about the briefing, " + new Date().toISOString());
+    fd.append("Marketing opt-in", document.getElementById("bf-updates").checked ? "Yes, PCS events, news and services" : "No");
     if (q.get("utm_content")) fd.append("Referring adviser", q.get("utm_content"));
     if (q.get("utm_source")) fd.append("Came from", q.get("utm_source"));
     fd.append("access_key", "57947494-94ce-4eb8-97d9-781ae263bc37");
