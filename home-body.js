@@ -547,7 +547,7 @@
     date: "2027-02-28",
     tag: "Online",
     tagTone: "emerald",
-    img: "assets/photos/dubai-property-investment-flyer.jpg",
+    img: "assets/photos/dubai-property-investment-card.jpg",
     title: "Property Investment in Dubai",
     when: "Sunday 28 February, 6:00pm",
     where: "Online",
