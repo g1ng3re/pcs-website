@@ -193,7 +193,7 @@
   /* Google Analytics 4 — loaded only after the visitor accepts the "Statistics"
      cookie (GDPR). Cookieless Cloudflare analytics loads separately via the
      beacon in each page's <head>. */
-  const GA4_ID = "G-4N9FHSPB17";
+  const GA4_ID = "G-5LQ774ZZNW";
   W.GA4_ID = GA4_ID;
   let ga4Loaded = false;
   function loadGA4() {
