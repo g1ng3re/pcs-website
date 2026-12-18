@@ -1342,13 +1342,18 @@
      what Google shows. Update count, average and checked date when reviews are added. */
   const GOOGLE_RATING = {
     avg: "5.0",
-    count: 21,
-    checked: "2026-12-04"
+    count: 22,
+    checked: "2026-12-18"
   };
   W.GOOGLE_RATING = GOOGLE_RATING;
   W.GOOGLE_REVIEWS_URL = "https://g.page/r/CfDavhsvj1iCEAI";
   /* Google reviews, added by hand, newest first (see PCS_Website/CLAUDE.md). Shared by the homepage carousel and the service-page reviews block. */
   W.REVIEWS = [{
+    name: "Carolyn Simmonds",
+    date: "2026-12-18",
+    rating: 5,
+    text: "The service received from Emmanuel who arranged my last two mortgages was exemplary. I’m a stickler for detail and his communication responsiveness and diligence has out down any other mortgage broker used. I’ve already recommended to others and will continue to do so. Thank you for your service."
+  }, {
     name: "Dale Marvell",
     date: "2026-11-13",
     rating: 5,
