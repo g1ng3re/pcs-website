@@ -2205,7 +2205,7 @@
       links: [["About Us", "about"], ["Careers", "careers"], ["Events", "events"], ["Blog", "blog/"], ["Contact", "contact"], ["Mortgage Calculator", "calculator"]]
     }, {
       h: "Other",
-      links: [["ETP Birmingham 2027", "etp-birmingham"], ["Finance Hub", "https://pcsfinancehub.com/"], ["Property Listings", "https://pcs.property-listings.co.uk/"]]
+      links: [["ETP Birmingham 2027", "etp-birmingham"], ["Property Listings", "https://pcs.property-listings.co.uk/"]]
     }, {
       h: "Legal",
       links: [["Privacy Policy", "privacy"], ["Complaints", "complaints"], ["Cookie Policy", "cookie-policy"]]
@@ -2340,6 +2340,10 @@
         margin: "0 0 10px"
       }
     }, "Most buy-to-let mortgages are not regulated by the Financial Conduct Authority."), /*#__PURE__*/React.createElement("p", {
+      style: {
+        margin: "0 0 10px"
+      }
+    }, "PCS does not advise on overseas property, including our Dubai sessions. Overseas property is not regulated by the Financial Conduct Authority, and you will not have access to the Financial Ombudsman Service or the Financial Services Compensation Scheme for an overseas purchase. Property values and exchange rates can move against you."), /*#__PURE__*/React.createElement("p", {
       style: {
         margin: 0
       }
