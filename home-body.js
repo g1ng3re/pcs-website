@@ -896,7 +896,10 @@
     } = window.PCSIcons;
     const trackRef = React.useRef(null);
     const GOOGLE_REVIEWS_URL = W.GOOGLE_REVIEWS_URL;
-    const reviews = W.REVIEWS; /* data lives in home-parts.jsx so service pages can use it */
+    /* Data lives in home-parts.jsx (newest first) so service pages can use it.
+       The homepage opens with one chosen review, then the rest newest first (22/12/2026). */
+    const LEAD_REVIEW = "Dale Marvell";
+    const reviews = [...W.REVIEWS.filter(r => r.name === LEAD_REVIEW), ...W.REVIEWS.filter(r => r.name !== LEAD_REVIEW)];
     /* Continuous scroll through the reviews. Pauses while the pointer is over
        the carousel (arrows included) and carries on when it leaves. On touch it
        pauses while a finger is down and resumes shortly after. The list is
