@@ -1121,7 +1121,7 @@
       tone: "green"
     }), shownPanel === "about" && /*#__PURE__*/React.createElement(MegaPanel, {
       links: ABOUT_LINKS,
-      footnote: "Advise. Protect. Teach. For life.",
+      footnote: "We advise. We protect. We teach.",
       onNavigate: closeAll
     }))))), drawer && /*#__PURE__*/React.createElement(MobileDrawer, {
       onClose: () => {
