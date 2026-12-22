@@ -960,10 +960,18 @@
       el.addEventListener("touchend", onTouchEnd, {
         passive: true
       });
+      /* Hold still until the reviews are on screen, so visitors see the lead review first (22/12/2026). */
+      let inView = !("IntersectionObserver" in window);
+      const io = inView ? null : new IntersectionObserver(en => {
+        inView = en[en.length - 1].isIntersecting;
+      }, {
+        threshold: 0.6
+      });
+      if (io) io.observe(el);
       const tick = now => {
         const dt = Math.min(64, now - last);
         last = now;
-        if (!paused && !focused) {
+        if (inView && !paused && !focused) {
           if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
           pos += dt * 0.035;
           const half = el.scrollWidth / 2;
@@ -976,6 +984,7 @@
       return () => {
         cancelAnimationFrame(raf);
         clearTimeout(resumeT);
+        if (io) io.disconnect();
         zone.removeEventListener("pointerenter", onEnter);
         zone.removeEventListener("pointerleave", onLeave);
         zone.removeEventListener("focusin", onFocusIn);
