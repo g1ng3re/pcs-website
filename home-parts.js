@@ -1956,11 +1956,12 @@
 
   /* Newsletter popup — site-wide modal reusing the Brevo double-opt-in endpoint.
      Shows once per visitor after a short delay, dismissible (X / Esc / backdrop /
-     "No thanks"), suppressed on the legal/utility pages. A dismissal or a signup
+     "No thanks"), suppressed on the legal/utility pages and the enquiry form
+     (/get-started), where it covered the questions. A dismissal or a signup
      sets a localStorage flag so it never nags returning visitors. Lives here (in
      the always-loaded parts file) so it works on the homepage and every K.Page. */
   const NP_KEY = "pcs_newsletter_seen";
-  const NP_SUPPRESS = ["/privacy", "/complaints", "/cookie-policy"];
+  const NP_SUPPRESS = ["/privacy", "/complaints", "/cookie-policy", "/get-started"];
   function NewsletterPopup() {
     const {
       Button,
