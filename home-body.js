@@ -14,38 +14,38 @@
   /* The three areas PCS works in, matching the hero's advise / protect / teach.
      Rebuilt 4/12/2026 at Ginger's request: each area lists the pages under it,
      so audiences (first-time buyers, landlords, self-employed) still route in. */
+  const AREAS = W.AREAS = [{
+    verb: "We advise",
+    colour: "var(--pcs-blue)",
+    tint: "var(--pcs-blue-tint)",
+    icon: "home",
+    title: "Mortgages",
+    body: "Whole of market advice from Agreement in Principle (a lender's early indication of what it may lend) to completion, and a review before your deal ends.",
+    links: [["First-time buyers", "first-time-buyers"], ["Landlords and buy-to-let", "buy-to-let"], ["Self-employed and complex cases", "self-employed"]],
+    cta: ["All mortgage advice, including remortgage", "mortgages"]
+  }, {
+    verb: "We protect",
+    colour: "var(--pcs-emerald-press, #0B7F56)",
+    tint: "var(--pcs-emerald-tint)",
+    icon: "shield",
+    title: "Protection",
+    body: "Cover that keeps the mortgage and the bills paid if illness, injury or death stops your income. From across the UK protection market, reviewed every year.",
+    links: [["Life insurance", "life-insurance"], ["Income protection", "income-protection"], ["Critical illness", "critical-illness"]],
+    cta: ["All protection, including home insurance", "protection"]
+  }, {
+    verb: "We teach",
+    colour: "var(--pcs-ink)",
+    tint: "var(--pcs-gold-tint)",
+    icon: "users",
+    title: "Education",
+    body: "In-person events and plain-English articles, so you understand a decision before you make it.",
+    links: [["Empowerment Through Property", "empowerment-through-property"], ["All events", "events"], ["Articles and guides", "blog"]],
+    cta: ["See our events", "events"]
+  }];
   function StartingPoint() {
     const {
       Icon
     } = window.PCSIcons;
-    const areas = [{
-      verb: "We advise",
-      colour: "var(--pcs-blue)",
-      tint: "var(--pcs-blue-tint)",
-      icon: "home",
-      title: "Mortgages",
-      body: "Whole of market advice from Agreement in Principle (a lender's early indication of what it may lend) to completion, and a review before your deal ends.",
-      links: [["First-time buyers", "first-time-buyers"], ["Landlords and buy-to-let", "buy-to-let"], ["Self-employed and complex cases", "self-employed"]],
-      cta: ["All mortgage advice, including remortgage", "mortgages"]
-    }, {
-      verb: "We protect",
-      colour: "var(--pcs-emerald-press, #0B7F56)",
-      tint: "var(--pcs-emerald-tint)",
-      icon: "shield",
-      title: "Protection",
-      body: "Cover that keeps the mortgage and the bills paid if illness, injury or death stops your income. From across the UK protection market, reviewed every year.",
-      links: [["Life insurance", "life-insurance"], ["Income protection", "income-protection"], ["Critical illness", "critical-illness"]],
-      cta: ["All protection, including home insurance", "protection"]
-    }, {
-      verb: "We teach",
-      colour: "var(--pcs-ink)",
-      tint: "var(--pcs-gold-tint)",
-      icon: "users",
-      title: "Education",
-      body: "In-person events and plain-English articles, so you understand a decision before you make it.",
-      links: [["Empowerment Through Property", "empowerment-through-property"], ["All events", "events"], ["Articles and guides", "blog"]],
-      cta: ["See our events", "events"]
-    }];
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
       style: {
@@ -80,7 +80,7 @@
         gridTemplateColumns: "repeat(3,1fr)",
         gap: 22
       }
-    }, areas.map(a => /*#__PURE__*/React.createElement("div", {
+    }, AREAS.map(a => /*#__PURE__*/React.createElement("div", {
       key: a.title,
       style: {
         background: "var(--surface-page)",
@@ -218,7 +218,9 @@
         color: "#fff",
         fontVariantNumeric: "tabular-nums"
       }
-    }, it.value), /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement(W.CountUp, {
+      value: it.value
+    })), /*#__PURE__*/React.createElement("div", {
       style: {
         font: "600 16px var(--font-sans)",
         color: "rgba(255,255,255,.86)",
@@ -265,6 +267,8 @@
       lit,
       track
     } = W.useSteps(tlRef);
+    /* motion.jsx swaps the row for a drawing that moves on with the steps. */
+    if (window.PCSKit && window.PCSKit.homeSteps) return window.PCSKit.homeSteps(steps);
     return /*#__PURE__*/React.createElement("section", {
       className: "reveal",
       style: {
@@ -994,6 +998,14 @@
       };
     }, []);
     const ratingLabel = `Rated ${W.GOOGLE_RATING.avg} on Google`;
+    /* motion.jsx shows the same reviews as a pile you flick through. */
+    if (window.PCSKit && window.PCSKit.ReviewDeck) return /*#__PURE__*/React.createElement(window.PCSKit.ReviewDeck, {
+      reviews: reviews,
+      Card: ReviewCard,
+      G: GoogleG,
+      label: ratingLabel,
+      url: GOOGLE_REVIEWS_URL
+    });
     const scroll = dir => {
       const el = trackRef.current;
       if (!el) return;

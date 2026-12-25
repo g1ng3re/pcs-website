@@ -2349,10 +2349,6 @@
       }
     }, "Most buy-to-let mortgages are not regulated by the Financial Conduct Authority."), /*#__PURE__*/React.createElement("p", {
       style: {
-        margin: "0 0 10px"
-      }
-    }, "PCS does not advise on overseas property, including our Dubai sessions. Overseas property is not regulated by the Financial Conduct Authority, and you will not have access to the Financial Ombudsman Service or the Financial Services Compensation Scheme for an overseas purchase. Property values and exchange rates can move against you."), /*#__PURE__*/React.createElement("p", {
-      style: {
         margin: 0
       }
     }, "If we cannot resolve a complaint, you may be entitled to refer it to the Financial Ombudsman Service. Full details are available on request and at financial-ombudsman.org.uk."))), /*#__PURE__*/React.createElement("p", {

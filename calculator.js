@@ -367,11 +367,15 @@
     }), /*#__PURE__*/React.createElement(Result, {
       label: "Total interest",
       value: gbp0(totalInterestT)
-    }), /*#__PURE__*/React.createElement(Result, {
+    }), /*#__PURE__*/React.createElement("div", {
+      className: "ltv-row"
+    }, /*#__PURE__*/React.createElement(Result, {
       label: "Loan to value",
       value: ltvT.toFixed(0) + "%",
       sub: ltv > 90 ? "Higher LTV. Fewer lenders, higher rates." : ltv <= 60 ? "Low LTV. Usually the widest choice of rates." : "A typical LTV band."
-    })), /*#__PURE__*/React.createElement("div", {
+    }), /*#__PURE__*/React.createElement(window.PCSKit.LtvHouse, {
+      ltv: ltvT
+    }))), /*#__PURE__*/React.createElement("div", {
       style: {
         background: "#fff",
         border: "1px solid var(--border-subtle)",
@@ -398,7 +402,7 @@
         flexDirection: "column",
         gap: 12
       }
-    }, rateSteps.map(x => /*#__PURE__*/React.createElement("div", {
+    }, rateSteps.map((x, xi) => /*#__PURE__*/React.createElement("div", {
       key: x.d,
       style: {
         display: "grid",
@@ -419,7 +423,9 @@
         overflow: "hidden"
       }
     }, /*#__PURE__*/React.createElement("span", {
+      className: "ltv-bar",
       style: {
+        "--i": xi,
         display: "block",
         height: "100%",
         width: x.m / maxM * 100 + "%",
@@ -469,6 +475,8 @@
     }, "Get Started"))));
   }
   window.PCSCalc = {
-    Calculator
+    Calculator: () => /*#__PURE__*/React.createElement(window.PCSKit.Mv, {
+      name: "ltv"
+    }, /*#__PURE__*/React.createElement(Calculator, null))
   };
 })();
