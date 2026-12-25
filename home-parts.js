@@ -4,7 +4,14 @@
    and icons from window.PCSIcons. Extends window.PCSHome. */
 (function () {
   const W = window.PCSHome = window.PCSHome || {};
-  const CALENDLY = "https://calendly.com/propertyclinicsolutions/free-consultation";
+  /* Booking links, one per person. Change them here only. */
+  const INITIAL_CALL = "https://calendly.com/propertyclinicsolutions/initial-call-with-abraham";
+  W.BOOKING = {
+    ginger: INITIAL_CALL,
+    abraham: INITIAL_CALL,
+    emmanuel: INITIAL_CALL
+  };
+  const CALENDLY = W.BOOKING.abraham;
   W.CALENDLY = CALENDLY;
 
   /* ---- Scroll-lit steps, shared by the homepage and every K.Timeline ----
