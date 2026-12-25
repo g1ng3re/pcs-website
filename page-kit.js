@@ -3,7 +3,7 @@
    Exposes window.PCSKit. Load after home-parts.jsx. */
 (function () {
   const K = window.PCSKit = window.PCSKit || {};
-  const CALENDLY = window.PCSHome && window.PCSHome.CALENDLY || "https://calendly.com/propertyclinicsolutions/initial-call-with-abraham";
+  const CALENDLY = window.PCSHome && window.PCSHome.CALENDLY || "https://calendly.com/propertyclinicsolutions/free-consultation";
   const RISK = "Your home may be repossessed if you do not keep up repayments on your mortgage.";
   K.RISK = RISK;
   /* Buy-to-let promotions: most BTL lending is outside FCA regulation (added 11/11/2026). */
