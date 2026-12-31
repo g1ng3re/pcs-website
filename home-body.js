@@ -501,7 +501,7 @@
         fontSize: 15.5,
         margin: "12px 0 0"
       }
-    }, "Next: Birmingham, on Saturday 3 April 2027, at Plymouth House, West Bromwich."), /*#__PURE__*/React.createElement("div", {
+    }, "Next: Birmingham, on Saturday 3 April 2027, 10am to 2pm, at Plymouth House, West Bromwich."), /*#__PURE__*/React.createElement("div", {
       style: {
         display: "flex",
         gap: 12,
@@ -563,7 +563,7 @@
     tagTone: "blue",
     img: "assets/photos/etp-birmingham-flyer-3-april.jpg",
     title: "ETP Birmingham",
-    when: "Saturday 3 April",
+    when: "Saturday 3 April, 10:00am to 2:00pm",
     where: "Plymouth House, West Bromwich",
     href: "etp-birmingham",
     cta: "Register your interest"
