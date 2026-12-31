@@ -511,7 +511,7 @@
     }, /*#__PURE__*/React.createElement(Button, {
       variant: "outline",
       href: "etp-birmingham"
-    }, "Register for Birmingham"), /*#__PURE__*/React.createElement("a", {
+    }, "Book for Birmingham"), /*#__PURE__*/React.createElement("a", {
       href: "empowerment-through-property",
       style: {
         display: "inline-flex",
@@ -566,7 +566,7 @@
     when: "Saturday 3 April, 10:00am to 2:00pm",
     where: "Plymouth House, West Bromwich",
     href: "etp-birmingham",
-    cta: "Register your interest"
+    cta: "Book your place"
   }];
   function UpcomingEvents() {
     const {
