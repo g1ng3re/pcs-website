@@ -501,7 +501,7 @@
         fontSize: 15.5,
         margin: "12px 0 0"
       }
-    }, "Next: Birmingham, in 2027. Date and venue to be confirmed."), /*#__PURE__*/React.createElement("div", {
+    }, "Next: Birmingham, on Saturday 3 April 2027, at Plymouth House, West Bromwich."), /*#__PURE__*/React.createElement("div", {
       style: {
         display: "flex",
         gap: 12,
@@ -558,13 +558,13 @@
     href: "https://us06web.zoom.us/meeting/register/KJM0OlFPTA2rmBFVy6w3vg",
     cta: "Register on Zoom"
   }, {
-    date: "2027-03-31",
+    date: "2027-04-03",
     tag: "In person",
     tagTone: "blue",
-    img: "assets/photos/etp-birmingham-flyer.jpg",
+    img: "assets/photos/etp-birmingham-flyer-3-april.jpg",
     title: "ETP Birmingham",
-    when: "March 2027, date to be confirmed",
-    where: "Birmingham, venue to be confirmed",
+    when: "Saturday 3 April",
+    where: "Plymouth House, West Bromwich",
     href: "etp-birmingham",
     cta: "Register your interest"
   }];
