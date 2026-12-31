@@ -561,7 +561,7 @@
     date: "2027-04-03",
     tag: "In person",
     tagTone: "blue",
-    img: "assets/photos/etp-birmingham-flyer-3-april.jpg",
+    img: "assets/photos/etp-birmingham-flyer-3-april.jpg?v=2",
     title: "ETP Birmingham",
     when: "Saturday 3 April, 10:00am to 2:00pm",
     where: "Plymouth House, West Bromwich",
